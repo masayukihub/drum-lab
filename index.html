@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080e28">
-<meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><title>鼓点练习室 · 11 节小军鼓入门课</title>
+<meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><title>鼓点练习室 · 21 节互动打鼓课</title>
 <style>
 *{box-sizing:border-box;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;background:#080e28;color:white;overflow:hidden;overscroll-behavior:none;font:16px system-ui,-apple-system,sans-serif}
@@ -20,8 +20,8 @@ input::-moz-range-thumb,input::-moz-range-track{border:none;background:transpare
 #waiting{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font-weight:650}
 #readout{position:fixed;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 </style>
-<main aria-label="鼓点练习室，11 课小军鼓入门">
-<canvas aria-label="小军鼓。第一课按空格键，其余课程左手按 F，右手按 J。" id="stage">请用支持 Canvas 的浏览器打开。</canvas>
+<main aria-label="鼓点练习室，21 节互动打鼓课">
+<canvas aria-label="小军鼓。第一课用空格，入门课左右手用 F、J。中级的军鼓、底鼓、踩镲分别按 F、空格、J。" id="stage">请用支持 Canvas 的浏览器打开。</canvas>
 <div id="buttons"></div>
 <input type="range" id="position" min="0" max="44" value="0" step=".1" aria-label="示范进度" style="display:none">
 <div id="waiting">正在准备小军鼓…</div>
@@ -673,7 +673,7 @@ function tempo(x,y,w,ht){
 
 let course=courses[0],sideAt={L:-10,R:-10},offset=0,saveOK=true,calTaps=[],proposal=null;
 const aqua='#60eaff', tagNum=n=>String(n).padStart(2,'0');
-const saved=(c,b)=>records[c.id+'-'+b], personal=c=>Math.max(...[45,60,75].map(b=>saved(c,b)||0));
+const saved=(c,b)=>records[c.id+'-'+b], personal=c=>Math.max(...[45,60,75,90].map(b=>saved(c,b)||0));
 function headline(str,x,y,size,c=white){
  textAt(str,x,y,size,c,850,'center',fontZH,.065,Math.max(1,size*.03))
 }
@@ -749,26 +749,6 @@ function home(t){
   textAt(hint,p,y+304,27,'#e3edff',620,'center')
  }
  header('menu')
-}
-function catalog(){
- const m=small,x=W/2,top=H/2-(m?472:268);
- ground(W,H,x*.57,top,1.23*Math.max(W,H),true);header('catalog');
- const P=courses.filter(c=>personal(c)>=8000).length;
- const w=m?661:1240,l=x-w/2;
- textAt('11 课   /   每课 44 秒',l,top+7,m?32:30,white,700);
- textAt(P+' 课达到 8000 分',l+w,top+7,m?29:27,lime,640,'right');
- const cols=m?2:3,dx=(w+18)/cols,dy=m?151:137;
- for(let c of courses){
-  let i=c.id-1,xx=l+i%cols*dx,y=top+58+Math.floor(i/cols)*dy,ww=dx-18,a=c.id===course.id,score=personal(c);
-  box(xx,y,ww,dy-17,24,a?'#2846ae':'#b4cdff12');box(xx+1,y+1,ww-2,dy-19,23,a?lime:'#b9d7ff30',a?3:2);
-  num(tagNum(c.id),xx+24,y+42,m?33:32,a?lime:aqua,'left');
-  textAt(c.title,xx+(m?81:91),y+42,m?34:32,white,740);
-  textAt(score?'最高 '+score+' 分':a?'当前课程':'尚未得分',xx+26,y+(m?95:85),m?26:24,score>=8000?lime:muted,550);
-  if(score)bar(xx+ww-107,y+(m?92:82),82,6,score/10000);
-  area('pick'+c.id,'第'+c.id+'课 '+c.title,xx,y,ww,dy-17,'pick'+c.id)
- }
- const cx=l+(cols-1)*dx,cy=top+58+Math.floor(11/cols)*dy;
- action('cal','节拍校准',cx,cy,dx-18,dy-17,'ghost','','cal',m?32:30)
 }
 function pane(help){
  const m=small,x=W/2,y=H/2,w=m?670:756,h=help?(m?872:658):(m?566:465),l=x-w/2+41,top=y-h/2;
@@ -928,11 +908,11 @@ function player(t){
  if(course.id===1){drawFilm(t);return}
  const x=W/2,m=small,y=H-(m?208:147),w=Math.min(W-120,1160),l=x-w/2;
  if(m){
-  portraitVideo(t);header('learn');
+  if(isKit())kitPhoneFilm(t);else{portraitVideo(t);header('learn')}
  }else{
   g.fillStyle='#060c22';g.fillRect(0,0,W,H);
   const fw=Math.min(W-213,(H-178)*16/9),fy=(y-16-fw*9/16)/2;
-  inPlace(x-fw/2,fy,0,()=>{g.scale(fw/1600,fw/1600);film(t,course)});
+  inPlace(x-fw/2,fy,0,()=>{g.scale(fw/1600,fw/1600);isKit()?kitFilm(t,course):film(t,course)});
   iconBtn('back','返回首页',W-53,53,'home',60);
   iconBtn('audio',mute?'打开声音':'静音',W-53,129,mute?'mute':'sound',60);
   for(let [i,[sec,name]] of [[4,'拆解'],[12,'示范'],[20,'跟打'],[32,'独练']].entries()){
@@ -941,7 +921,11 @@ function player(t){
     area('seek'+sec,'跳到'+name,x1-48,y+51,96,59,'seek'+sec)
   }
  }
- if(!paused)for(let [i,h] of ['L','R'].entries()){
+ if(!paused&&isKit()){
+  const ww=m?W:Math.min(W-213,(H-178)*16/9),x0=(W-ww)/2;
+  const bounds=m?[0,1/3,2/3,1]:[0,.46,.71,1];
+  for(let [i,h] of kitHands.entries())area(h,kitNames[h]+'跟敲',x0+bounds[i]*ww,m?155:50,(bounds[i+1]-bounds[i])*ww,y-(m?190:93),h)
+ }else if(!paused)for(let [i,h] of ['L','R'].entries()){
   let cw=m?W/2:W/2-105;
   area(h,i?'右手跟敲':'左手跟敲',x+(i-1)*cw,m?174:48,cw,y-(m?218:92),h)
  }
@@ -979,27 +963,27 @@ function results(){
   }
  });
  const textY=center+(m?143:91);
- textAt('正中 '+a.perfect+'   偏差 '+a.good+'   漏拍 '+a.miss+(course.id!==1?'   错手 '+a.wrong:'')+'   多敲 '+a.extra,x,textY,m?27:26,white,630,'center');
- textAt((recordSet?'新纪录   ·   ':'')+bpm+' BPM    '+(saveOK?'本机最高':'本次最高')+' '+saved(course,bpm)+' 分',x,textY+(m?83:56),m?30:25,lime,660,'center');
+ textAt('正中 '+a.perfect+'   偏差 '+a.good+'   漏拍 '+a.miss+(course.id!==1?(isKit()?'   错轨 ':'   错手 ')+a.wrong:'')+'   多敲 '+a.extra,x,textY,m?27:26,white,630,'center');
+ textAt((recordSet?'新纪录   ·   ':'')+bpm+' BPM    '+(saveOK?'本机最高':'本次最高')+' '+records[scoreKey()]+' 分',x,textY+(m?83:56),m?30:25,lime,660,'center');
  if(m){
   action('again','再来一轮',x-312,textY+155,297,97,'ghost','again','again',32);
-  action('next',course.id===11?'全部课程':'下一课',x+11,textY+155,301,97,'fill','','next',34);
+  action('next',isKit()&&kitPart?(kitPart===1?'换一轨':'完整练习'):course.id===21?'全部课程':course.id===11?'进入中级':'下一课',x+11,textY+155,301,97,'fill','','next',34);
   action('adjust','调整速度',x-311,textY+289,622,80,'ghost','','back',30)
  }else{
   action('adjust','调整速度',x-403,textY+121,239,73,'ghost','','back',28);
   action('again','再来一轮',x-137,textY+121,262,73,'ghost','again','again',28);
-  action('next',course.id===11?'全部课程':'下一课',x+151,textY+121,252,73,'fill','','next',28)
+  action('next',isKit()&&kitPart?(kitPart===1?'换一轨':'完整练习'):course.id===21?'全部课程':course.id===11?'进入中级':'下一课',x+151,textY+121,252,73,'fill','','next',28)
  }
 }
 function draw(now,t){
  g.lineCap='round';targets=[];seekBox=null;
- if(mode==='menu')home(now);
- if(mode==='catalog')catalog();
- if(mode==='play'){gameView(t,now);header(mode);if(paused)pane(false)}
+ if(mode==='menu')isKit()?kitHome(now):home(now);
+ if(mode==='catalog')allCourses();
+ if(mode==='play'){if(isKit())kitPanel(t,now);else gameView(t,now);header(mode);if(paused)pane(false)}
  if(mode==='result')results();
  if(mode==='learn')player(t);
  if(mode.startsWith('cal'))calibration(t);
- if(showHelp)pane(true)
+ if(showHelp){if(isKit()||mode==='catalog')kitHelp();else pane(true)}
 }
 
 
@@ -1168,6 +1152,796 @@ function gameView(t,now){
  g.restore()
 }
 
+// Two bars of 4/4. Each space-separated token is one subdivision.
+// H = closed hi-hat, S = snare, K = bass drum. A pair lands together.
+const kitCourses=[
+ [12,'手脚接力','底鼓敲 1、3，军鼓敲 2、4','真鼓用右脚踩底鼓，左手敲军鼓。',2,
+  'K . S . K . S .'],
+ [13,'双手齐落','右手每拍打镲，左手加入 2、4 拍','两列音符平齐时，两指一起落下。',2,
+  'H . SH . H . SH .'],
+ [14,'三轨合拍','每拍打镲，底鼓和军鼓轮流加入','镲和底鼓一起，再换成镲和军鼓。',2,
+  'KH . SH . KH . SH .'],
+ [15,'八分摇滚','踩镲每拍两下，鼓点保持不变','数字上敲两件，「和」只敲踩镲。',2,
+  'KH H SH H KH H SH H'],
+ [16,'底鼓双踩','第 3 拍和紧接的「和」都踩底鼓','右脚踩两次，手上速度保持不变。',2,
+  'KH H SH H KH KH SH H'],
+ [17,'切分底鼓','把第 3 拍的底鼓提前半拍','数到「二、和」的「和」时踩底鼓。',2,
+  'KH H SH KH H H SH H'],
+ [18,'错开踩镲','鼓打正拍，镲打每拍后半拍','第二小节的「二和」，加一下底鼓。',2,
+  'K H S H K H S H','K H S KH K H S H'],
+ [19,'三连摇摆','每拍分三份，踩镲只打头尾','数「一、哒、啦」，在「哒」时留空。',3,
+  'KH . H SH . H KH . H SH . H'],
+ [20,'停镲加花','第 4 拍停镲，换成四下军鼓','第 4 拍用双手轮流敲同一个军鼓区。',4,
+  'KH . H . SH . H . KH . H . S S S S'],
+ [21,'综合律动','第一小节切分，第二小节双踩再加花','最后四下军鼓要均匀，接回第 1 拍。',4,
+  'KH . H . SH . KH . H . H . SH . H .','KH . H . SH . H . KH . KH . S S S S']
+].map(([id,title,focus,tip,sub,a,b=a])=>{
+ const pattern=(a+' '+b).split(' ').map(s=>s==='.'?'':s);
+ if(pattern.length!==sub*8)throw Error('Bad chart '+id);
+ return {id,title,focus,tip,sub,pattern}
+});
+
+// Isolated pad voices. Use the same samples for playback and offline rendering.
+function kitInstrument(h,rate=48000,variation=0){
+ if(h==='S')return instrument('pad',rate,variation);
+ const kick=h==='K',out=new Float32Array(Math.ceil(rate*(kick?.57:.25)));
+ let seed=411927+variation*3931,low=0,damp=0,prev=0;
+ const sin=Math.sin,exp=Math.exp,tw=2*Math.PI*(1+.004*variation);
+ const a=1-exp(-2*Math.PI*(kick?4550:9250)/rate), b=1-exp(-2*Math.PI*(kick?700:4950)/rate);
+ for(let i=0;i<out.length;i++){
+   const t=i/rate,noise=(seed=Math.imul(seed,1664525)+1013904223|0)/2147483648;
+   low+=a*(noise-low);damp+=b*(low-damp);
+   let val;
+   if(kick){
+     const phase=tw*(59*t+.84*(1-exp(-102*t))+.78*(1-exp(-29*t)));
+     const skin=.92*sin(phase)*exp(-11*t)+.27*sin(phase*1.948+.29)*exp(-20*t)+.15*sin(phase*2.97)*exp(-33*t);
+     const felt=(.96*(low-damp)+.20*sin(tw*(857*t+1.73*(1-exp(-313*t)))))*exp(-162*t);
+     val=.89*Math.tanh((skin+felt)*1.47)*(1-exp(-6200*t));
+   }else{
+     const clang=.10*sin(tw*3647*t+1.7*sin(7836*t))+.086*sin(tw*6119*t+1.87*sin(11793*t))+.05*sin(tw*9202*t+1.61*sin(22931*t));
+     const metal=1.8*(low-damp)+.21*(noise-prev)+clang;
+     val=.6*Math.tanh(metal*1.38)*(exp(-35*t)+.17*exp(-18*t))*(1-exp(-8900*t));
+   }
+   prev=noise;out[i]=val*Math.min(1,(out.length-1-i)/(.01*rate));
+ }
+ return out
+}
+function kitPiece(h,x,y,w,d=99){
+ const dt=d>=0?d:99, hit=Math.exp(-dt*19);
+ inPlace(x,y+w*.016*hit,0,()=>{
+   if(h==='S'){kit(0,-w*.116,w,'snare');return}
+   g.scale(w/1000,w/1000);
+   if(h==='K')kitBass(dt);else kitHats(dt);
+ })
+}
+const mkSurfaces=Object.create(null);
+const mkChrome=['#202633','#d3e1f7','#f4fcff','#899ab0','#576477','#111824','#6b798b','#e5f3ff','#6b809a'];
+function mkStops(q,p){p.forEach((c,i)=>q.addColorStop(i/(p.length-1),c));return q}
+function mkGrad(x,y,x2,y2,p){return mkStops(g.createLinearGradient(x,y,x2,y2),p)}
+function mkBar(x,y,x2,y2,r,colors=mkChrome){
+ const a=Math.atan2(y2-y,x2-x),h=Math.hypot(x2-x,y2-y);
+ inPlace(x,y,a-Math.PI/2,()=>box(-r/2,0,r,h,Math.min(4,r*.2),mkGrad(-r/2,0,r/2,0,colors)))
+}
+function mkTexture(key,fn){
+ if(!mkSurfaces[key]){
+   const prev=g;
+   try{
+     const c=typeof document==='undefined'?new g.canvas.constructor(900,900):document.createElement('canvas');
+     c.width=900;c.height=900;g=c.getContext('2d');g.translate(450,450);g.scale(.9,.9);
+     fn();mkSurfaces[key]=c
+   }catch(e){mkSurfaces[key]=false}finally{g=prev}
+ }
+ if(mkSurfaces[key])g.drawImage(mkSurfaces[key],-500,-500,1000,1000);
+ else fn()
+}
+function mkFootplate(){
+ inPlace(92,282,-.37,()=>{
+   const shoe=(s,c)=>{g.save();g.scale(s,s);g.beginPath();g.moveTo(-51,4);g.bezierCurveTo(-65,42,-44,145,-39,178);g.quadraticCurveTo(0,209,39,178);g.bezierCurveTo(44,145,65,42,51,4);g.quadraticCurveTo(0,-12,-51,4);g.fillStyle=c;g.fill();g.restore()};
+   shoe(1.03,'#172131');shoe(.98,mkGrad(-50,0,50,0,mkChrome));shoe(.91,mkGrad(-42,0,46,7,['#18212b','#586474','#202632']));
+   for(let i=0;i<8;i++){let a=37-i*.9;line(-a,28+16*i,a,28+16*i,5,'#131a20');line(-a,30+16*i,a,30+16*i,2,'#899aaa')}
+   mkBar(-42,167,42,167,16);circle(0,181,6,'#090e18',0,4)
+ })
+}
+function mkBassBody(){
+ // Offset ellipses give the shell a three-quarter projection.
+ const front=(x,y)=>inPlace(x,y,0,()=>{g.scale(.884,1);kit(0,0,1040,'overhead')});
+ const ax=-124,ay=-88,bx=75,by=-11;
+ mkBar(-225,30,-378,303,29);mkBar(-344,246,-389,315,40,['#0b101e','#454857','#0d1122']);box(-413,299,68,34,11,'#182234');
+ front(ax,ay);
+ const coat=mkGrad(-113,259,141,-396,['#020d21','#103855','#137ea6','#145b87','#051c34','#0c3955','#358aad','#9cdef2','#16466c','#132e43']);
+ g.beginPath();g.ellipse(ax,ay,287,329,0,1.91,5.055);g.ellipse(bx,by,287,329,0,5.055,1.91+Math.PI*2);g.closePath();g.fillStyle=coat;g.fill();
+ for(let i=3;i<=7;i++){
+   let a=(i+.5)*Math.PI/5;
+   if(Math.cos(a)>.24)continue;
+   let x=ax+301*Math.cos(a),y=ay+342*Math.sin(a);
+   mkBar(x,y,x+183,y+71,9);mkBar(x+52,y+20,x+146,y+56,29);
+   mkBar(x+65,y+25,x+123,y+47,19,['#202638','#9caec4','#dbeeff','#394654']);
+   mkBar(x+34,y+13,x+55,y+21,15);mkBar(x+141,y+55,x+153,y+59,18)
+ }
+ mkBar(288,81,411,333,25);mkBar(390,293,416,348,37,['#0b101e','#454857','#0d1122']);box(388,327,63,31,9,'#182234');
+ front(bx,by);
+ const dark=mkStops(g.createRadialGradient(-60,-184,5,bx,by,355),['#4a596b','#283541','#141a26','#0d121c','#162132','#242f41']);
+ circle(bx,by,301,dark,0,341);circle(bx,by,298,'#080b15',6,338);
+ circle(bx,by,286,'#8696a74c',2.5,325);circle(bx,by,279,'#99aac125',2,317);
+ for(let i=0;i<130;i++){
+   const a=i*2.399;let r=Math.sqrt((i*13)%131/131)*280;
+   circle(bx+.90*r*Math.cos(a),by+r*Math.sin(a),1.9,'#ffffff14')
+ }
+ circle(bx,by,61,'#0b0e16',0,68);circle(bx,by,58,'#293140',2,65);
+ circle(bx,by,52,'#161f28',0,58);
+ mkBar(-9,301,180,312,50,['#151e2c','#677486','#101a27','#333c4d','#1e2026']);
+ for(let x of [16,158]){
+   mkBar(x,307,x-8,170,25);mkBar(x,298,x-3,245,32,['#111625','#293646','#141722']);
+   circle(x-8,166+(x-16)*.083,23,'#121927');circle(x-8,166+(x-16)*.083,18,mkGrad(x-20,157,x+5,178,mkChrome))
+ }
+ mkBar(0,166,161,178,18);
+ mkFootplate();mkBar(78,170,91,291,17,['#b6c5d4','#242e39','#414956','#141b24','#b6c5d4']);
+ for(let i=0;i<11;i++)line(73+i,184+i*10,88+i,185+i*10,3,'#a1abba');
+ mkBar(51,170,102,174,44,['#253042','#738293','#343b45','#111629','#52637a'])
+}
+function kitBass(dt){
+ mkTexture('bass',mkBassBody);
+ const k=Math.exp(-dt*16),x=75+58*(1-k),y=-11+33*(1-k);
+ mkBar(81,170,x,y,14);
+ circle(x+13,y+8,37,'#080f22aa',0,43);
+ circle(x-12,y-5,32,mkGrad(x-42,y-36,x+5,y+25,['#f8f2df','#afa58f','#67635e']),0,37);
+ circle(x+7,y,34,mkGrad(x-30,y-34,x+37,y+19,['#fffbeb','#ebdfc5','#a39883']),0,39);
+ circle(x+13,y,20,'#292d34',0,23);
+ circle(x+16,y-1,11,mkGrad(x+3,y-12,x+27,y+11,mkChrome),0,13)
+}
+function mkHatFace(){
+ const brass=['#92511e','#ffdb79','#b76f29','#865117','#d0984a','#ffcd6b','#f5e1a1','#d19443','#8d511c','#774110','#b37936','#f8c776','#ffe6a8','#dca655','#976b2c','#724512','#aa6b25','#d98b32','#fae49c','#fff3ac','#d19743','#92511e'];
+ const finish=()=>g.createConicGradient?mkStops(g.createConicGradient(-.85,0,0),brass):mkGrad(-460,0,460,0,brass.slice(0,10));
+ inPlace(0,-20,0,()=>{
+  g.scale(1,.436);
+  for(let [off,r,col] of [[58,456,'#533217'],[49,459,'#cf8a36'],[41,460,'#ffdc79'],[31,460,'#361d09'],[22,456,'#704515'],[12,462,'#ac7133'],[7,463,'#fff3af']])circle(0,off,r,col);
+  circle(0,0,464,finish());
+  circle(0,0,460,mkStops(g.createRadialGradient(0,0,0,0,0,465),['#572700ba','#91541178','#fff4a905','#ffdb880c','#4c270727','#fff0ab1e','#48270c63']));
+  for(let i=0;i<149;i++){
+   let r=97+i*2.44;
+   circle(0,0,r,i%9?'#3214022e':'#4a230445',i%9?1.1:2.3);
+   circle(0,0,r+1.1,'#ffefac2a',.9)
+  }
+  for(let i=1;i<1580;i++){
+    let a=i*2.399312,r=138+309*((i*173)%1073)/1073;
+    circle(Math.cos(a)*r,Math.sin(a)*r,1+(i%5)*.72,i%3===0?'#fff2b427':'#71340627',0,1+i%4)
+  }
+  circle(0,0,459,'#ffdf89',3);circle(0,0,453,'#85552b',2);
+ });
+ circle(-6,-28,155,'#3b1f1077',0,66);
+ circle(0,-42,146,mkGrad(-144,-64,141,0,['#c28c41','#92631d','#fbda83','#f5bb4d','#91520f','#e8b358','#84511c']),0,73);
+ circle(0,-61,128,mkStops(g.createRadialGradient(-23,-111,0,0,-49,120),['#ffed9a','#fee388a0','#56331805']),0,60);
+ circle(0,-101,53,'#261f1d',0,23);
+ mkBar(0,-136,0,-103,81,['#1c1f25','#424149','#141413']);
+ circle(0,-131,40,'#434042',0,16);
+ mkBar(0,-169,0,-136,57);mkBar(0,-179,0,-155,76);mkBar(0,-214,0,-178,46);mkBar(0,-303,0,-213,13);
+ mkBar(14,-195,70,-187,10);mkBar(76,-215,65,-157,14);
+}
+function mkHatStand(){
+ mkBar(0,96,0,405,38);mkBar(0,283,0,317,53);mkBar(0,307,0,422,47);
+ for(let a of [-1,1]){
+  mkBar(0,308,a*146,398,21);mkBar(0,394,a*95,370,13);
+  mkBar(a*132,390,a*162,411,34,['#141e2e','#3c4959','#070b15'])
+ }
+ mkBar(-32,421,29,421,23)
+}
+function kitHats(dt){
+ mkTexture('stand',mkHatStand);
+ const d=dt>1?0:Math.exp(-dt*15);
+ inPlace(0,22*d,.05*d*Math.cos(dt*82),()=>mkTexture('brass',mkHatFace))
+}
+
+// Drum-kit time is in seconds, measured from the first downbeat. _next
+// counts settled notes. Chords can leave holes in notes[], in either order.
+class KitJudge {
+  constructor(c,bpm) {
+    if (!Number.isFinite(bpm) || bpm <= 0) throw new RangeError('Invalid tempo');
+    if (!c || ![2,3,4].includes(c.sub) || !Array.isArray(c.pattern) ||
+        c.pattern.length!==8*c.sub ||
+        !Array.from(c.pattern).every(x=>typeof x==='string' && /^[SKH]*$/.test(x) &&
+          new Set(x).size===x.length) || !c.pattern.some(Boolean))
+      throw new RangeError('Expected two bars of kit strokes');
+    this.step=60/bpm;
+    this.duration=16*this.step;
+    this.targets=[];
+    this._groups=[];
+    c.pattern.concat(c.pattern).forEach((part,cell)=>{
+      if (!part) return;
+      const beat=cell/c.sub,at=beat*this.step,ids=[];
+      for (const hand of part) {
+        ids.push(this.targets.length);
+        this.targets.push({at,hand,beat});
+      }
+      this._groups.push({at,ids});
+    });
+    const slot=this.step/c.sub, cap=Math.min(.220,slot*.80);
+    this.windows=[];
+    // Only *different* timestamps determine the window. Two simultaneous
+    // strokes must both have a full window even when their timestamps match.
+    this._groups.forEach(({at,ids},i,groups)=>{
+      const before=i?at-groups[i-1].at:this.step;
+      const after=(groups[i+1]?.at ?? this.duration)-at;
+      const early=Math.min(cap,before*.48),late=Math.min(cap,after*.48);
+      for (const k of ids) this.windows[k]={
+        early,late,
+        perfectEarly:Math.min(.090,before*.30),perfectLate:Math.min(.090,after*.30),
+        preGrace:Math.min(early+.105,before*.49,slot*.95),
+        grace:Math.min(late+.085,after*.50,slot*.95)
+      };
+    });
+    this.notes=Array(this.targets.length).fill(null);
+    this.combo=this.best=this.perfect=this.good=0;
+    this.miss=this.wrong=this.extra=this._next=0;
+    this.tooEarly=this.tooLate=0;
+    this._row=0;
+    this._lastHit={S:-Infinity,K:-Infinity,H:-Infinity};
+    this._earlyPending=new Set();
+    this._lateUsed=new Set();
+    this.done=false;
+  }
+  get points() {
+    const value=this.perfect+.64*this.good-.75*this.extra;
+    return Math.max(0,Math.min(10000,Math.round(10000*value/this.targets.length)));
+  }
+  get accuracy(){return Math.round(this.points/100)}
+  _event(kind,index,t) {
+    return {kind,index,delta:Math.round((t-this.targets[index].at)*1000)||0};
+  }
+  _record(kind,index,t) {
+    const event=this._event(kind,index,t);
+    if (kind!=='extra') {
+      if (this._earlyPending.delete(index)) {
+        if (kind==='miss') {
+          event.early=true;
+          this.tooEarly++;
+        } else this.extra++;
+      }
+      this.notes[index]=event;
+      this._next++;
+    }
+    this[kind]++;
+    if (kind==='perfect' || kind==='good') {
+      this.combo++;
+      this.best=Math.max(this.best,this.combo);
+    } else this.combo=0;
+    return event;
+  }
+  tick(t) {
+    if (!Number.isFinite(t) || this.done) return null;
+    let event=null;
+    while (this._row<this._groups.length) {
+      const row=this._groups[this._row];
+      if (t<=row.at+this.windows[row.ids[0]].late+1e-9) break;
+      for (const i of row.ids) if (!this.notes[i]) event=this._record('miss',i,t);
+      this._row++;
+    }
+    if (t>=this.duration-1e-9) this.done=true;
+    return event;
+  }
+  hit(t,hand) {
+    if (!Number.isFinite(t)||this.done||!['S','K','H'].includes(hand)) return null;
+    const expired=this.tick(t);
+    if (this.done) return expired;
+    const row=this._groups[this._row],prev=this._groups[this._row-1];
+    const w=row && this.windows[row.ids[0]];
+    const open=row && t>=row.at-w.early-1e-9;
+    if (t<0 && !open) return expired;
+    // Debounce per pad. K,H,K or a touch chord must not retrigger K.
+    if (t-this._lastHit[hand]<.060-1e-9) return expired;
+    this._lastHit[hand]=t;
+    if (open) {
+      const id=row.ids.find(i=>this.targets[i].hand===hand);
+      const free=row.ids.filter(i=>!this.notes[i]);
+      if (id==null) {
+        const missing=free.find(i=>!this._earlyPending.has(i)) ?? free[0];
+        if (missing!=null) return this._record('wrong',missing,t);
+        return this._record('extra',row.ids[0],t);
+      }
+      if (this.notes[id]) {
+        // A stray pad arrived before the correct half of a chord. Attribute
+        // the wrong pad to the remaining half, independent of stroke order.
+        if (this.notes[id].kind==='wrong' && free.length) {
+          const other=free[0];
+          this.notes[other]={...this.notes[id],index:other};
+          this.notes[id]=null;
+          if (this._earlyPending.delete(other)) this.extra++;
+        } else return this._record('extra',id,t);
+      }
+      const strict=t<row.at?w.perfectEarly:w.perfectLate;
+      return this._record(Math.abs(t-row.at)<=strict+1e-9?'perfect':'good',id,t);
+    }
+    // A single rushed or late attempt is attached to its own lane only.
+    // A rest on the written grid is outside both grace intervals.
+    if (prev) {
+      const j=prev.ids.find(i=>this.targets[i].hand===hand);
+      if (j!=null && this.notes[j]?.kind==='miss' && !this._lateUsed.has(j) &&
+          t<=prev.at+this.windows[j].grace+1e-9) {
+        this._lateUsed.add(j);
+        if (this.notes[j].early) return this._record('extra',j,t);
+        this.tooLate++;
+        return expired;
+      }
+    }
+    if (row && row.at-t<=w.preGrace+1e-9) {
+      const i=row.ids.find(j=>this.targets[j].hand===hand);
+      if (i!=null && !this.notes[i] && !this._earlyPending.has(i)) {
+        this._earlyPending.add(i);
+        this.combo=0;
+        return this._event('early',i,t);
+      }
+    }
+    const near=!prev || (row&&row.at-t<t-prev.at)?row:prev;
+    const id=near.ids.find(i=>this.targets[i].hand===hand) ?? near.ids[0];
+    return this._record('extra',id,t);
+  }
+  tip() {
+    if (this.wrong && this.wrong>=this.miss && this.wrong>=this.extra)
+      return '看准鼓面标记，降速分轨练';
+    if (this.tooEarly>=2 && this.tooEarly>=this.miss*.5) return '有点抢拍，等音符落到圈内再敲';
+    if (this.tooLate>=2 && this.tooLate>=this.miss*.5) return '经常偏晚，试试节拍校准';
+    if (this.extra>=2) return '空拍只数拍，不要多敲';
+    if (!this.perfect&&!this.good) return '先听四拍预备，等音符到圈再敲';
+    if (this._groups.some(({ids})=>ids.length>1 &&
+        ids.some(i=>this.notes[i]?.kind==='miss') &&
+        ids.some(i=>['perfect','good'].includes(this.notes[i]?.kind))))
+      return '同拍的两个音，试着一起落下';
+    if (this.miss>=3) return '先慢速练，数稳四拍再加速';
+    if (this.wrong) return '先分清底鼓、军鼓和踩镲';
+    const hits=this.notes.filter(n=>n&&(n.kind==='perfect'||n.kind==='good'));
+    const avg=hits.reduce((sum,n)=>sum+n.delta,0)/hits.length;
+    if (avg < -45) return '稍晚一点落手，别抢拍';
+    if (avg > 45) return '提前抬手，跟上节拍';
+    if (this.miss) return '漏掉的不用补，跟住下一拍';
+    if (this.extra) return '等下一个音符再落手';
+    if (this.perfect===this.targets.length) return '每个音都很准，试着再来一轮';
+    return '数拍别停，保持节奏均匀';
+  }
+}
+if (typeof module!=='undefined' && module.exports) module.exports=KitJudge;
+
+// Two bars per phrase. The clocks below also drive the in-browser player.
+function kitCues(c){
+ const cues=[];
+ for(let beat=0;beat<40;beat++){
+  if(beat>=4)cues.push([beat,beat%4?'click':'one',beat%4?.34:.48]);
+  if(beat>=32||(beat>=20&&beat<24))continue;
+  const n=beat<4?beat:beat<20?(beat-4)%8:beat-24;
+  for(let i=0;i<c.sub;i++){
+   const sounds=c.pattern[n*c.sub+i],time=beat+i/c.sub;
+   for(let h of sounds)cues.push([time,h,h==='K'?.72:h==='H'?.49:.67])
+  }
+ }
+ return cues
+}
+function kitFilm(t,c){
+ g.save();g.lineCap='round';g.lineJoin='round';
+ const names={S:'军鼓',K:'底鼓',H:'踩镲'},keys={S:'F',K:'空格',H:'J'},limbs={S:'左手',K:'右脚',H:'右手'};
+ const cols={S:'#60eaff',K:'#ff9865',H:'#dcff41'},parts=['S','K','H'];
+ const intro=t<4,end=t>=40,lesson=t>=4&&t<12,prep=t>=20&&t<24,solo=t>=32&&t<40;
+ const sub=c.sub,song=c.pattern,bt=intro?t:t<20?(t-4)%8:prep||end?0:(t-24)%8;
+ const beat=Math.floor(bt),barId=Math.floor(beat/4),cell=Math.floor(bt*sub+1e-7),active=prep||end?'':song[cell];
+ const rem=t-Math.floor(t),hot=Math.exp(-rem*9),loc=cell%(4*sub);
+ const gap={S:99,K:99,H:99};
+ if(!prep&&!end)for(let j=0;j<=cell;j++)for(const h of song[j])gap[h]=Math.max(0,bt-j/sub);
+ const teaching={
+  12:['听低音和脆响','第一、三拍踩，第二、四拍敲。','右脚和左手交替','把踩和敲分开，间隔保持一秒。'],
+  13:['右手先稳住','每次听到滴声，右手都打踩镲。','左手加进来','第二、四拍双手同时落下。'],
+  14:['先让手脚同步','第一、三拍，踩镲和底鼓一起响。','再让双手同步','第二、四拍，军鼓和踩镲一起响。'],
+  15:['数「一、和」','两次滴声之间，再添一下踩镲。','让鼓留在正拍','第一、三拍踩底鼓，第二、四拍打军鼓。'],
+  16:['先稳住踩镲','右手保持每拍两下，间隔一样长。','右脚多踩一下','第三拍的两下踩镲都配底鼓。'],
+  17:['听第二拍','先敲军鼓，半拍后踩底鼓。','第三拍别踩','脚已经提前了，这里只敲踩镲。'],
+  18:['把镲放在中间','每一拍先打鼓，等半拍再打镲。','第二拍多踩一下','数到「二、和」的「和」，底鼓和镲齐响。'],
+  19:['每拍分成三格','数「一、哒、啦」，中间那格停住。','长短交替','从头到尾等两格，回到下一拍只等一格。'],
+  20:['先走三拍','踩镲每拍两下，跟着鼓点走。','第四拍换军鼓','停下踩镲，双手交替打四下军鼓。'],
+  21:['先练切分','第二拍后半拍踩底鼓，第三拍只打镲。','双踩接加花','第三拍连踩两下，第四拍只打军鼓。']
+ }[c.id];
+ const txt=(s,x,y,sz,cl=white,align='left',wt=620)=>textAt(s,x,y,sz,cl,wt,align);
+ const head=(str,x,y,sz,col=white,align='left')=>textAt(str,x,y,sz,col,860,align,fontZH,.06,sz*.033);
+ const fit=(s,x,y,px,wide,col=white,align='left')=>txt(s,x,y,Math.min(px,wide/(s.length+.2)),col,align);
+ const phase=t<8?'第一小节':t<12?'第二小节':t<20?'看我示范':prep?'准备跟打':t<32?'一起敲':'自己敲';
+ const accent=cols[['K','H','S','H','K','K','H','H','S','K'][c.id-12]];
+ const cx=intro||end?1170:900;
+ const bkg=g.createRadialGradient(cx,330,40,cx,410,1160);
+ bkg.addColorStop(0,'#203b76');bkg.addColorStop(.44,'#112451');bkg.addColorStop(.9,'#070d24');
+ g.fillStyle=bkg;g.fillRect(0,0,1600,900);
+ glow(cx+80,365,710,accent+'29',.73);
+ const horizon=intro||end?590:410;
+ const fog=g.createLinearGradient(0,horizon,0,900);
+ fog.addColorStop(0,'#03061a00');fog.addColorStop(.5,'#04091a69');fog.addColorStop(1,'#040716d9');g.fillStyle=fog;g.fillRect(0,horizon,1600,900-horizon);
+ g.save();g.beginPath();g.rect(0,horizon,1600,900-horizon);g.clip();
+ for(let i=-12;i<=12;i++)line(cx+i*90,horizon,cx+i*246,910,1.1,'#8fa9e51c');
+ for(let k=0;k<=8;k++){
+  const y=horizon+Math.pow((k+(t/6)%1)/8,1.9)*(920-horizon);
+  line(0,y,1600,y,1.1,'#90abed1a')
+ }
+ g.restore();
+ function piece(h,x,y,w,rest=false){
+  const e=gap[h],hit=!rest?Math.exp(-11*e):0,color=cols[h];
+  inPlace(x,y,0,()=>{
+   glow(0,0,w*.81,color+(hit>.5?'65':'22'));
+   glow(0,w*.44,w*.58,'#020515c0',.22);
+   circle(0,w*.44,w*.50,color+'35',2,w*.09);
+   if(!rest&&e<.45)alpha((1-e/.45)**1.5,()=>{
+    circle(0,w*.44,w*(.5+.27*ease(e/.45)),color,5,w*(.09+.075*ease(e/.45)))
+   });
+   kitPiece(h,0,0,w*(1+.038*hit),rest?99:e);
+   if(!rest&&e<.29)alpha((1-e/.29)**1.65,()=>{
+    for(let n=0;n<9;n++){
+     let a=pi*(1.10+.1*n),rr=w*(.47+.13*ease(e/.29));
+     line(Math.cos(a)*rr,Math.sin(a)*rr,Math.cos(a)*(rr+w*.047),Math.sin(a)*(rr+w*.047),4,color)
+    }
+   })
+  })
+ }
+ function label(h,x,y,full=false){
+  const color=cols[h],is=active.includes(h),w=full?189:167;
+  box(x-w/2,y-28,w,56,19,is?color:'#09142e');
+  if(!is)box(x-w/2+1,y-27,w-2,54,18,color+'91',2);
+  txt(names[h],x-(full?42:35),y+1,31,is?ink:white,'center',720);
+  line(x+6,y-15,x+6,y+15,1.6,is?ink:color+'77');
+  const key=full?limbs[h]:keys[h];
+  if(key.length===1)num(key,x+43,y+1,35,is?ink:color);
+  else txt(key,x+(full?49:43),y+1,full?29:26,is?ink:color,'center',730)
+ }
+ function grid(){
+  const root=259,group=316,span=group-14;
+  const by=541,ry=640;
+  for(let [ix,h] of parts.entries()){
+   const y=ry+74*ix,cl=cols[h];
+   circle(88,y,6.5,cl);
+   txt(names[h],112,y+1,32,cl,'left',750);
+   line(root-4,y,root+group*4-15,y,1.6,'#d9e5ff33');
+  }
+  for(let j=0;j<4;j++){
+   const left=root+group*j,cw=span/sub,on=!prep&&Math.floor(loc/sub)===j;
+   box(left,by,span,282,18,on?'#e7f0ff19':'#e7f0ff08');
+   if(on)box(left+1,by+1,span-2,280,18,'#e1eeff42',1.8);
+   for(let q=0;q<sub;q++){
+    const slot=j*sub+q,x=left+cw*(q+.5);
+    const note=song[slot+4*sub*barId],selected=slot===loc&&!prep;
+    if(selected)box(x-cw*.43,by+6,cw*.86,270,17,'#c8dcff29');
+    const text=q===0?String(j+1):sub===2?'和':sub===3?['','哒','啦'][q]:['','e','和','a'][q];
+    if(q===0)num(text,x,by+35,37,selected?white:'#dce7ff');
+    else txt(text,x,by+34,28,selected?white:'#b1c2e7','center',600);
+    const axes=parts.map((h,i)=>note.includes(h)?i:-1).filter(i=>i>=0);
+    if(axes.length>1)line(x,ry+axes[0]*74,x,ry+axes[1]*74,selected?5:3,selected?'#ffffffad':'#adc7ff63');
+    for(let [ix,h] of parts.entries()){
+     const y=ry+74*ix,col=cols[h];
+     if(!note.includes(h)){circle(x,y,selected?5:3.5,selected?'#d7e6ff':'#5c709e');continue}
+     const r=selected?27:22.5;
+     if(selected)glow(x,y,46,col+'70');
+     circle(x,y,r,selected?col:ink);
+     if(selected)circle(x,y,r+4,white,2.3);else circle(x,y,r,col,2.7);
+     num(h,x,y+1,r*1.29,selected?ink:col)
+    }
+   }
+  }
+ }
+ if(intro||end){
+  const phaseAge=intro?t:t-40;
+  orbit(1170,444,324+7*Math.sin(phaseAge*.5),t);
+  const ch=2*ease(phaseAge/4);
+  piece('H',1376,281+ch,310,end);
+  piece('S',938,323+ch,316,end);
+  piece('K',1146,528+ch,420,end);
+  const x=81+18*(1-ease(phaseAge*2));
+  box(x,207,238,54,14,accent);txt('中级  /  第 '+c.id+' 课',x+119,235,29,ink,'center',750);
+  head(intro?c.title:'轮到你了',x-5,369,115);
+  if(intro){
+   fit(c.focus,x,505,39,610,white);
+   for(let [i,h] of parts.entries())label(h,x+97+213*i,648,true);
+  }else{
+   fit(c.id===12?'手机点军鼓和底鼓，轮流敲。':'两件乐器同时亮起，就用两指齐敲。',x,496,38,620,white);
+   for(let [i,h] of parts.entries())label(h,x+88+210*i,627)
+  }
+ }else{
+  if(lesson){
+   const q=t<8?0:2;
+   txt(phase,83,194,33,accent,'left',780);
+   head(teaching[q],80,285,Math.min(68,670/teaching[q].length));
+   fit(teaching[q+1],83,389,38,681,white);
+   fit(t<8?(c.id===12?'这次只用军鼓和底鼓。':'竖线连起来的亮点要同时敲。'):c.id===13?'两件乐器同时亮，双手就一起敲。':c.tip,83,454,32,677,muted);
+   for(let [i,h] of parts.entries()){
+    const x=890+i*262;
+    piece(h,x,284,232);label(h,x,463,true)
+   }
+  }else{
+   txt(phase,78,194,44,accent,'left',780);
+   if(prep){
+    num(24-Math.floor(t),159,328,153+hot*13,white);
+    txt('听完四声再敲',78,453,32,muted)
+   }else{
+    head('第 '+(beat%4+1)+' 拍',78,310,57);
+    txt('第 '+(barId+1)+' 小节',82,393,35,muted);
+    txt(solo?'只剩节拍声':t<20?'先听再跟敲':t<30?'跟着鼓声敲':'接着独立敲',82,459,31,accent)
+   }
+   for(let [i,h] of parts.entries()){
+    const x=535+i*407;
+    piece(h,x,267,300,prep);label(h,x,468)
+   }
+   const count=active.length>1?'一起敲':active.length===1?names[active]:'空一格';
+   if(!prep){
+    const col=active.length===1?cols[active]:white;
+    box(82,551,149,53,16,col+'15');
+    txt(count,156,580,29,col,'center',750)
+   }
+  }
+  grid();
+ }
+ mark(79,66,47);textAt('鼓点练习室',141,68,34,white,770,'left',fontZH,.05,1);
+ if(!intro&&!end){line(353,49,353,85,2,'#a7bde78c');txt(c.id+'   '+c.title,381,69,32,muted)}
+ num('60 BPM',1519,69,34,white,'right');
+ for(let i=0;i<4;i++)box(1148+46*i,60,36,13,6,Math.floor(t)%4===i?accent:'#abbfed5a');
+ bar(78,861,1443,5,t/44);
+ g.restore()
+}
+
+const kitNames={S:'军鼓',K:'底鼓',H:'踩镲'},kitShort={S:'军',K:'底',H:'镲'},
+ kitKeys={S:'F',K:'空格',H:'J'},kitColors={S:'#60eaff',K:'#ff9865',H:'#dcff41'},kitHands=['S','K','H'];
+let catalogTab=0,kitPart=0;
+const isKit=()=>course.id>=12;
+function kitsplit(c=course){
+ return c.id===12?['SK','S','K']:c.id===13?['SH','S','H']:['SKH','SK','H']
+}
+function partLabel(i){
+ const code=kitsplit()[i];
+ return !i?'完整练习':code==='SK'?'只练双鼓':'只练'+kitNames[code];
+}
+function trialCourse(){
+ if(!isKit()||!kitPart)return course;
+ const filter=kitsplit()[kitPart];
+ return {...course,pattern:course.pattern.map(s=>[...s].filter(h=>filter.includes(h)).join(''))}
+}
+function scoreKey(){
+ return course.id+'-'+bpm+(isKit()&&kitPart?'-part'+kitPart:'')
+}
+function syncSpeed(){
+ const last=Number(getPref(isKit()?'kitSpeed':'speed'));
+ bpm=(isKit()?[45,60,75,90]:[45,60,75]).includes(last)?last:60;
+}
+function chooseCourse(c){
+ if(!c)return;
+ const diff=isKit()!==(c.id>11);
+ course=c;kitPart=0;
+ if(diff)syncSpeed();
+ catalogTab=+isKit();storePref('lesson',course.id);
+ go('menu')
+}
+function switchbar(x,y,w,h,items,selected,acts,sz=27){
+ const dw=(w-10)/items.length;
+ box(x,y,w,h,h*.32,'#050b23c0');box(x,y,w,h,h*.32,'#d3dfff3a',1.4);
+ for(let i=0;i<items.length;i++){
+  const at=x+5+i*dw,on=selected===i;
+  if(on){box(at,y+5,dw,h-10,h*.27,'#354fc1');box(at+.8,y+5.8,dw-1.6,h-11.6,h*.27,'#94bbffba',1.6)}
+  textAt(items[i],at+dw/2,y+h/2+1,sz,on?white:muted,on?750:590,'center');
+  area(acts[i],acts[i].startsWith('speed')?acts[i].slice(5)+' BPM':items[i],at,y,dw,h,acts[i])
+ }
+}
+function allCourses(){
+ const m=small,x=W/2,top=H/2-(m?468:266),w=m?667:1248,l=x-w/2;
+ const list=catalogTab?kitCourses:courses.slice(0,11);
+ const P=list.filter(c=>personal(c)>=8000).length;
+ ground(W,H,x*.57,top,1.23*Math.max(W,H),true);header('catalog');
+ switchbar(l,top-(m?11:32),m?w:727,m?91:76,['入门  ·  小军鼓','中级  ·  架子鼓'],catalogTab,['tab0','tab1'],m?32:29);
+ textAt(P+' / '+list.length+' 课达到 8000 分',m?x:l+w,top+(m?119:8),m?28:27,lime,640,m?'center':'right');
+ const cols=m?2:3,dx=(w+18)/cols,dy=m?139:136,base=top+(m?161:70);
+ for(const [i,c] of list.entries()){
+  const xx=l+i%cols*dx,y=base+Math.floor(i/cols)*dy,ww=dx-18,a=c.id===course.id,score=personal(c);
+  box(xx,y,ww,dy-15,23,a?'#2846ae':'#b4cdff12');box(xx+1,y+1,ww-2,dy-17,22,a?lime:'#b9d7ff30',a?3:2);
+  num(tagNum(c.id),xx+24,y+39,m?33:32,a?lime:aqua,'left');
+  textAt(c.title,xx+(m?81:91),y+39,m?34:32,white,740);
+  textAt(score?'最高 '+score+' 分':a?'当前课程':'尚未得分',xx+26,y+89,m?26:24,score>=8000?lime:muted,550);
+  if(score)bar(xx+ww-107,y+86,82,6,score/10000);
+  area('pick'+c.id,'第'+c.id+'课 '+c.title,xx,y,ww,dy-15,'pick'+c.id)
+ }
+ const cx=l+(cols-1)*dx,cy=base+Math.floor(11/cols)*dy;
+ action('cal','节拍校准',cx,cy,dx-18,dy-15,'ghost','','cal',m?32:30);
+ if(catalogTab)action('howkit','三轨玩法',cx-dx,cy,dx-18,dy-15,'ghost','question','howkit',m?32:30);
+}
+function kitHome(now){
+ const m=small,x=W/2,y=H/2,ex=clamp((H-1270)/2,0,180),top=y-606-ex*.72;
+ const px=m?x:x+333,py=m?y-127-ex*.19:y-28;
+ const chosen=kitsplit()[kitPart],all=kitsplit()[0],best=records[scoreKey()];
+ const desc='第 '+course.id+' 课    /    中级架子鼓';
+ ground(W,H,px,py,m?978:999);
+ orbit(px,py,m?252:313,now);
+ const bw=m?626:555,l=m?x-bw/2:x-628;
+ const cy=m?y+164+ex*.32:y+13,ht=m?84:72;
+ const head=kitPart?(kitsplit()[0].split('').filter(z=>!chosen.includes(z)).map(z=>kitNames[z]).join('、')+'自动伴奏'):(course.id===12?'点乐器试音':'横线相连的音符一起敲');
+ if(m){
+  textAt(desc,x,top+123,31,lime,720,'center');
+  headline(course.title,x,top+203,81);
+  textAt(course.focus,x,top+282,Math.min(34,654/course.focus.length),muted,590,'center')
+ }else{
+  line(l+4,y-288,l+63,y-288,6,lime);
+  textAt(desc,l+84,y-288,28,lime,760);
+  keyTitle(course.title,l-4,y-193,106);
+  textAt(course.focus,l,y-103,Math.min(32,585/course.focus.length),muted,550);
+ }
+ const gap=m?229:237;
+ for(let [i,h] of kitHands.entries()){
+  const cx=px+(i-1)*gap,p=py+(i===1?(m?3:45):m?-10:-27)+Math.sin(now*1.55+i*2)*3;
+  const dt=now-sideAt[h],c=kitColors[h],sz=m?204:250;
+  alpha(all.includes(h)?1:.55,()=>{
+   glow(cx,p,sz*.75,dt<.21?c+'b5':'#0617469c',.83);kitPiece(h,cx,p,sz,dt);
+   if(dt<.27)splash(cx,p,sz*.58,dt);
+  });
+  const barY=py+(m?152:201);
+  box(cx-93,barY-33,186,66,23,c+'1a');box(cx-93,barY-33,186,66,23,c+'87',2);
+  textAt(kitNames[h]+(m?'':'  '+kitKeys[h]),cx,barY+1,m?35:27,c,710,'center');
+  area(h,kitNames[h]+'试音',cx-gap/2,py-(m?144:179),gap,m?343:426,h)
+ }
+ if(!m)textAt(head,px,py+289,27,white,600,'center');
+ textAt('分轨练习',l,cy-(m?39:30),m?29:26,white,680);
+ if(m)textAt(head,l+bw,cy-39,26,muted,550,'right');
+ switchbar(l,cy,bw,ht,[0,1,2].map(partLabel),kitPart,['part0','part1','part2'],m?29:26);
+ const ty=cy+(m?180:146);
+ textAt('练习速度   BPM',l,ty-(m?38:30),m?29:26,white,680);
+ textAt(best==null?(bpm===90?'挑战速度':''):('最高 '+best+' 分'),l+bw,ty-(m?38:30),m?27:25,lime,610,'right');
+ switchbar(l,ty,bw,ht,['45','60','75','90'],[45,60,75,90].indexOf(bpm),['speed45','speed60','speed75','speed90'],m?33:29);
+ const aY=ty+(m?126:102);
+ action('demo','看示范 44秒',l,aY,bw*.48,m?99:83,'ghost','play','demo',m?30:27);
+ action('play','开始练习',l+bw*.51,aY,bw*.49,m?99:83,'fill','sticks','play',m?33:29);
+ header('menu')
+}
+function kitHelp(){
+ const m=small,x=W/2,y=H/2,w=m?667:902,h=m?974:687,l=x-w/2+44,top=y-h/2;
+ alpha(.87,()=>{g.fillStyle='#04071d';g.fillRect(0,0,W,H)});
+ box(x-w/2,top,w,h,39,'#111f4a');box(x-w/2,top,w,h,39,'#b2ccff52',2);
+ headline('三轨怎么玩',x,top+78,m?54:48);targets=[];
+ for(let [i,v] of kitHands.entries()){
+  const px=x+(i-1)*(m?194:254),py=top+(m?217:190);
+  kitPiece(v,px,py,m?153:148,99);
+  textAt(kitNames[v],px,py+99,m?35:30,kitColors[v],710,'center');
+  textAt(['左手 · F','右脚 · 空格','右手 · J'][i],px,py+146,m?26:24,white,580,'center')
+ }
+ const lines=m?['手机点左、中、右三列，底鼓用手指代替脚。','两音横线相连时，用两根手指一起敲。','想分开练？选「只练」让另一部分自动伴奏。','整套练习的成绩会显示在课程表里。']:['手机点左、中、右三列，底鼓用手指代替脚。横线相连的音一起敲。','选「只练」让另一部分自动伴奏。课程表只统计完整练习。'];
+ for(let [i,a] of lines.entries())textAt(a,x,top+(m?456:410)+i*(m?74:52),Math.min(m?30:28,(w-71)/a.length),muted,570,'center');
+ textAt('先听四声预备，等音符中心对准圆圈再敲。',x,top+h-(m?213:157),m?28:27,lime,610,'center');
+ action('cal','节拍校准',l,top+h-(m?150:114),(w-107)/2,m?96:72,'ghost','','cal',30);
+ action('close','知道了',x+10,top+h-(m?150:114),(w-107)/2,m?96:72)
+}
+
+function kitPanel(t,now){
+ const m=small,X=W/2,Y=H/2,c=course,step=judge.step,b=t/step;
+ const parts=kitsplit(),active=parts[kitPart],all=parts[0];
+ const top=m?390:138,railEnd=H-(m?353:247),travel=railEnd-top;
+ const pitch=m?Math.min(294,W/3):229,R=m?64:48;
+ const span=Math.min(3.25,travel/(R*(c.sub===4?7.65:c.sub===3?5.8:3.93)));
+ const ratio=n=>((n.beat-b)/span),slot=h=>kitHands.indexOf(h)-1,at=(h,q=0)=>X+slot(h)*pitch*(1-.105*clamp(q));
+ const waiting=b<0&&!judge._next,frac=b-Math.floor(b),pulse=Math.exp(-7*frac);
+ const activeArea=m?365:127;
+ const err='#ff9579';
+ ground(W,H,X,railEnd,Math.max(1000,H*1.08),true);
+ const padY=H-(m?205:139),labelY=H-(m?70:49);
+ for(let [i,h] of kitHands.entries()){
+  const col=kitColors[h],xx=at(h),xx0=at(h,1),on=active.includes(h),auto=!on&&all.includes(h);
+  let d=now-sideAt[h];
+  if(auto&&t>=0){
+   let k=Math.floor(b*c.sub);
+   for(let j=k;j>=Math.max(0,k-4*c.sub);j--)if(c.pattern[j%c.pattern.length].includes(h)){d=Math.min(d,t-step*j/c.sub);break}
+  }
+  const recentHit=d<.28;
+  alpha(on?1:auto?.6:.3,()=>{
+   const fill=g.createLinearGradient(0,top,0,railEnd);
+   fill.addColorStop(0,col+'00');fill.addColorStop(.43,col+'1a');fill.addColorStop(1,'#060d36e0');
+   g.beginPath();g.moveTo(xx0-R,top);g.lineTo(xx0+R,top);g.lineTo(xx+R*1.52,railEnd);
+   g.lineTo(xx-R*1.52,railEnd);g.closePath();g.fillStyle=fill;g.fill();
+   const lineG=g.createLinearGradient(0,top,0,railEnd);
+   lineG.addColorStop(0,col+'00');lineG.addColorStop(1,col+'99');
+   for(let z of [-1,1])line(xx0+z*R,top,xx+z*R*1.52,railEnd,2.3,lineG);
+   for(let k=Math.ceil(b);k<b+span;k++){
+    const q=(k-b)/span,hh=R*(1.52-.52*q),y=railEnd-travel*q;
+    alpha(.5*(1-q),()=>line(at(h,q)-hh+2,y,at(h,q)+hh-2,y,k%4===0?5:2,col))
+   }
+   const color=recentHit?col:'#141d48';
+   glow(xx,railEnd,R*1.87,col+'35');
+   circle(xx,railEnd,R*1.12,ink);circle(xx,railEnd,R*1.08,col,4);
+   circle(xx,railEnd,R*(.84+.085*pulse),color);
+   if(on)textAt(kitShort[h],xx,railEnd,R*.86,recentHit?ink:col+'9a',780,'center');
+   else textAt(auto?'自动':'休息',xx,railEnd,m?31:24,col,650,'center');
+   if(recentHit)alpha((1-d/.28)**2,()=>{
+    circle(xx,railEnd,R*(1.16+ease(d/.28)*.56),white,R*.071);
+    splash(xx,railEnd,R*1.73,d,1)
+   });
+   kitPiece(h,xx,padY,m?178:139,d);
+   const ww=m?Math.min(pitch*.9,251):219,hh=m?99:69;
+   box(xx-ww/2,labelY-hh/2,ww,hh,22,col+(recentHit?'55':'1b'));
+   box(xx-ww/2,labelY-hh/2,ww,hh,22,col+'aa',2.6);
+   const name=kitNames[h]+(m?'':'  '+kitKeys[h]);
+   textAt(name,xx,labelY+1,m?39:27,col,750,'center')
+  });
+  const left=m?i*W/3:xx-pitch/2;
+  area(h,kitNames[h]+'击打',left,activeArea,m?W/3:pitch,H-activeArea,h)
+ }
+ for(let i=judge.targets.length-1;i>=0;i--){
+  if(judge.notes[i])continue;
+  const note=judge.targets[i],q=ratio(note);
+  if(q>=1)continue;
+  const xx=at(note.hand,q),yy=railEnd+Math.min(R*1.18,-q*travel);
+  const col=kitColors[note.hand],r=R*(.845-.205*clamp(q));
+  alpha(clamp((1-q)*6)*clamp((yy-top)/(r*.9)),()=>{
+   if(i>0&&judge.targets[i-1].beat===note.beat&&!judge.notes[i-1]){
+    const lx=at(judge.targets[i-1].hand,q);
+    line(lx,yy,xx,yy,r*.21,'#101630');
+    line(lx,yy,xx,yy,r*.083,'#ffffffde');
+   }
+   circle(xx,yy+5,r*1.05,'#070b2f');circle(xx,yy,r,col);circle(xx,yy,r*.87,'#16244b36',r*.05);
+   textAt(kitShort[note.hand],xx,yy+1,r*1.09,ink,820,'center')
+  })
+ }
+ const barW=m?Math.min(W-78,740):680,barTop=m?157:108,dw=(barW-3*12-15*6)/16;
+ for(let k=0;k<16;k++){
+  let x=X-barW/2+k*(dw+6)+Math.floor(k/4)*12;
+  let color=b>=k?white:'#ffffff29';
+  for(let i=0;i<judge.targets.length;i++){
+   if(Math.floor(judge.targets[i].beat)!==k||!judge.notes[i])continue;
+   const kind=judge.notes[i].kind;
+   if(kind==='miss'||kind==='wrong'){color=err;break}
+   color=kind==='perfect'?lime:aqua
+  }
+  box(x,barTop,dw,11,6,color);
+  if(Math.floor(b)===k)box(x,barTop+16,dw,4,3,white)
+ }
+ const ev=lastVerdict,k=ev?.kind,del=ev?.delta||0,hit=ev&&judge.targets[ev.index];
+ const lined=!!hit&&((judge.targets[ev.index-1]?.at===hit.at)||(judge.targets[ev.index+1]?.at===hit.at));
+ const primary=waiting?'预备  '+clamp(Math.ceil(-b),1,4):!ev?'看准鼓面':k==='wrong'?'错轨':k==='extra'?'多敲了':k==='early'||ev.early?'太早了':k==='miss'?'漏拍':k==='perfect'?'正中！':del<0?'稍早':'稍晚';
+ const detail=waiting?kitPart?partLabel(kitPart):c.id===12?'底鼓先响':'连线一起敲':!ev?partLabel(kitPart):k==='wrong'?'这下敲'+kitNames[hit.hand]:k==='extra'?'等下个音符':k==='early'||ev.early?'等圆心重合':k==='miss'?(lined?'双音要同时':'接着往下敲'):(del===0?'正好踩中':(del<0?'早 ':'晚 ')+Math.abs(del)+' 毫秒');
+ const col=k==='perfect'||waiting?lime:!ev||k==='good'?white:err;
+ if(m){
+  const wing=Math.min(288,W*.35);
+  num(judge.combo,X-wing,251,69);textAt('连击',X-wing,323,30,muted,570,'center');
+  num(judge.points,X+wing,251,54);textAt('得分',X+wing,323,30,muted,570,'center');
+  headline(primary,X,249,49,col);textAt(detail,X,323,30,muted,630,'center')
+ }else{
+  let d=Math.min(562,W*.369);
+  textAt('连击',X-d,Y-113,32,muted,630,'center');num(judge.combo,X-d,Y-12,112);
+  textAt('得分  '+judge.points,X-d,Y+91,33,white,700,'center');
+  headline(primary,X+d,Y-72,57,col);
+  textAt(detail,X+d,Y+11,31,muted,600,'center');
+  textAt(partLabel(kitPart),X+d,Y+105,28,aqua,600,'center')
+ }
+}
+function kitPhoneFilm(t){
+ const c=course,x=W/2,s=c.sub,yp=H-(small?208:147),top=144,room=yp-top,phase=t<4?c.title:t<8?'第一小节':t<12?'第二小节':t<20?'看我示范':t<24?'预备  '+Math.ceil(24-t):t<32?'一起敲':t<40?'自己敲':'轮到你了';
+ const pause=t>=20&&t<24||t>=40,kt=t<4?t:t<20?(t-4)%8:pause?0:(t-24)%8;
+ const idx=Math.floor(kt*s+1e-6),first=Math.floor(kt/4)*4*s;
+ ground(W,H,x,H*.35,1120,true);
+ const help=t<8?c.focus:t<12?c.tip:t<20?(c.id===12?'橙色敲底鼓，蓝色敲军鼓':'同一列有两个点，两件乐器一起响'):t<24?'听完四声预备，照下方的谱子敲':t<32?'跟着鼓声，点下方对应的乐器':t<40?'只听节拍器，自己完成两小节':'点「开始练习」，可以先选分轨';
+ headline(phase,x,top+room*.06,56);
+ textAt(help,x,top+room*.147,Math.min(34,668/help.length),muted,620,'center');
+ const rawW=Math.min(684,W-36),left=x-rawW/2,aw=rawW-109,dw=aw/(4*s),py=top+room*.322;
+ let h0=Math.min(76,room*.075);
+ box(left,py-60,rawW,h0*3+78,25,'#060f35ca');
+ let active=idx-first;
+ for(let i=0;i<4*s;i++){
+  const xx=left+99+(i+.5)*dw,live=!pause&&active===i;
+  if(i%s===0)line(xx-.5*dw,py-46,xx-.5*dw,py+h0*3,1.5,'#adcaff55');
+  if(live)box(xx-.48*dw,py-46,.96*dw,3*h0+45,12,'#ffffff26');
+  const part=i%s,word=part===0?Math.floor(i/s)+1:s===2?'和':s===3?['','哒','啦'][part]:['','e','和','a'][part];
+  textAt(String(word),xx,py-19,Math.min(29,dw*.66),live?white:muted,630,'center');
+  for(let [rr,h] of kitHands.entries()){
+   const yy=py+(rr+.5)*h0,col=kitColors[h],on=c.pattern[first+i].includes(h);
+   if(i===0)textAt(kitNames[h],left+46,yy,28,col,700,'center');
+   circle(xx,yy,on?Math.min(dw*.385,h0*.32):4,on?col:'#d2e0ff56');
+   if(live&&on)circle(xx,yy,Math.min(dw*.45,h0*.38),white,3.5)
+  }
+ }
+ const padY=top+room*.73;
+ for(let [i,h] of kitHands.entries()){
+  const pos=x+(i-1)*225,col=kitColors[h];
+  let dt=99;
+  if(!pause&&t<32)for(let j=idx;j>=0;j--)if(c.pattern[j].includes(h)){dt=kt-j/s;break}
+  dt=Math.min(normalTime()-sideAt[h],dt);
+  glow(pos,padY,141,dt<.19?col+'88':'#0a154257');
+  kitPiece(h,pos,padY,203,dt);
+  const ly=padY+142;box(pos-102,ly-38,204,76,22,col+(dt<.19?'45':'19'));box(pos-102,ly-38,204,76,22,col+'84',2);
+  textAt(kitNames[h],pos,ly+1,35,col,750,'center')
+ }
+ header('learn')
+}
+
+courses.push(...kitCourses);
 const canvas=document.querySelector('#stage'),buttons=document.querySelector('#buttons'),slider=document.querySelector('#position'), readout=document.querySelector('#readout'),waiting=document.querySelector('#waiting');
 const frame=document.createElement('canvas');frame.width=1600;frame.height=900;
 let ac,mix,sounds={},sources=new Set(),zero=0,frozen=0,lastKey='',ready=false,seq=0,lastRender=-100,lastDrum=-10,dragging=false,preDrag=false,dragMode=false,lessonResponse='',press=-10;
@@ -1191,9 +1965,9 @@ function audioOn(){
   if(!A)return;
   try{
    ac=new A({latencyHint:'interactive'});mix=ac.createGain();mix.gain.value=mute?0:.82;mix.connect(ac.destination);
-   const prepare=(type,v)=>{let a=instrument(type,ac.sampleRate,v);let b=ac.createBuffer(1,a.length,ac.sampleRate);b.getChannelData(0).set(a);return b};
+   const prepare=(type,v)=>{let a=kitHands.includes(type)?kitInstrument(type,ac.sampleRate,v):instrument(type,ac.sampleRate,v);let b=ac.createBuffer(1,a.length,ac.sampleRate);b.getChannelData(0).set(a);return b};
    sounds.pad=[-1,0,1].map(v=>prepare('pad',v));
-   for(let type of ['one','click'])sounds[type]=[prepare(type,0)];
+   sounds.S=sounds.pad;for(let type of ['K','H'])sounds[type]=[-1,0,1].map(v=>prepare(type,v));for(let type of ['one','click'])sounds[type]=[prepare(type,0)];
   }catch(e){ac=null;return}
  }
  if(ac.state!=='running')ac.resume().catch(()=>{});
@@ -1219,10 +1993,18 @@ function getPref(name){if(guestMode)return null;try{return localStorage.getItem(
 function setTimeline(start,lead=0){
  quiet();frozen=start;zero=clock()+lead-start;
  if(mode==='learn'){
-  rehearsal=new DrumJudge(course,60);
-  (course.id===1?lessonCues:filmCues(course)).forEach(([s,k,v],i)=>{if(s>=start-.001)playTone(k,zero+s,v*.91,i)})
+  rehearsal=isKit()?new KitJudge(course,60):new DrumJudge(course,60);
+  (course.id===1?lessonCues:isKit()?kitCues(course):filmCues(course)).forEach(([s,k,v],i)=>{if(s>=start-.001)playTone(k,zero+s,v*.91,i)})
  }else if(mode==='play'||mode==='calRun'){
   const cal=mode==='calRun';
+  if(!cal&&isKit()&&kitPart){
+   const play=kitsplit()[kitPart];
+   course.pattern.concat(course.pattern).forEach((chord,i)=>{
+    const s=i/course.sub*judge.step;
+    if(s>=start-.0001)for(let h of chord)if(!play.includes(h))
+     playTone(h,zero+s,h==='H'?.46:.58,i)
+   })
+  }
   for(let j=-4;j<(cal?8:16);j++){
    const s=j*(cal?.75:judge.step);
    if(s>=start-.0001)playTone(j%4===0?'one':'click',zero+s,j%4===0?.67:.49,0)
@@ -1231,21 +2013,22 @@ function setTimeline(start,lead=0){
 }
 function go(where){
  quiet();showHelp=paused=dragging=false;mode=where;lastKey='';lastVerdict=null;verdictAt=strikeAt=-10;lessonResponse='';press=-10;
- recent.R=recent.L=sideAt.R=sideAt.L=-10;
+ for(const h of ['R','L',...kitHands])recent[h]=sideAt[h]=-10;
+ if(where==='catalog')catalogTab=+isKit();
  if(mode==='play'){
-  judge=new DrumJudge(course,bpm);setTimeline(-4*judge.step,.16);
+  judge=isKit()?new KitJudge(trialCourse(),bpm):new DrumJudge(course,bpm);setTimeline(-4*judge.step,.16);
   readout.textContent=course.title+'，'+bpm+' BPM。四声预备后敲'+judge.targets.length+'下。'
  }else if(mode==='learn'){
   setTimeline(0,.13);readout.textContent='44秒示范，按 P 暂停。'
  }else if(mode==='result'){
-  const k=course.id+'-'+bpm;
+  const k=scoreKey();
   recordSet=judge.points>(records[k]||0);records[k]=Math.max(records[k]||0,judge.points);
   storePref(k,records[k]);readout.textContent=judge.points+'分，击中'+(judge.perfect+judge.good)+'下。'+judge.tip();
  }else if(mode==='calRun'){
   calTaps=Array(8).fill(null);proposal=null;
   if(mute){mute=false;if(mix)mix.gain.value=.82}
   setTimeline(-3,.18);
- }else readout.textContent=mode==='menu'?course.title+'。'+course.focus:mode==='catalog'?'11节课，选择课程。':'节拍校准。'
+ }else readout.textContent=mode==='menu'?course.title+'。'+course.focus:mode==='catalog'?'21节课，选择课程。':'节拍校准。'
 }
 function remember(e){
  if(!e)return;
@@ -1271,11 +2054,11 @@ function hit(hand,event){
  if(mode==='learn'&&aligned>=23.78&&aligned<40){
   let e=rehearsal.hit(aligned-24,hand);
   if(e){
-   lessonResponse=e.kind==='perfect'?'正中！':e.kind==='good'?(e.delta<0?'早 ':'晚 ')+Math.abs(e.delta)+' 毫秒':e.kind==='wrong'?'换另一只手':e.kind==='early'?'太早了':e.kind==='extra'?'多敲了':'稍微晚了';
+   lessonResponse=e.kind==='perfect'?'正中！':e.kind==='good'?(e.delta<0?'早 ':'晚 ')+Math.abs(e.delta)+' 毫秒':e.kind==='wrong'?(isKit()?'看准乐器':'换另一只手'):e.kind==='early'?'太早了':e.kind==='extra'?'多敲了':'稍微晚了';
    press=now
   }
  }
- playTone('pad',clock(),.84,seq++%3)
+ playTone(kitHands.includes(hand)?hand:'pad',clock(),kitHands.includes(hand)?hand==='H'?.56:.73:.84,seq++%3)
 }
 function hold(){
  if(mode!=='play'&&mode!=='learn')return;
@@ -1290,6 +2073,10 @@ function hold(){
 function doAction(act,ev){
  if(!ready)return;audioOn();
  if(['tap','L','R'].includes(act))hit(act==='L'?'L':'R',ev);
+ else if(kitHands.includes(act))hit(act,ev);
+ else if(act==='tab0'||act==='tab1'){catalogTab=Number(act.slice(-1));readout.textContent=catalogTab?'中级架子鼓，10节课。':'入门小军鼓，11节课。'}
+ else if(act.startsWith('part')){kitPart=Number(act.slice(-1));readout.textContent=partLabel(kitPart)}
+ else if(act==='howkit')showHelp=true;
  else if(act==='play'||act==='again')go('play');
  else if(act==='demo')go('learn');
  else if(act==='back')go('menu');
@@ -1305,11 +2092,12 @@ function doAction(act,ev){
  else if(act==='help'||act==='close')showHelp=!showHelp;
  else if(act==='next'||act.startsWith('pick')){
   let n=act==='next'?course.id+1:Number(act.slice(4));
-  if(n>11)go('catalog');
-  else{course=courses[n-1];storePref('lesson',course.id);go('menu')}
+  if(act==='next'&&isKit()&&kitPart){kitPart=kitPart===1?2:0;go('menu')}
+  else if(n>courses.length)go('catalog');
+  else chooseCourse(courses[n-1]);
  }
  else if(act.startsWith('speed')){
-  bpm=Number(act.slice(5));storePref('speed',bpm);readout.textContent='练习速度 '+bpm+' BPM'
+  bpm=Number(act.slice(5));storePref(isKit()?'kitSpeed':'speed',bpm);readout.textContent='练习速度 '+bpm+' BPM'
  }
  else if(act.startsWith('seek')){
   paused=false;press=-10;setTimeline(Number(act.slice(4)),.08)
@@ -1320,14 +2108,15 @@ function place(el,rect){
  Object.assign(el.style,{left:rect.x/W*100+'%',top:rect.y/H*100+'%',width:rect.w/W*100+'%',height:rect.h/H*100+'%'})
 }
 function controls(t){
- let k=[W,H,course.id,mode,paused,showHelp,mute,bpm].join('|');
+ let k=[W,H,course.id,mode,paused,showHelp,mute,bpm,kitPart,catalogTab].join('|');
  if(lastKey!==k){
   lastKey=k;buttons.replaceChildren();
   targets.forEach(o=>{
    const b=document.createElement('button');b.type='button';b.dataset.role=o.act;b.setAttribute('aria-label',o.label);
    if(o.act.startsWith('speed'))b.setAttribute('aria-pressed',o.act==='speed'+bpm?'true':'false');
+   if(o.act.startsWith('part')||o.act.startsWith('tab'))b.setAttribute('aria-pressed',Number(o.act.slice(-1))===(o.act.startsWith('tab')?catalogTab:kitPart)?'true':'false');
    place(b,o);buttons.appendChild(b);
-   if(['tap','L','R'].includes(o.act)){
+   if(['tap','L','R',...kitHands].includes(o.act)){
     b.classList.add('pad');
     // Strike on contact. Some mobile/embedded views synthesize a delayed
     // zero-detail click at release. Keep keyboard and assistive activations.
@@ -1372,6 +2161,7 @@ function paint(force=false){
  if(mode==='learn'&&now-press<.5&&!paused){
   let cx=W/2,cy=small?(course.id===1?H/2-298:H/2-297):Math.min(W-213,(H-178)*16/9)*.46;
   if(!small)cx-=Math.min(W-213,(H-178)*16/9)*.26;
+  if(isKit()){cx=W/2;cy=small?144+(H-352)*.207:H-178}
   alpha(clamp((.5-now+press)*6),()=>{box(cx-136,cy-30,272,60,27,lime);textAt(lessonResponse,cx,cy,29,ink,780,'center')})
  }
  controls(t)
@@ -1414,6 +2204,7 @@ window.addEventListener('keydown',e=>{
   e.preventDefault();if(e.repeat||dragging)return;
   if(paused){doAction('resume');return}
   if(course.id===1||mode==='calRun')doAction('tap',e);
+  else if(isKit())doAction(({KeyF:'S',Space:'K',KeyJ:'H'})[e.code],e);
   else if(e.code!=='Space')doAction(e.code==='KeyF'?'L':'R',e)
  }else if(e.key==='Escape'){
   if(showHelp)doAction('close');else if(mode==='play')doAction('toggle');else if(mode!=='menu')doAction('back')
@@ -1428,8 +2219,8 @@ document.addEventListener('visibilitychange',()=>{
  }
 });
 window.addEventListener('resize',resize);
-for(let c of courses)for(let speed of [45,60,75]){
- const k=c.id+'-'+speed;
+for(let c of courses)for(let speed of [45,60,75,90])for(let add of (c.id<12?['']:['','-part1','-part2'])){
+ const k=c.id+'-'+speed+add;
  const n=getPref(k);
  if(n!==null&&+n>=0&&+n<=10000)records[k]=+n;
 }
@@ -1437,7 +2228,8 @@ if([45,60,75].includes(+getPref('speed')))bpm=+getPref('speed');
 if(Math.abs(+getPref('offset'))<=200)offset=+getPref('offset');
 const specific=Number(location.hash.slice(1));
 course=courses[(specific||+getPref('lesson'))-1]||courses[0];
-window.addEventListener('hashchange',()=>{const c=courses[Number(location.hash.slice(1))-1];if(c){course=c;go('menu');paint(true)}});
+catalogTab=+isKit();syncSpeed();
+window.addEventListener('hashchange',()=>{const c=courses[Number(location.hash.slice(1))-1];if(c){chooseCourse(c);paint(true)}});
 
 
 art={};
