@@ -3882,6 +3882,22 @@ function readMeasure(bar){
 function songAction(notes){
  return notes.length?notes.map(h=>songLimb[h.hand]+(h.hand==='K'?'踩':'打')+kitNames[h.hand]).join(' ＋ '):'留空，心里继续数'
 }
+// A drawn slot may contain a slightly early or late recording attack.
+// Turn pages at the barline or its first pickup, then cue the actual attack.
+function guideFrames(view,plan,chart,grid,begin){
+ const times=new Map(chart.hits.map(h=>[h.src,h.at])), events=[];
+ for(let m=0;m<plan.end-plan.start;m++){
+  const data=readMeasure(view.model[begin+m]);
+  for(const [pos,group] of data.slots.entries()){
+   const notes=group.filter(h=>plan.stem==='both'||(h.hand==='K')===(plan.stem==='foot'));
+   const beat=grid.seconds(4*m+pos/data.unit);
+   const at=notes.length?Math.min(...notes.map(h=>times.get(h.src)??beat)):beat;
+   if(pos===0&&at>beat+.001)events.push({m,pos:-1,at:beat,notes:[]});
+   events.push({m,pos,at,notes})
+  }
+ }
+ return events
+}
 function initSongGuide(root,room,options){
  const by=id=>root.querySelector('#'+id),each=(s,f)=>root.querySelectorAll(s).forEach(f);
  const btn=(id,label,cls='')=>`<button type="button" id="sg${id}" class="${cls}">${label}</button>`;
@@ -4092,7 +4108,7 @@ function initSongGuide(root,room,options){
   for(let beat=0;beat<a.count;beat++)playTone(beat%4?'click':'one',t+grid.seconds(beat),plan.pulse?.47:.17,beat);
   if(!plan.pulse)chart.hits.forEach((h,i)=>playTone(h.hand,t+h.at,h.hand==='H'?.32:.57,i));
   playing=true;bar=begin;
-  let data=sheet(),before=-1;controls();
+  const events=guideFrames(view,plan,chart,grid,begin);let data=sheet(),cursor=-1;controls();
   const update=()=>{
    if(!playing||!isOpen())return;
    const time=audible()-t;
@@ -4100,13 +4116,16 @@ function initSongGuide(root,room,options){
     stop();if(!plan.single)mark(plan.id,plan.index,1);
     status('示范结束 · 现在跟原曲练一次。');controls();return
    }
-   if(time>=0){
-    const beat=grid.beat(time),m=clamp(Math.floor(beat/4),0,plan.end-plan.start-1),current=begin+m;
-    if(current!==bar){bar=current;data=sheet();before=-1}
-    const pos=clamp(Math.floor((beat-4*m)*data.unit),0,data.slots.length-1);
-    if(before!==pos){
-     before=pos;
-     const notes=data.slots[pos].filter(h=>plan.stem==='both'||(h.hand==='K')===(plan.stem==='foot'));
+   let next=cursor;
+   while(next+1<events.length&&events[next+1].at<=time+.000001)next++;
+   if(next!==cursor){
+    cursor=next;
+    const {m,pos,notes}=events[cursor],current=begin+m;
+    if(current!==bar){bar=current;data=sheet()}
+    if(pos<0){
+     each('.sgOn',el=>el.classList.remove('sgOn'));
+     by('sgAction').textContent='第 1 拍　等鼓进来'
+    }else{
      const tag='第 '+(Math.floor(pos/data.unit)+1)+' 拍'+(pos%data.unit?' · '+data.count[pos]:'');
      spotlight(pos,notes,tag);
      if(!(pos%data.unit))status((plan.pulse?'听数':phase(plan))+'示范 · '+(m+1)+' / '+(plan.end-plan.start)+' 小节 · '+Math.round(plan.rate*100)+'%')
@@ -4419,7 +4438,7 @@ function initTour(){
   if(mute)doAction('audio');
   busy(true);
   const token=++pending,s=choice,a=basic(s);
-  if(lesson){a.lesson=lesson;if(lesson.hearing||lesson.pulse)a.effect=0}
+  if(lesson){a.lesson=lesson;if(lesson.hearing||lesson.pulse||lesson.whole)a.effect=0}
   try{
    const chart=makeTourChart(s,level,a.begin,a.count/4,a);
    if(!chart.hits.length&&!check&&!lesson?.hearing)throw Error('这段没有可打的音符，请换个片段。');
