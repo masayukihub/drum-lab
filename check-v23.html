@@ -435,12 +435,12 @@ input::-moz-range-thumb,input::-moz-range-track{border:none;background:transpare
 #songGuide{max-width:1000px;margin:0 auto;padding:0 0 35px;--soft:#b7bfd8;--hair:#b3c3ff31}
 #songGuide :is(h1,h2,h3,p){margin:0}
 #songGuide button,#liveRoom #sgFromFree{font-size:14px;color:#dce5fd}
-#songGuide :is(.sgReturn,.sgHead,.sgPager,.sgPair,.sgOptions,.sgLegend div,[data-revisit]){display:flex;align-items:center;justify-content:space-between;gap:10px}
+#songGuide :is(.sgReturn,.sgHead,.sgPager,.sgPair,.sgOptions,.sgLegend :where(div),[data-revisit]){display:flex;align-items:center;justify-content:space-between;gap:10px}
 #songGuide .sgReturn{font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
 #songGuide .sgReturn button{min-width:64px}
 #songGuide #sgBack{text-align:left}
 #songGuide #sgFree,#liveRoom #sgFromFree{color:var(--hi)}
-#songGuide .sgHead{justify-content:flex-start;gap:14px;margin:6px 0 15px}
+#songGuide div.sgHead{justify-content:flex-start;gap:14px;margin:6px 0 15px}
 #songGuide .sgHead .tourRec{width:58px;flex:none}
 #songGuide .sgHead h1{font-size:clamp(22px,4vw,30px);line-height:1.3;letter-spacing:-.025em}
 #songGuide .sgHead p{color:var(--soft);font-size:14px;margin-top:4px}
@@ -548,6 +548,14 @@ input::-moz-range-thumb,input::-moz-range-track{border:none;background:transpare
  #songGuide .sgPair.sgShort{display:flex;margin-top:12px}
  #songGuide #sgQuick{color:var(--hi);border-color:#d9fc4b62;background:#d9fc4b10}
 }
+
+#songGuide[data-stem="hands"] [data-voice="K"],#songGuide[data-stem="foot"] [data-voice]:not([data-voice="K"]){opacity:.44}
+#songGuide .sgHead>div{min-width:0}
+#songGuide .sgHead h1{overflow-wrap:anywhere}
+#songGuide .sgInfo summary{cursor:pointer}
+#songGuide .sgLine .strike{font-size:1em}
+#songGuide .sgLine i.sgOn.strike{background:#d9fc4b42}
+#songGuide .sgTaps button:focus-visible{outline:2px solid var(--hi)}
 
 </style>
 <style>
@@ -3848,7 +3856,7 @@ const songRoute=(id,index)=>'#song-'+id+'-'+(index+1);
 const songClock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 const songLimb={H:'右手',C:'右手',K:'右脚',S:'左手',T:'右手'};
 const songStaffOrder=['C','H','T','S','K'];
-const songLegend={H:'线上 ×',C:'上加线 ×',K:'第 1 间',S:'第 3 间',T:'第 4 间'};
+const songLegend={H:'最上方线上一间 ×',C:'上加线 ×',K:'第 1 间',S:'第 3 间',T:'第 4 间'};
 const songPick=(d,i)=>d.times[4*i]/10000;
 function sectionName(id,i){
  const part=songParts[id]?.[i];
@@ -3914,7 +3922,7 @@ function initSongGuide(root,room,options){
   if(playing)quiet();playing=false;cancelAnimationFrame(frame);
   if(!isOpen())return;
   each('.sgOn',b=>b.classList.remove('sgOn'));
-  if(by('sgQuick'))by('sgQuick').textContent='▶ 听本段';const listen=by('sgHear');if(listen){listen.textContent='▶ 听示范';listen.setAttribute('aria-pressed','false')}
+  if(by('sgQuick'))by('sgQuick').textContent=only?'▶ 听本小节':'▶ 听本段';const listen=by('sgHear');if(listen){listen.textContent='▶ 听示范';listen.setAttribute('aria-pressed','false')}
  }
  function busy(on){
   freeze=on;
@@ -3950,6 +3958,7 @@ function initSongGuide(root,room,options){
   if(freeze)return;
   if(playing){stop();if(hear){status('示范已停止');return}}
   const plan=task(hear);
+  status('正在加载原曲…');
   if(hear){
    const rect=by('sgScore').getBoundingClientRect(),height=room.clientHeight;
    if(rect.bottom>height||rect.top<0)room.scrollTop+=rect.top-10
@@ -3961,6 +3970,27 @@ function initSongGuide(root,room,options){
   each('[data-pulse="'+i+'"],[data-cell="'+i+'"]',el=>el.classList.add('sgOn'));
   by('sgAction').textContent=word+'　'+songAction(notes)
  }
+ function onPart(h){return part==='both'||(h.hand==='K')===(part==='foot')}
+ function focusLimb(){
+  root.dataset.stem=part;
+  const measure=view.model[bar],data=readMeasure(measure);
+  const steps=data.slots.map(g=>g.filter(onPart));
+  const action=steps.findIndex(g=>g.length);
+  if(!playing){
+   const p=action<0?0:action;
+   spotlight(p,steps[p],'第 '+(1+Math.floor(p/data.unit))+' 拍'+(p%data.unit?' · '+data.count[p]:''))
+  }
+  if(!view.silent&&view.level===0){
+   const how=steps.map((g,i)=>{
+    if(!g.length)return '';
+    const sub=i%data.unit,beat=1+Math.floor(i/data.unit);
+    const at=!sub?'第 '+beat+' 拍':data.unit===2?beat+' 的「和」':'第 '+beat+' 拍第 '+(sub+1)+' 格';
+    return at+(g[0].hand==='K'?'踩底鼓':'打军鼓')
+   }).filter(Boolean);
+   const mode=part==='hands'?'左手打军鼓':part==='foot'?'右脚踩底鼓':'左手打军鼓，右脚踩底鼓';
+   by('sgSimple').textContent='第 '+(measure.number+1)+' 小节，'+(how.length?how.join('，')+'。'+mode+'，其余拍子数过去。':'这个声部先休息。心里数完四拍，继续看下一小节。')
+  }
+ }
  function sheet(){
   const measure=view.model[bar],data=readMeasure(measure);
   const selected=data.slots.findIndex(g=>g.length),empty=selected<0;
@@ -3968,7 +3998,7 @@ function initSongGuide(root,room,options){
   by('sgNow').textContent='第 '+(n+1)+' 小节 · '+songClock(songPick(song,n));
   by('sgPrev').disabled=!bar;by('sgAfter').disabled=bar===view.model.length-1;
   const keys=Object.keys(data.rows);
-  const grid=keys.map(k=>`<div class="sgLine" style="--voice:${kitColors[k]}"><span>${songLimb[k]}<b>${kitNames[k]}</b></span>
+  const grid=keys.map(k=>`<div class="sgLine" data-voice="${k}" style="--voice:${kitColors[k]}"><span>${songLimb[k]}<b>${kitNames[k]}</b></span>
     ${data.slots.map((g,i)=>`<i data-cell="${i}" class="${i%data.unit?'':'major'} ${g.some(e=>e.hand===k)?'strike':''}">${g.some(e=>e.hand===k)?'●':'·'}</i>`).join('')}</div>`).join('');
   by('sgPage').innerHTML=`<div class="sgStaff">${notationSVG(data)}</div>
    <div style="--steps:${data.slots.length}" class="sgRoll">
@@ -3989,7 +4019,7 @@ function initSongGuide(root,room,options){
    const svg=e.currentTarget,r=svg.getBoundingClientRect(),col=(e.clientX-r.left)/r.width*390;
    pick(clamp(Math.floor((col-48)/330*data.slots.length),0,data.slots.length-1))
   };
-  if(!playing)spotlight(empty?0:selected,empty?[]:data.slots[selected],label(empty?0:selected));
+  focusLimb();
   return data
  }
  function controls(){
@@ -3997,6 +4027,7 @@ function initSongGuide(root,room,options){
   const all=only?view.model[bar].items:view.base.hits;
   const hands=all.some(h=>h.hand!=='K'),foot=all.some(h=>h.hand==='K');
   if(part==='hands'&&!hands||part==='foot'&&!foot)part='both';
+  if(!playing)focusLimb();
   const pulse=!hands&&!foot;
   const plan=task();
   each('[data-stem]',b=>{
@@ -4023,7 +4054,7 @@ function initSongGuide(root,room,options){
   const s=song,id=s.id,parts=songParts[id],end=index===4;
   const done=parts.filter((_,i)=>progress(id,i)>=2).length;
   const link=(k)=>`<button data-route="${k}" aria-pressed="${k===index}"><b>${sectionName(id,k)}</b><small>${k<4?songClock(songPick(s,parts[k].start)):'全曲'}</small><i>${progress(id,k)>=2?'✓':''}</i></button>`;
-  root.innerHTML=`<header class="sgReturn">${btn('Back','‹ 曲库')}<span>分段课　${done} / 4</span>${btn('Free','自由设置 ›')}</header>
+  root.dataset.stem='both';root.innerHTML=`<header class="sgReturn">${btn('Back','‹ 曲库')}<span>分段课　${done} / 4</span>${btn('Free','自由设置 ›')}</header>
   <div class="sgHead"><span class="tourRec" id="sgDisc"></span><div><h1>${s.title}</h1><p>${s.artist} · ${s.bpm} BPM · ${songClock(s.duration)}</p></div></div>
   <nav class="sgSections" aria-label="原曲教学段落">${[0,1,2,3,4].map(link).join('')}</nav>
   <div class="sgLayout${end?' finish':''}">
@@ -4064,12 +4095,12 @@ function initSongGuide(root,room,options){
   const colors=songStaffOrder.filter(k=>view.base.hits.some(h=>h.hand===k));
   const hint=s.id==='s07'?'本曲以低音、拍弦重音映射鼓组。':'鼓谱从混音识别，格线就近显示，判定保留实际时间。';
   return `<section class="sgInfo"><div class="sgKicker">${label}选段　·　第 ${from+1}–${to} 小节　·　${songClock(songPick(s,from))}–${songClock(songPick(s,to))}</div>
-  <h2>${unit.title}</h2><p>${unit.listen}</p>
+  <h2>${unit.title}</h2><p>${s.id==='s07'?'这首歌用低音和拍弦重音改编鼓谱。':''}${unit.listen}</p>
   <div class="sgPair sgShort">${btn('Quick','▶ 听本段')}${btn('Scroll','看谱慢练 ↓')}</div>
-  <div class="sgCoach"><b>${view.silent?'怎么数拍':'手脚怎么配合'}</b><p>${unit.coach}</p></div>
+  ${!view.silent&&view.level===0?'<div class="sgCoach"><b>双鼓简化 · 跟当前小节打</b><p id="sgSimple"></p></div>':`<div class="sgCoach"><b>${view.silent?'怎么数拍':'手脚怎么配合'}</b><p>${unit.coach}</p></div>`}
   <button id="sgTheory">乐理 ${String(unit.theory).padStart(2,'0')}　${drumTheory[unit.theory-1].title}　›</button>
   <details><summary>读谱和手脚对照</summary>
-  <p>从左往右数。每条竖线开始一拍，一拍两格数「一 和」，四格数「一 哒 和 哒」。同列一起打，圆点表示鼓，叉号表示镲。空格只数不加击。</p>
+  <p>从左往右数。虚线把四拍隔开，一拍两格数「一 和」，四格数「一 哒 和 哒」。同列一起打，圆点表示鼓，叉号表示镲。空格只数不加击。</p>
   <div class="sgLegend">${(colors.length?colors:songStaffOrder).map(k=>`<div><i style="color:${kitColors[k]}">${kitNames[k]}</i><span>${songLegend[k]}</span><b>${songLimb[k]}</b></div>`).join('')}</div>
   <p>按右手主导的架子鼓示范。在手机上用手指代替脚，按橙色底鼓。点谱格可单听这一格。</p>
   <p>${hint}</p></details></section>
@@ -4107,7 +4138,7 @@ function initSongGuide(root,room,options){
   source.start(t,offset,span);
   for(let beat=0;beat<a.count;beat++)playTone(beat%4?'click':'one',t+grid.seconds(beat),plan.pulse?.47:.17,beat);
   if(!plan.pulse)chart.hits.forEach((h,i)=>playTone(h.hand,t+h.at,h.hand==='H'?.32:.57,i));
-  playing=true;bar=begin;
+  playing=true;bar=begin;status('跟着高亮读谱 · '+Math.round(plan.rate*100)+'%');
   const events=guideFrames(view,plan,chart,grid,begin);let data=sheet(),cursor=-1;controls();
   const update=()=>{
    if(!playing||!isOpen())return;
