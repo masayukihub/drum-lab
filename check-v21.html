@@ -283,6 +283,13 @@ input::-moz-range-thumb,input::-moz-range-track{border:none;background:transpare
  #liveRoom .tourHead .tourRec{min-width:57px;width:57px}
  #liveRoom .tourChoice button{font-size:14px}
 }
+@media (max-width:390px) and (max-height:700px) {
+ #liveRoom .tourStage h3{margin:9px 0 5px}
+ #liveRoom .tourHead .tourRec{min-width:50px;width:50px}
+ #liveRoom .tourStage .tourHead h2{font-size:21px}
+ #liveRoom #peakStrip{height:34px}
+}
+#liveRoom .tourChoice button{min-height:44px}
 </style>
 <style>
 #liveRoom .tourCols{align-items:start}
@@ -306,7 +313,7 @@ input::-moz-range-thumb,input::-moz-range-track{border:none;background:transpare
 #liveRoom .tourDetailTop button{margin:0;color:#c6d3ff;font-size:14px}
 #liveRoom .tourDetailTop #tourCal{color:var(--hi)}
 #liveRoom .tourActions{margin:9px 0 0}
-#liveRoom .tourMenu{padding:7px 0 0;position:sticky;bottom:calc(-40px - env(safe-area-inset-bottom));background:linear-gradient(0deg,#0b0e1c 0%,#0b0e1c 65%,transparent 100%);z-index:3}
+#liveRoom .tourMenu{padding:3px 0 0}
 #liveRoom details{color:#e6ebff;margin-top:10px;border-top:1px solid var(--edge);padding:6px 0 0}
 #liveRoom summary{cursor:pointer;font-size:14px;line-height:38px;color:#c3cadf}
 #liveRoom .vMinor{margin:12px 0 0;background:#aba9f015;border:1px solid #b8c6ff36;border-radius:12px;padding:10px 14px;font-size:15px;min-height:46px}
@@ -365,7 +372,6 @@ input::-moz-range-thumb,input::-moz-range-track{border:none;background:transpare
  #liveRoom .tourHero .spotline{gap:12px}
  #liveRoom .tourHero p{width:58%}
  #liveRoom .tourHero .tourArt{width:52%;top:5%}
- #liveRoom .tourMenu{bottom:calc(-22px - env(safe-area-inset-bottom))}
  #liveRoom .vWizard,#liveRoom .vRecap{padding-top:0}
  #liveRoom .tourChoice button{font-size:14px}
  #liveRoom .vTag{display:none}
@@ -407,21 +413,21 @@ input::-moz-range-thumb,input::-moz-range-track{border:none;background:transpare
 <div id="peakStrip" aria-hidden="true"></div>
 <div class="tourMeta"><span id="tourRange"></span><span id="tourTime"></span></div>
 <h3>练习段落</h3>
-<div class="tourChoice" id="tourParts" role="group" aria-label="练习范围"><button>精选 8 小节</button><button>16 小节</button><button>整曲</button><button>自选</button></div>
+<div class="tourChoice" id="tourParts" role="group" aria-label="练习范围"><button aria-label="精选 8 小节">8 小节</button><button>16 小节</button><button>整曲</button><button>自选</button></div>
 <div class="barControl" id="barsAdjust" hidden><label>从<input id="barFrom" aria-label="起始小节" type="range" min="1" value="1"><output id="fromNum"></output></label><label>到<input id="barTo" aria-label="结束小节" type="range" min="1" value="8"><output id="toNum"></output></label></div>
 <h3>鼓谱难度</h3>
 <div class="tourChoice" id="tourDifficulty" role="group" aria-label="难度"><button>入门</button><button>标准</button><button>进阶</button><button>实录谱</button></div>
 <p id="tourTip" class="tourHint"></p>
 <h3>速度 <span id="vBpm" style="color:#b4bdda;font-size:13px"></span></h3>
 <div class="tourChoice" id="vRate" role="group" aria-label="播放速度"><button>50%</button><button>65%</button><button>75%</button><button>90%</button><button>原速</button></div>
-<h3>演奏模式</h3>
-<div class="tourChoice" id="vStyle" role="group" aria-label="演奏模式"><button>看示范</button><button>跟练</button><button>演奏</button><button>挑战</button></div>
-<p class="vMode" id="modeText"></p>
-<div class="tourTune"><button id="vLoop">循环 3 轮</button><button id="tourClick">节拍器</button><button id="tourGuide">示范鼓</button></div>
 <div class="tourMenu">
 <div class="tourActions"><button id="tourPreview">对拍试听</button><button class="tourMain" id="tourGo">开始跟练</button></div>
 <p id="tourFeedback" role="status" aria-live="polite"></p>
 </div>
+<h3>演奏模式</h3>
+<div class="tourChoice" id="vStyle" role="group" aria-label="演奏模式"><button>看示范</button><button>跟练</button><button>演奏</button><button>挑战</button></div>
+<p class="vMode" id="modeText"></p>
+<div class="tourTune"><button id="vLoop">循环 3 轮</button><button id="tourClick">节拍器</button><button id="tourGuide">示范鼓</button></div>
 <details id="vControl"><summary id="controlTitle">打击设置</summary>
 <div class="tourChoice" id="vPads" role="group" aria-label="触控布局"><button>双拇指</button><button>三鼓</button><button>完整鼓组</button></div>
 <div class="tourTune"><button id="vMirror">左手模式</button><button id="vBig">加大热区</button><button id="vBuzz">触感</button></div>
@@ -1122,7 +1128,7 @@ function header(view){
   action('catalog','全部课程',W-pad-d*2-210,y-d/2,176,d,'ghost','','catalog',m?30:26);
   iconBtn('help','玩法与校准',W-pad-d*1.5-15,y,'question',d)
  }else{
-  iconBtn('back',view==='play'&&songSession?.tour?'返回练习设置':'返回首页',pad+d/2,y,'home',d);
+  iconBtn('back',(view==='play'&&songSession?.tour)||(view==='cal'&&tour?.calibrating?.())?'返回练习设置':'返回首页',pad+d/2,y,'home',d);
   let title=ownTrack&&songSession?songSession.title:tagNum(course.id)+'   '+(showStage?'毕业演出':course.title);
   if(view==='play'){
    title+='   /   '+bpm+' BPM';
@@ -1234,7 +1240,7 @@ function calibration(t){
   textAt('更换耳机或扬声器后，可以重新校准。',x,y+(m?11:31),m?31:27,muted,570,'center');
   action('apply',ended&&proposal!==null?'使用这个补偿':ended?'再校准一次':'开始校准',x-281,y+(m?133:82),562,m?100:73,'fill','',ended&&proposal!==null?'apply':'measure',33);
   action('reset','恢复为 0',x-281,y+(m?273:191),268,m?93:69,'ghost','','reset',29);
-  action('rerun',ended?'再测一次':'返回首页',x+11,y+(m?273:191),270,m?93:69,'ghost','',ended?'measure':'back',29)
+  action('rerun',ended?'再测一次':tour?.calibrating?.()?'返回练习':'返回首页',x+11,y+(m?273:191),270,m?93:69,'ghost','',ended?'measure':'back',29)
  }
 }
 
@@ -1946,11 +1952,11 @@ class KitJudge {
     this.targets=[];
     this._groups=[];
     if(grid&&c.hits){
-      for(const {at,beat,hand} of c.hits){
+      for(const {at,beat,hand,measure} of c.hits){
         const last=this._groups.at(-1);
         if(!(at>=0 && at<this.duration) || last&&last.at>at)throw RangeError('Invalid stroke position');
         const id=this.targets.length;
-        this.targets.push({at,beat,hand});
+        this.targets.push({at,beat,hand,measure});
         if(last&&last.at===at)last.ids.push(id);else this._groups.push({at,ids:[id]})
       }
     }else for (let cell=0;cell<cells;cell++) {
@@ -2195,24 +2201,21 @@ const detailTier=['入门','标准','进阶','实录谱'];
 function practiceKey(s){
  return ['v21',s.id,s.begin,s.count,s.level,s.pads,s.rate,s.auto?1:0,s.memory?1:0].join('-')
 }
-function makeTourChart(song,level,start,bars,opts={}){
- const rate=opts.rate||1, pads=opts.pads||[2,3,5,5][level];
- const allow=pads===2?'SK':pads===3?'SKH':'SKHTC',auto=opts.auto;
- const src=drumScores[song.id].events,points=song.times.slice(start,start+bars*4+1).map(t=>t/10000);
- const base=points[0],end=points.at(-1),step=60/song.bpm;
- // A downbeat may lead the tempo curve. Give the whole attack to the
- // following measure, including both halves of a chord.
- const lead=start===0?.061:Math.min(.067,step*.12);
- const raw=src.filter(e=>e[0]>=base-lead&&e[0]<end-(start+bars*4===song.times.length-1?0:Math.min(.067,step*.12)));
- const cues=[],hits=[],pattern=new Array(bars*16).fill('');
- const startTime=Math.min(base,raw[0]?.[0]??base);
- points[0]=startTime;
- const clockPoints=points.map(t=>(t-startTime)/rate), grid=makeSongGrid(clockPoints);
- const at=(sec)=>(sec-startTime)/rate;
+// Pick the difficulty once against the whole recording. Cutting a loop or
+// slowing it down must not change the notes at either end of a bar.
+const arrangementCache=new WeakMap();
+function tourArrangement(song,level,pads,auto){
+ let variants=arrangementCache.get(song);
+ if(!variants)arrangementCache.set(song,variants=new Map());
+ const key=level+'-'+pads+'-'+Number(!!auto);
+ if(variants.has(key))return variants.get(key);
+ const allow=pads===2?'SK':pads===3?'SKH':'SKHTC';
+ const src=drumScores[song.id].events,step=60/song.bpm;
+ const points=song.times.map(t=>t/10000),origin=points[0],grid=makeSongGrid(points);
  const byTime=[];
- for(const e of raw){
+ for(const e of src){
   let row=byTime[byTime.length-1];
-  if(!row||row.time!==e[0]){row={time:e[0],beat:grid.beat(at(e[0])),items:[]};byTime.push(row)}
+  if(!row||row.time!==e[0]){row={time:e[0],beat:grid.beat(e[0]-origin),items:[]};byTime.push(row)}
   row.items.push(e)
  }
  const groups=new Map(), gaps=[.63,.36,.245,.15], strengths=[1,.74,.47,.20];
@@ -2221,6 +2224,7 @@ function makeTourChart(song,level,start,bars,opts={}){
   if(!playable.length)continue;
   const priority=e=>e[2]*.6+({S:26,K:24,T:20,C:19,H:0}[e[1]])+(level===0&&e[1]==='S'?3:0);
   const notes=playable.sort((a,b)=>priority(b)-priority(a)).slice(0,level<2?1:2);
+  if(level===2&&notes.length>1&&notes[1][2]<76)notes.pop();
   const metric=Math.abs(row.beat-Math.round(row.beat));
   const value=priority(notes[0])+(metric<.14?30:metric>.38?10:0)*strengths[level]+(notes.length-1)*8;
   const cell=level===3?row.time:Math.round(row.beat*[1,2,4][level]);
@@ -2236,13 +2240,33 @@ function makeTourChart(song,level,start,bars,opts={}){
   }
   chosen.push(row)
  }
- const active=new Set(chosen.flatMap(row=>row.notes));
- for(const e of raw){
+ const active=new Set(chosen.flatMap(row=>row.notes)),lead=Math.min(.067,step*.12);
+ // Early downbeats belong to the following bar, including the entire chord.
+ // Reuse this partition for drawing recaps, selecting loops and grading.
+ let bar=0;
+ const bars=Array.from({length:grid.n/4},()=>[]);
+ for(const e of src){
+  while(bar+1<bars.length&&e[0]>=points[(bar+1)*4]-lead)bar++;
+  if(e[0]>=origin-.061&&e[0]<points.at(-1))bars[bar].push(e)
+ }
+ const plan={active,bars};variants.set(key,plan);return plan
+}
+function makeTourChart(song,level,start,bars,opts={}){
+ const rate=opts.rate||1,pads=opts.pads||[2,3,5,5][level];
+ const {active,bars:whole}=tourArrangement(song,level,pads,opts.auto);
+ const points=song.times.slice(start,start+bars*4+1).map(t=>t/10000);
+ const cues=[],hits=[],pattern=new Array(bars*16).fill('');
+ const measures=whole.slice(start/4,start/4+bars);
+ const startTime=Math.min(points[0],measures[0]?.[0]?.[0]??points[0]);
+ points[0]=startTime;
+ const clockPoints=points.map(t=>(t-startTime)/rate), grid=makeSongGrid(clockPoints);
+ const at=(sec)=>(sec-startTime)/rate;
+ for(const [measure,raw] of measures.entries())for(const e of raw){
   const [sec,h,confidence]=e,time=at(sec),beat=grid.beat(time),managed=active.has(e);
   if(managed){
    const cell=Math.min(pattern.length-1,Math.max(0,Math.round(beat*4)));
    if(!pattern[cell].includes(h))pattern[cell]+=h;
-   hits.push({at:time,beat,hand:h,src:sec,confidence})
+   hits.push({at:time,beat,hand:h,src:sec,confidence,measure})
   }
   cues.push({at:time,hand:h,managed,velocity:Math.max(.25,confidence/100)})
  }
@@ -2251,8 +2275,8 @@ function makeTourChart(song,level,start,bars,opts={}){
 function mostDifficult(a){
  const stats=Array.from({length:a.bars},()=>({n:0,ok:0,cost:0}));
  let total=0,sum=0;
- a.targets.forEach(({beat},i)=>{
-  const n=a.notes[i],bar=stats[Math.min(a.bars-1,Math.floor(beat/4))];bar.n++;
+ a.targets.forEach(({beat,measure},i)=>{
+  const n=a.notes[i],bar=stats[Math.min(a.bars-1,measure??Math.floor(beat/4))];bar.n++;
   if(n&&(n.kind==='perfect'||n.kind==='good')){
    bar.ok++;total++;sum+=n.delta;bar.cost+=Math.min(.6,Math.abs(n.delta)/320)
   }else bar.cost++;
