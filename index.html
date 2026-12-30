@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080e28">
-<meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><title>鼓点练习室 · 3D 架子鼓与 39 节互动课</title>
+<meta name="description" content="跟着华语歌曲的节拍学架子鼓。8 首练习谱、39 节互动课，手机触屏和键盘都能玩。"><meta name="apple-mobile-web-app-capable" content="yes"><title>鼓点练习室 · 3D 架子鼓与 39 节互动课</title>
 <style>
 *{box-sizing:border-box;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;background:#080e28;color:white;overflow:hidden;overscroll-behavior:none;font:16px system-ui,-apple-system,sans-serif}
@@ -180,6 +180,146 @@ input::-moz-range-thumb,input::-moz-range-track{border:none;background:transpare
 <div class="dkRow" id="dkMidiRow"><div><strong>MIDI 电子鼓</strong><p id="dkStatus" role="status"></p></div><button id="dkMidi" type="button">连接设备</button></div>
 <button id="dkSave" type="button">保存键位</button>
 </dialog>
+<style>
+#liveRoom{position:fixed;z-index:16;inset:0;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;isolation:isolate;background:radial-gradient(ellipse at 12% 6%,#2b2350 0,transparent 54%),#0b0e1c;color:#f5f6ff;--hi:#d9fc4b;--faint:#b6bcd1;--edge:#a8b3ff30;font:16px/1.43 system-ui,"PingFang SC",sans-serif;letter-spacing:0;-webkit-font-smoothing:antialiased}
+#liveRoom[hidden],#liveRoom [hidden]{display:none!important}
+#liveRoom :is(h1,h2,p){margin:0}
+#liveRoom :is(button,input,select){position:static;color:inherit;font:inherit;cursor:pointer;border:none;background:none;display:block;border-radius:0;appearance:auto;outline-offset:3px;touch-action:manipulation}
+#liveRoom button{min-height:44px;line-height:1.32;font-weight:650}
+#liveRoom button:focus-visible,#liveRoom select:focus-visible{outline:2px solid var(--hi)}
+#liveRoom button:active{filter:brightness(.84)}
+#liveRoom button:disabled{opacity:.64;cursor:wait}
+#liveRoom .tourWrap{width:min(100%,1140px);padding:calc(18px + env(safe-area-inset-top)) max(22px,env(safe-area-inset-left)) calc(38px + env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-right));margin:auto}
+#liveRoom .tourNav,#liveRoom .brand,#liveRoom .tourLinks,#liveRoom .tourMeta,#liveRoom .tourSection,#liveRoom .tourStatus,#liveRoom .spotline{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#liveRoom .brand{gap:9px;letter-spacing:.6px;font-size:18px;font-weight:820}
+#liveRoom .brand svg{color:var(--hi)}
+#liveRoom .tourLinks{gap:20px;color:#d8dcea;font-size:15px}
+#liveRoom .tourLinks button:hover{color:var(--hi)}
+#liveRoom .tourNav{border-bottom:1px solid var(--edge);padding-bottom:13px;margin-bottom:26px}
+#liveRoom .tourCols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:clamp(24px,4vw,60px)}
+#liveRoom .tourHero{position:sticky;top:24px;align-self:start;border-radius:30px;padding:32px;overflow:hidden;background:linear-gradient(135deg,#282655 0%,#252346 60%,#341f42);isolation:isolate;border:1px solid #c7c6ff24}
+#liveRoom .tourHero:after{content:'';position:absolute;border-radius:50%;width:93%;aspect-ratio:1;right:-22%;top:10%;z-index:-1;background:repeating-radial-gradient(ellipse at 50% 50%,#918cff26 0 1px,transparent 2px 16px);mask-image:linear-gradient(0deg,transparent 3%,#000 75%,transparent 97%)}
+#liveRoom .tourOver{display:flex;align-items:center;gap:9px;font-size:14px;color:var(--hi);font-weight:750;letter-spacing:.05em}
+#liveRoom .tourOver:before{content:'';width:19px;height:3px;background:currentColor}
+#liveRoom .tourHero h1{font-size:clamp(30px,3.4vw,46px);margin:10px 0 6px;letter-spacing:-.035em;line-height:1.23;font-weight:850}
+#liveRoom .tourHero p,#liveRoom .tourHint{color:var(--faint);font-size:15px}
+#liveRoom .tourArt{width:108%;margin:10px -4% 0;display:block;filter:drop-shadow(0 18px 9px #08081988)}
+#liveRoom .spotline{margin:17px 0 0;border-top:1px solid #ffffff1c;padding-top:17px;flex-wrap:wrap}
+#liveRoom .spotline small{color:#c4c8de;font-size:13px}
+#liveRoom .tourMain{background:var(--hi);color:#15152a;border-radius:13px;min-height:50px;font-weight:800;font-size:16px;padding:10px 20px;text-align:center}
+#liveRoom .tourMain:hover{background:#e7ff88}
+#liveRoom .tourSection h2{font-size:22px;letter-spacing:-.04em}
+#liveRoom .tourSection{padding-bottom:12px}
+#liveRoom .tourSection button{font-size:14px;color:#b5c8ff;min-height:42px}
+#liveRoom .tourRow{display:grid;grid-template-columns:52px 1fr auto 28px;gap:14px;width:100%;text-align:left;align-items:center;padding:12px 5px;border-top:1px solid var(--edge);border-radius:0}
+#liveRoom .tourRow:hover{background:#ffffff09;border-radius:12px}
+#liveRoom .tourRec{position:relative;display:flex;justify-content:center;align-items:center;width:52px;aspect-ratio:1;border-radius:13px;overflow:hidden;background:linear-gradient(145deg,var(--tint),#2d2655);box-shadow:inset 0 0 0 1px #ffffff27;isolation:isolate}
+#liveRoom .tourRec:before{content:"";position:absolute;inset:7%;border-radius:50%;background:radial-gradient(circle,#121126 5%,var(--tint) 6% 28%,transparent 29%),repeating-radial-gradient(circle,#171729 0px 2px,#38334e 3px 3.4px);box-shadow:0 4px 7px #0005;border:1px solid #211f36}
+#liveRoom .tourRec:after{content:"";position:absolute;inset:10%;border-radius:50%;background:conic-gradient(from var(--rot),transparent 8%,#ffffff30 15%,transparent 30%,transparent 55%,#ffffff24 68%,transparent 81%)}
+#liveRoom .tourName{min-width:0}
+#liveRoom .tourName b{font-size:17px;letter-spacing:-.02em;display:block}
+#liveRoom .tourName small,#liveRoom .tourSpeed small{display:block;font-weight:500;color:var(--faint);font-size:14px;margin-top:3px}
+#liveRoom .tourSpeed{font-size:17px;text-align:center;font-variant-numeric:tabular-nums}
+#liveRoom .tourSpeed small{font-size:11px;letter-spacing:.08em}
+#liveRoom .tourPlay{width:28px;height:28px;border-radius:50%;display:grid;place-content:center;background:#ffffff10;border:1px solid #dfe4ff40}
+#liveRoom .tourPlay:before{content:'';border:5px solid transparent;border-left:8px solid var(--hi);margin-right:-7px}
+#liveRoom .tourFooter{font-size:14px;line-height:1.65;color:#b8bed5;padding-top:14px;border-top:1px solid var(--edge)}
+#liveRoom .tourStage{max-width:560px;margin:0 auto}
+#liveRoom #returnList{font-size:15px;color:#cad2f4;margin-bottom:7px}
+#liveRoom .tourHead{display:flex;gap:16px;align-items:center}
+#liveRoom .tourHead .tourRec{width:82px;min-width:82px;border-radius:20px}
+#liveRoom #currentTrack{font-size:clamp(23px,5.5vw,30px);line-height:1.25;letter-spacing:-.02em}
+#liveRoom #currentBand{color:var(--faint);margin:5px 0;font-size:15px}
+#liveRoom .tourStage h3{font-size:15px;font-weight:600;margin:19px 0 7px}
+#liveRoom .tourChoice{display:flex;gap:4px;background:#04071b80;border-radius:15px;padding:4px;border:1px solid #ccd4ff21}
+#liveRoom .tourChoice button{flex:1;border-radius:11px;font-size:15px;padding:6px 3px;color:#c9d0e5;min-width:0}
+#liveRoom .tourChoice button[aria-pressed=true]{background:#404473;color:white;box-shadow:inset 0 0 0 1px #ffffff32}
+#liveRoom #peakStrip{display:flex;align-items:center;gap:1px;height:65px;margin-top:9px}
+#liveRoom #peakStrip i{display:block;flex:1;min-width:0;background:#556185;border-radius:2px}
+#liveRoom #peakStrip i.selected{background:var(--hi)}
+#liveRoom .tourMeta{font-size:14px;color:var(--faint);font-variant-numeric:tabular-nums;gap:6px}
+#liveRoom #tourRange{color:#e1ff91}
+#liveRoom .tourHint{margin-top:9px;min-height:21px}
+#liveRoom #tourGo{width:100%;min-height:54px;font-size:18px}
+#liveRoom #tourGo:disabled{opacity:.7}
+#liveRoom .tourActions{margin-top:17px;display:flex;gap:10px}
+#liveRoom #tourPreview{flex:0 0 29%;border-radius:12px;border:1px solid #babff955;font-size:15px}
+#liveRoom #tourFeedback{margin:10px 0 0;font-size:14px;color:#ccd2ef;overflow-wrap:anywhere}
+#liveRoom .tourTune{display:flex;align-items:center;gap:6px;color:#bac1da;flex-wrap:wrap;margin:10px 0}
+#liveRoom .tourTune button{flex:1;background:#ffffff0a;color:#ebefff;border-radius:12px;font-size:14px;border:1px solid #ffffff15;white-space:nowrap}
+#liveRoom .tourTune span{width:88px;text-align:center;font-size:15px}
+#liveRoom .tourTune button[aria-pressed=true]{color:var(--hi)}
+#liveRoom .tourImports{display:flex;align-items:center;gap:14px}#liveRoom #tourLocalFile{display:none}#liveRoom #batchResult:not(:empty){padding-bottom:12px;color:#c8ef8c;font-size:14px}
+#liveRoom #pickLocalTrack{width:100%;margin-top:14px;border-radius:12px;border:1px solid #adb9ff44;font-size:15px}
+@media(max-width:800px){
+ #liveRoom .tourWrap{max-width:590px;padding:calc(11px + env(safe-area-inset-top)) 17px calc(24px + env(safe-area-inset-bottom))}
+ #liveRoom .tourNav{padding-bottom:9px;margin-bottom:14px}
+ #liveRoom .tourCols{display:block}
+ #liveRoom .tourHero{position:relative;top:auto;border-radius:22px;padding:21px 18px;min-height:182px}
+ #liveRoom .tourHero h1{font-size:clamp(22px,6vw,29px);margin-top:9px;width:62%}
+ #liveRoom .tourArt{position:absolute;width:51%;right:-7%;top:6%;max-width:227px;z-index:-1;margin:0;transform:rotate(-9deg)}
+ #liveRoom .tourHero p{font-size:14px;margin-top:8px;width:62%}
+ #liveRoom .spotline{padding-top:0;border:none;margin-top:15px}
+ #liveRoom .tourSection{margin-top:12px;padding:0 0 5px}
+ #liveRoom .tourSection h2{font-size:19px}
+ #liveRoom .tourLinks{gap:14px;font-size:14px}
+ #liveRoom .brand{font-size:16px;gap:6px}
+ #liveRoom .spotline small{display:none}
+ #liveRoom .tourMain{min-height:44px;padding:9px 14px;font-size:15px}
+ #liveRoom .tourRow{padding:10px 1px;grid-template-columns:46px 1fr 35px 27px;gap:10px}
+ #liveRoom .tourRow .tourRec{width:46px}
+ #liveRoom .tourName b{font-size:16px}
+ #liveRoom .tourName small{font-size:13px}
+ #liveRoom .tourTune button{font-size:13px}
+ #liveRoom .tourStage h3{margin-top:16px}
+}
+@media(max-width:355px){
+ #liveRoom .tourLinks{gap:9px;font-size:13px}
+ #liveRoom .tourWrap{padding-left:12px;padding-right:12px}
+ #liveRoom .brand{font-size:14px}
+ #liveRoom .tourHero{padding:17px 13px}
+ #liveRoom .tourHead .tourRec{min-width:57px;width:57px}
+ #liveRoom .tourChoice button{font-size:14px}
+}
+</style>
+<section id="liveRoom" hidden aria-label="跟着音乐打鼓">
+<div class="tourWrap">
+<div class="tourNav">
+<div class="brand"><svg width="28" height="25" viewBox="0 0 28 25" aria-hidden="true"><path d="M2 10v5M8 5v15M14 2v21M20 6v13M26 10v5" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>鼓点练习室</div>
+<div class="tourLinks"><button id="tourSchool">全部课程</button><button id="tourJam">自由打鼓</button></div>
+</div>
+<div id="tourList" class="tourCols">
+<div class="tourHero">
+<div class="tourOver">华语专场</div>
+<h1>跟着音乐打鼓</h1>
+<p id="tourIntro">从四拍开始，跟着落点敲响鼓面。</p>
+<img class="tourArt" id="tourArt" alt="">
+<div class="spotline"><button class="tourMain" id="tourFirst">先试 8 小节</button><small>支持多指触屏和键盘</small></div>
+</div>
+<div class="lineUp">
+<div class="tourSection"><h2>选一首开练</h2><div class="tourImports"><button id="tourBatch">批量匹配</button><button id="tourLocal">本地曲库</button></div></div>
+<p id="batchResult" role="status" aria-live="polite"></p><div id="tourRows"></div>
+<div class="tourFooter" id="tourCredits"></div>
+</div></div>
+<div class="tourStage" id="tourDetail" hidden>
+<button id="returnList">‹ 选其他歌曲</button>
+<div class="tourHead"><span class="tourRec" id="currentDisc"></span><div><h2 id="currentTrack"></h2><p id="currentBand"></p></div></div>
+<div id="peakStrip" aria-hidden="true"></div>
+<div class="tourMeta"><span id="tourRange"></span><span id="tourTime"></span></div>
+<h3>练习范围</h3>
+<div class="tourChoice" id="tourParts" role="group" aria-label="练习范围"><button>精选 8 小节</button><button>16 小节</button><button>整曲</button></div>
+<h3>难度</h3>
+<div class="tourChoice" id="tourDifficulty" role="group" aria-label="难度"><button>入门</button><button>标准</button><button>挑战</button></div>
+<p id="tourTip" class="tourHint"></p>
+<div class="tourActions"><button id="tourPreview">对拍试听</button><button class="tourMain" id="tourGo">开始跟练</button></div>
+<p id="tourFeedback" role="status" aria-live="polite"></p>
+<div class="tourTune"><button id="tourClick">节拍器</button><button id="tourGuide">示范鼓</button><button id="tourKeys">键位设置</button></div>
+<div class="tourMeta"><span>音频起点微调</span><span id="startStamp"></span></div>
+<div class="tourTune"><button id="tourMinus">−10 ms</button><span id="tourOffset"></span><button id="tourPlus">＋10 ms</button><button id="tourZero">还原</button></div>
+<input id="tourLocalFile" type="file" multiple accept="audio/*,.mp3,.wav,.m4a,.flac" hidden>
+<button id="pickLocalTrack">匹配本机原曲</button>
+</div></div>
+</section>
 
 <script>
 'use strict';
@@ -1102,7 +1242,7 @@ function results(){
  fitText(a.tip(),x,top+(m?145:127),m?32:29,m?666:979,muted,570,'center');
  const cy=top+(m?259:215),spread=m?226:350;
  [['本轮得分',a.points],['击中',hs+'/'+n],['最高连击',a.best]].forEach(([label,v],i)=>{
-  const xx=x+(i-1)*spread;num(v,xx,cy,m?(String(v).length>5?48:61):69,i?white:lime);textAt(label,xx,cy+(m?63:55),m?31:26,muted,610,'center')
+  const xx=x+(i-1)*spread;num(v,xx,cy,Math.min(m?61:69,Math.floor((m?310:470)/String(v).length)),i?white:lime);textAt(label,xx,cy+(m?63:55),m?31:26,muted,610,'center')
  });
  const center=top+(m?475:381),xl=x-(m?254:416),step=(m?540:871)/(n-1),dy=m?80:58;
  if(a.bars>4){
@@ -1112,12 +1252,14 @@ function results(){
    bar[1]++;if(note&&['perfect','good'].includes(note.kind))bar[0]++;
   }
   const stride=(m?638:924)/a.bars,dh=m?111:67;
+  const labelEvery=a.bars<=16?1:Math.ceil((m?58:52)/stride/4)*4;
   textAt('每小节命中率',x,center-dh*.5-30,m?27:24,muted,630,'center');
   bars.forEach(([ok,total],i)=>{
    const xx=x+stride*(i+.5-bars.length/2),r=total?ok/total:0,bw=Math.min(stride*.64,50);
    box(xx-bw/2,center-dh/2,bw,dh,6,'#ffffff22');
    if(total)box(xx-bw/2,center+dh/2-Math.max(5,dh*r),bw,Math.max(5,dh*r),5,r>.98?lime:r>=.8?aqua:coral);
-   textAt(String(i+1),xx,center+dh/2+22,22,white,640,'center')
+   if(labelEvery===1||i===a.bars-1||(i%labelEvery===0&&(a.bars-i-1)*stride>=52))
+    textAt(String(i+1),xx,center+dh/2+22,22,white,640,'center')
   })
  }else{
  for(let [k,value] of ['早','准','晚'].entries()){
@@ -1138,7 +1280,7 @@ function results(){
  }
  const textY=center+(m?143:91);
  fitText('正中 '+a.perfect+'   偏差 '+a.good+'   漏拍 '+a.miss+(course.id!==1?(isKit()?'   错轨 ':'   错手 ')+a.wrong:'')+'   多敲 '+a.extra,x,textY,m?27:26,m?660:1000,white,630,'center');
- textAt((recordSet?'新纪录   ·   ':'')+bpm+' BPM    '+(saveOK&&!ownTrack?'本机最高':'本次最高')+' '+records[scoreKey()]+' 分',x,textY+(m?83:56),m?30:25,lime,660,'center');
+ textAt((recordSet?'新纪录   ·   ':'')+bpm+' BPM    '+(saveOK&&(!ownTrack||songSession?.tour)?'本机最高':'本次最高')+' '+records[scoreKey()]+' 分',x,textY+(m?83:56),m?30:25,lime,660,'center');
  if(m){
   action('again','再来一轮',x-312,textY+155,297,97,'ghost','again','again',32);
   action('next',songSession?'返回曲库':isKit()&&kitPart?(kitPart===1?'换一轨':'完整练习'):course.id===39?'全部课程':course.id===33?'兴趣课':course.id===21?'进入高级':course.id===11?'进入中级':'下一课',x+11,textY+155,301,97,'fill','','next',34);
@@ -1154,7 +1296,7 @@ function draw(now,t){
  if(mode==='menu')course.id>=22?studioHome(now):isKit()?kitHome(now):home(now);
  if(mode==='catalog')gallery();
  if(mode==='free')drawJam(now);
- if(mode==='play'){if(isKit())stagePanel(t,now);else gameView(t,now);header(mode);if(paused)pane(false)}
+ if(mode==='play'){if(isKit())stagePanel(judge.grid?judge.grid.beat(t)*judge.step:t,now);else gameView(t,now);header(mode);if(paused)pane(false)}
  if(mode==='result')results();
  if(mode==='learn')player(t);
  if(mode.startsWith('cal'))calibration(t);
@@ -1642,7 +1784,7 @@ function mkCrash(dt){
 // Drum-kit time is in seconds, measured from the first downbeat. _next
 // counts settled notes. Chords can leave holes in notes[], in either order.
 class KitJudge {
-  constructor(c,bpm) {
+  constructor(c,bpm,grid=null) {
     if (!Number.isFinite(bpm) || bpm <= 0) throw new RangeError('Invalid tempo');
     const repeats=c?.repeats===undefined?2:c.repeats;
     if (!c || ![1,2,3,4].includes(c.sub) || !Array.isArray(c.pattern) ||
@@ -1656,29 +1798,32 @@ class KitJudge {
     const cells=c.pattern.length*repeats;
     this.beats=cells/c.sub;
     this.bars=this.beats/4;
-    this.duration=this.beats*this.step;
+    if(grid&&grid.n!==this.beats)throw new RangeError('Beat map length does not match exercise');
+    this.grid=grid;
+    this.duration=grid?grid.seconds(this.beats):this.beats*this.step;
     this.targets=[];
     this._groups=[];
     for (let cell=0;cell<cells;cell++) {
       const part=c.pattern[cell%c.pattern.length];
       if (!part) continue;
-      const beat=cell/c.sub,at=beat*this.step,ids=[];
+      const beat=cell/c.sub,at=grid?grid.seconds(beat):beat*this.step,ids=[];
       for (const hand of part) {
         ids.push(this.targets.length);
         this.targets.push({at,hand,beat});
       }
       this._groups.push({at,ids});
     }
-    const slot=this.step/c.sub, cap=Math.min(.220,slot*.80);
+
     // The two closest perfect taps on consecutive cells are 40% of a cell
     // apart. A fixed 60 ms lockout would discard one at 112+ BPM.
-    this.debounce=Math.min(.060,slot*.40);
-    const tight=Math.min(.090,slot*.60);
+    this.debounce=Math.min(.060,(grid?grid.minStep:this.step)/c.sub*.40);
     this.windows=[];
     // Only *different* timestamps determine the window. Two simultaneous
     // strokes must both have a full window even when their timestamps match.
     this._groups.forEach(({at,ids},i,groups)=>{
-      const before=i?at-groups[i-1].at:this.step;
+      const step=grid?grid.stepAt(this.targets[ids[0]].beat):this.step;
+      const slot=step/c.sub,cap=Math.min(.220,slot*.80),tight=Math.min(.090,slot*.60);
+      const before=i?at-groups[i-1].at:step;
       const after=(groups[i+1]?.at ?? this.duration)-at;
       const early=Math.min(cap,before*.48),late=Math.min(cap,after*.48);
       for (const k of ids) this.windows[k]={
@@ -1817,6 +1962,373 @@ class KitJudge {
   }
 }
 if (typeof module!=='undefined' && module.exports) module.exports=KitJudge;
+
+// Audio and the judge both use elapsed seconds. Only the drawing code uses
+// fractional beats. Absolute MP3 sample positions become relative here, so
+// a user-adjusted localStart simply moves the audio under the whole chart.
+function makeSongGrid(points) {
+ const n=points.length-1;
+ if(n<1||!Number.isFinite(points[0]))throw new RangeError('Missing beat map');
+ const times=new Float64Array(n+1);
+ let minStep=Infinity;
+ for(let i=1;i<=n;i++){
+  times[i]=points[i]-points[0];
+  const step=times[i]-times[i-1];
+  if(!(step>0&&Number.isFinite(step)))throw new RangeError('Non-increasing beat map');
+  minStep=Math.min(minStep,step)
+ }
+ // Count in at the mean tempo of the first bar rather than the whole recording.
+ const leadStep=times[Math.min(4,n)]/Math.min(4,n),tailStep=times[n]-times[n-1];
+ const stepAt=b=>b<0?leadStep:b>=n?tailStep:times[Math.floor(b)+1]-times[Math.floor(b)];
+ const seconds=b=>{
+  if(b<0)return b*leadStep;
+  if(b>=n)return times[n]+(b-n)*tailStep;
+  const i=Math.floor(b);
+  return times[i]+(b-i)*(times[i+1]-times[i])
+ };
+ const beat=t=>{
+  if(t<0)return t/leadStep;
+  if(t>=times[n])return n+(t-times[n])/tailStep;
+  let lo=0,hi=n;
+  while(hi-lo>1){
+   const mid=(hi+lo)>>>1;
+   if(times[mid]>t)hi=mid;else lo=mid
+  }
+  return lo+(t-times[lo])/(times[hi]-times[lo])
+ };
+ return {n,leadStep,minStep,seconds,beat,stepAt}
+}
+
+// Schedule audio ahead on the Web Audio clock. Keep the number of live
+// sources bounded even for a several-minute track. A resume resets the cursor.
+function queueSongCues(start){
+ const grid=judge.grid,sub=runChart.sub;
+ if(start!==undefined){
+  grid.cursor=Math.max(-4*sub,Math.ceil(grid.beat(start)*sub-1e-7));
+  grid.played=kitPart?kitsplit()[kitPart]:null
+ }
+ const now=clock();
+ while(grid.cursor<grid.n*sub){
+  const cell=grid.cursor,at=zero+grid.seconds(cell/sub);
+  if(at>now+.8)break;
+  grid.cursor++;
+  if(at<now-.008)continue;
+  if(cell%sub===0&&(cell<0||typeof songSession==='undefined'||!songSession?.tour||songSession.click)){
+   const accent=cell%(sub*4)===0;
+   playTone(accent?'one':'click',at,(accent?.67:.49)*(cell>=0?.42:1),0)
+  }
+  if(cell>=0&&typeof songSession!=='undefined'&&songSession?.tour&&songSession.guide){
+   for(const h of runChart.pattern[cell%runChart.pattern.length])playTone(h,at,h==='C'?.22:.38,cell)
+  }
+  if(cell>=0&&grid.played){
+   for(const h of runChart.pattern[cell%runChart.pattern.length])
+    if(!grid.played.includes(h))playTone(h,at,h==='H'?.46:.58,cell)
+  }
+ }
+}
+
+let privateBeats=null,tourChart=null;
+const tourSongs=[{"id":"s01","title":"曾经的你","artist":"许巍","bpm":95,"duration":261.505,"times":[4071,10391,16713,23031,29351,35686,41999,48332,54636,60952,67249,73546,79866,86152,92447,98752,105050,111348,117708,123938,130195,136608,142945,149254,155536,161894,168215,174575,180897,187218,193555,199842,206171,212477,218762,224999,231313,237584,243897,250213,256579,262928,269248,275547,281855,288218,294505,300791,307049,313428,319742,326056,332381,338715,345003,351318,357634,363969,370284,376580,382893,389196,395507,401791,408106,414432,420751,427090,433412,439790,446075,452435,458729,465077,471377,477675,483991,490352,496684,502986,509210,515557,521921,528142,534393,540768,547079,553370,559643,565982,572274,578541,584872,591200,597522,603865,610210,616544,622897,629211,635537,641880,648205,654537,660905,667224,673503,679819,686145,692432,698767,705083,711372,717756,724057,730394,736712,742998,749310,755594,761927,768251,774556,780872,787207,793494,799819,806116,812451,818766,825109,831413,837727,844012,850308,856612,862958,869273,875590,881926,888214,894526,900856,907157,913429,919700,925950,932259,938564,944865,951181,957510,963877,970252,976576,982908,989219,995547,1001864,1008171,1014496,1020792,1027125,1033439,1039770,1046063,1052347,1058660,1065002,1071307,1077577,1083930,1090244,1096560,1102871,1109203,1115538,1121803,1128096,1134364,1140699,1147066,1153377,1159706,1166035,1172374,1178713,1185005,1191315,1197634,1203969,1210286,1216611,1222936,1229252,1235549,1241855,1248171,1254496,1260813,1267130,1273448,1279787,1286125,1292445,1298733,1305048,1311360,1317606,1323987,1330348,1336607,1342834,1349187,1355506,1361846,1368169,1374504,1380892,1387182,1393517,1399799,1406120,1412433,1418744,1425030,1431351,1437633,1443963,1450224,1456511,1462832,1469146,1475447,1481782,1488128,1494455,1500752,1507105,1513384,1519662,1526016,1532433,1538734,1545070,1551294,1557622,1563911,1570247,1576565,1582903,1589211,1595555,1601887,1608163,1614457,1620752,1627070,1633386,1639705,1646018,1652311,1658595,1664934,1671227,1677539,1683797,1690115,1696407,1702844,1709176,1715545,1721894,1728244,1734549,1740900,1747173,1753463,1759780,1766041,1772329,1778665,1784986,1791273,1797558,1803872,1810191,1816520,1822824,1829145,1835474,1841747,1847992,1854350,1860669,1866953,1873248,1879600,1885972,1892204,1898540,1904861,1911255,1917524,1923856,1930272,1936656,1942931,1949230,1955544,1961874,1968139,1974460,1980781,1987123,1993379,1999711,2005997,2012340,2018647,2024963,2031297,2037611,2043910,2050225,2056541,2062855,2069150,2075464,2081824,2088135,2094411,2100683,2107010,2113327,2119578,2125849,2132227,2138517,2144853,2151185,2157509,2163851,2170181,2176518,2182826,2189179,2195428,2201723,2208039,2214387,2220685,2227043,2233417,2239796,2246048,2252322,2258661,2265006,2271291,2277635,2283963,2290331,2296604,2302897,2309256,2315585,2321923,2328239,2334577,2340882,2347108,2353345,2359660,2365991,2372307,2378625,2384963,2391339,2397621,2403932,2410261,2416578,2422874,2429197,2435549,2441920,2448178,2454438,2460772,2467069,2473404,2479719,2486073,2492370,2498639,2504983,2511308,2517595,2523906,2530274,2536556,2542881,2549203,2555526,2561848,2568173,2574493,2580811,2587128,2593444,2599759,2606075],"sections":[84,20,212],"levels":[0,0,0,0,2,4,5,4,5,4,5,4,5,5,6,4,6,6,5,5,5,8,8,6,7,7,8,6,8,8,8,6,8,6,6,4,2,4,4,4,4,4,4,2,5,4,5,4,5,5,5,5,5,8,7,6,7,6,7,8,7,9,8,6,7,6,6,5,4,4,5,3,5,5,5,4,5,4,5,4,5,5,5,4,6,5,6,5,6,6,5,5,6,5,6,5,6,5,7,5,2,0,0],"flags":"0000000000000000000000000000000000000004f0e0ffe2f6e2bfe0f0e0ffe2f2e0bfe2b0e1ffe6f6e0bfeff0e0ffe7f0e0bfe6f0e3dfe1f4e0ffe0f0e1ffe5f6e1ffe3f6e0ffe3f0e9ffe9f1e057f4e6000006f1e19fe9f6e3bfebf0e9bfe3f2e3f7eff0e19febf2e19be1b4e1bff6f6e2bfe3b0f19be1f6e99bebf0e19fe1f4e3f9e3f0e19febb0e19676f000000004044002f0e0ffedf4e5ffe1f0e0ffe7fce5ffe1f0e1dfe1f4e4ffef000000c0f0e0ffe9f0e1ffe1f6e0ffe2f0e3ffe6f0e69fe2f0e0f5e0f2e1bfe0f4eefeeee4002feff0f19969f6e0fb63b0e1fbe1f0e19fe1b2e39fe3f0619fe3b0e19fe7f660fbe2d0e5dbe1f6e2bfe3b0e6dbe1f0e19febb0e19be3f0e1b772f00000000602eee6f0e04fe0fee06fe3ffe04fe4f6e40fe2f3e16fe1f6e0bfe6ffe07feff2e0efefffe05fe0f6e01febffe05fe0f4e019ebbfe0bde5fee03fe3ffe0d6e7f2e06fe1ffe00fe2f6e07fefffe04fe6f6641febfbe27fe3f6e0ffebf7e09fe7f2e6ebefffe11feff6e41fefffe01fe7f7e03bebbfe13fe5f2e0bfe327e2e706f00000000000000000000000","finger":"bcaa876778868677867889abcbb88597898a777787689a9aa9866678a776665667666a89a989888abeedddda9a9a878877789988aba98987668877789778875668566667666765656566776799877676566543323222322222111211122212232222322233433454333435433235446789989988989887886779a99aba78898788865787667775667666675666655555444544343334434322222222222322334333444445545445445454455565775665655547546557465575663444435566868778787777777887878868787777787786865766758867679677686586775765766555455545556467585665676666756546545345354454554443534434445445434344354343344442222323222232332222322212212111111111111111111111121111111122222212122222222222222224677865545678ba9cabb9876554566687786666443434355544554433332333332223221212111121111111112222222333434445444444434344546667787898999999788676665657767888888999999899abacbaaaaabaaba9b8ab8b9abacaadbbaba9a898887879798aaaabdadadcbccbcaa997a787768a9b8a898978887787988978988766574545565665756576665667577677666554545444444433467777575544444333433233222222233333444445555656566555544455455566667676666655b8b9bacbccdcfeffefefefeffffefefefffeeeeedfccbcbcaac9a79787885757554543323222222222233334344554444455766777888a8a9abbcbdaebfeefbfbfefeffafafddb8848465574645456d8c9baab9b9baaaabaa9ba99ab9999898a87878777776747576667757685767767585867668585","fingerAt":3,"speed":[94.9,95.1],"match":32,"median":3.6,"bytes":10497486,"sha":"d72d9bc8551f072fdae9456324f03364fd8acc2c50720382a6682d341f9ca6ba"},{"id":"s02","title":"夜空中最亮的星","artist":"逃跑计划","bpm":108,"duration":252.2533,"times":[4634,10120,15661,21305,26778,32390,38027,43684,49348,54914,60482,66044,71465,76993,82539,87989,93494,99117,104664,110251,115803,121419,126941,132454,138086,143697,149227,154781,160346,165920,171420,176944,182580,188113,193715,199243,204848,210387,215924,221532,227034,232599,238206,243776,249330,254888,260444,265981,271553,277087,282661,288181,293707,299195,304772,310327,315836,321434,326976,332500,338083,343600,349151,354676,360253,365880,371462,376993,382555,388139,393711,399302,404902,410414,415995,421476,427075,432627,438135,443720,449307,454870,460466,466003,471569,477070,482600,488133,493655,499211,504698,510370,515888,521464,526955,532521,538106,543698,549272,554789,560366,565924,571409,577054,582620,588184,593825,599394,604930,610457,616106,621600,627137,632643,638196,643723,649270,654804,660389,666023,671517,677049,682603,688215,693768,699367,704901,710493,716038,721609,727122,732718,738250,743791,749316,754872,760427,766011,771553,777174,782691,788211,793787,799413,804998,810511,816077,821630,827211,832698,838271,843896,849443,855055,860617,866218,871795,877318,882813,888346,893913,899426,904951,910537,916063,921655,927266,932763,938229,943822,949321,954897,960436,965901,971497,977015,982580,988141,993671,999319,1004807,1010342,1015965,1021476,1027030,1032599,1038128,1043671,1049206,1054741,1060326,1065883,1071510,1077024,1082713,1088258,1093818,1099382,1104898,1110451,1116066,1121580,1127086,1132653,1138111,1143617,1149190,1154719,1160347,1165858,1171416,1176957,1182568,1188119,1193707,1199355,1204843,1210517,1216077,1221582,1227128,1232661,1238224,1243761,1249319,1254895,1260472,1266091,1271617,1277178,1282796,1288370,1293944,1299486,1305085,1310620,1316195,1321701,1327253,1332791,1338334,1343906,1349474,1355032,1360525,1366100,1371661,1377196,1382746,1388271,1393839,1399420,1405028,1410509,1416061,1421652,1427238,1432775,1438310,1443882,1449486,1455015,1460583,1466155,1471697,1477220,1482739,1488323,1493873,1499450,1505050,1510560,1516106,1521645,1527207,1532750,1538301,1543852,1549392,1554916,1560548,1565986,1571588,1577166,1582707,1588279,1593836,1599405,1604944,1610499,1616109,1621627,1627172,1632728,1638293,1643895,1649394,1654920,1660557,1666067,1671670,1677073,1682594,1688203,1693739,1699280,1704870,1710441,1716001,1721551,1727119,1732700,1738258,1743800,1749399,1754940,1760508,1766051,1771663,1777273,1782746,1788348,1793899,1799430,1804954,1810495,1816010,1821585,1827118,1832690,1838267,1843837,1849345,1854910,1860503,1865994,1871580,1877123,1882710,1888288,1893870,1899459,1905048,1910610,1916182,1921743,1927328,1932883,1938438,1943982,1949570,1955036,1960574,1966081,1971614,1977150,1982682,1988243,1993885,1999450,2004988,2010580,2016086,2021758,2027299,2032787,2038337,2043873,2049383,2054959,2060535,2066099,2071664,2077214,2082799,2088346,2093905,2099491,2105028,2110659,2116155,2121679,2127229,2132778,2138287,2143878,2149377,2154982,2160523,2166096,2171639,2177173,2182710,2188273,2193844,2199468,2204988,2210518,2216094,2221653,2227176,2232720,2238246,2243796,2249336,2254859,2260426,2265975,2271510,2277029,2282577,2288085,2293671,2299276,2304865,2310518,2316136,2321731,2327296,2332881,2338426,2343916,2349392,2354885,2360314,2365893,2371430,2376977,2382524,2388060,2393624,2399180,2404680,2410249,2415849,2421411,2426970,2432537,2438094,2443721,2449201,2454733,2460330,2465895,2471452,2477040,2482606,2488177,2493735,2499298,2504846,2510402,2515967],"sections":[320,96,304],"levels":[1,1,1,1,4,3,4,3,6,4,5,3,5,5,5,3,6,5,5,4,5,6,6,6,7,7,7,6,6,7,7,7,7,8,7,7,7,7,7,6,4,4,5,4,6,4,7,4,6,6,5,4,6,5,6,4,6,6,7,7,7,7,7,6,7,7,7,7,7,8,8,8,8,7,7,7,7,6,6,5,7,7,5,6,7,7,8,7,7,8,7,7,8,8,7,8,7,8,8,7,5,2,3,3,6,5,5,2,4,4,5,2,0],"flags":"90101010911090000011101090110090b0061000111f101120361031100e001020120220101e0030000f1300603f011e106f0056f69e010e00120110101e106012fe0230101e0012802f151021bf909662ee100a900300e9110e000010e0f76501664efeec7f15f670606efe606016e440e06e62e07c2e76f0f7eeee0022ee6370e02662e07f0e77fee6e77e20e6646670e22e666073017e30ea0f4110160011100000a080061081101200200193901032ee6221101e1017900e0e000011009e10151016900f04000011000110101090b0f2261110001037800b500010911036222d004f300e00171000100010e0766600600656ee3f07ef60e10776006025e260b06662e077665e74e06e6f0066e66262e00e66e0264ef7e676774b706677606020e466e2224e73e6f00ff630e01446e0e02ee6e07e0ffe40e00fe2f0e00ef6e0e60eeee6ff0ffee0e06ee270e26e7660420e66ec7607eef664677621601ee760606666e0d0077660f5eeef1170e66672606666e2f64fe6fce64676005007e67022267ee3326e7fe0e00fee6061101020000000100f0000100e0011100b0000906a2200100f0006800f05013019000200b00001f62c0101200002000000000000000000","finger":"5365434545a797553454556445545554555546455446545555a98797dd7a99899779885a887a7778777969877848b667965989aed889979b97ab76aa76aa57a8789979896889799979988b88af9bb887aa88b987b888b979b889b889b99aba9ab9aabcf98a978a77896689578948884876466756764676557655876dd89cb78a978ba69ba69b96ac76aa67aa68bb69aa6afcbdfc9aab8aaa7a9a7a897988777856885778679c9978769dfa8ea7cb79ca98aa97b988b986a887a787a977b997aa9597a679a7c888a6877658655655465566656654765469cbc6778bba887687868776877876787767775554458dad74996568c7bb87cb78cb68c969b968b858b968a977b957c938b837b639ba8bea5cd76bb57c957c939b839b64fc87a878b868b68eb87aa5789489848885987699679859b8a8896788768ec9bb88cb78c978ba78b999a99ab998ca97c9aa88a979a969ba5ff96ce76dc57da38b939b759966a97be878a949b67bb9689679957885887588558757745854653574456426d879955a947a758975aa768878987887976aa77ba69a968a7ed67ac75bb77ba66a966a966875586566445644564457feb9677766665655564556445534569887477657655745897665565455456535653565377448724674376344634453769713554354346535554644564356335734479a8757a6787777957776787789869877876776677577faba979a77997898778679876775577457835656535753577865aa56a73697489648854884596458647855874476458ac8b755653565467546756775654355344434345988777bbb86776678767757676766666557576466457534744669fb69c669c67ab67aa689b779a689a7","fingerAt":3,"speed":[107.8,108.2],"match":30,"median":7.1,"bytes":10127830,"sha":"d0ec0b1d13ebc97ca8c8b24dd22c0292e08d1720c2407b0328502a43d956bdfa"},{"id":"s03","title":"蓝莲花","artist":"许巍","bpm":90,"duration":270.5241,"times":[6600,13268,19980,26624,33256,39968,46636,53313,59955,66652,73317,80043,86680,93331,99966,106600,113272,119898,126582,133277,139943,146591,153274,159944,166621,173272,180060,186605,193315,199979,206679,213352,220042,226702,233388,240027,246701,253358,260027,266676,273384,280053,286738,293395,300083,306696,313413,320097,326798,333440,340105,346774,353438,360042,366682,373308,379946,386615,393297,399943,406618,413272,419927,426561,433235,439923,446585,453281,459947,466661,473368,480049,486732,493389,500039,506696,513379,520015,526692,533357,540023,546690,553357,560023,566690,573357,580031,586699,593346,600058,606698,613339,619926,626660,633321,639984,646648,653312,659994,666600,673319,679945,686554,693296,699935,706574,713271,719942,726677,733317,739999,746670,753324,760012,766692,773400,780078,786727,793355,800039,806743,813355,820007,826668,833330,839949,846578,853267,859936,866618,873255,879972,886686,893460,900102,906751,913403,920092,926786,933474,940103,946778,953432,960095,966748,973392,980084,986711,993394,1000056,1006725,1013332,1020022,1026693,1033345,1039979,1046632,1053303,1059958,1066650,1073278,1079964,1086631,1093298,1099949,1106632,1113335,1120000,1126671,1133352,1140023,1146704,1153373,1160023,1166706,1173376,1180052,1186708,1193366,1200048,1206696,1213373,1220025,1226747,1233376,1240052,1246739,1253383,1260025,1266691,1273294,1279915,1286556,1293202,1299866,1306529,1313156,1319967,1326671,1333343,1340028,1346700,1353428,1360061,1366741,1373412,1380081,1386766,1393393,1400065,1406740,1413378,1420039,1426697,1433349,1440002,1446636,1453348,1459978,1466659,1473307,1479982,1486636,1493327,1499923,1506596,1513288,1519860,1526536,1533279,1539949,1546669,1553276,1559998,1566630,1573381,1579963,1586630,1593296,1599971,1606626,1613279,1619928,1626585,1633240,1639924,1646606,1653258,1659927,1666654,1673242,1679945,1686594,1693298,1699929,1706617,1713207,1719990,1726686,1733353,1740059,1746737,1753417,1760100,1766735,1773370,1779970,1786703,1793416,1800052,1806741,1813420,1820116,1826763,1833436,1840032,1846715,1853357,1860040,1866694,1873359,1879941,1886637,1893373,1900114,1906725,1913397,1920068,1926762,1933430,1940117,1946755,1953465,1960043,1966657,1973394,1980071,1986698,1993380,2000025,2006736,2013347,2020023,2026699,2033405,2040023,2046690,2053357,2060033,2066671,2073347,2080023,2086674,2093375,2100023,2106756,2113364,2120042,2126690,2133357,2140059,2146652,2153328,2160023,2166698,2173371,2180013,2186701,2193328,2199963,2206596,2213270,2219974,2226575,2233274,2239964,2246651,2253332,2259989,2266694,2273419,2280085,2286750,2293432,2300120,2306769,2313455,2320103,2326762,2333436,2340093,2346777,2353451,2360087,2366750,2373439,2380052,2386724,2393325,2399979,2406668,2413266,2419919,2426545,2433217,2439819,2446513,2453188,2459862,2466532,2473201,2479881,2486553,2493251,2499902,2506533,2513239,2519902,2526587,2533341,2539985,2546710,2553374,2559995,2566734,2573341,2579986,2586684,2593337,2600004,2606671,2613325,2620001,2626661,2633321,2639980,2646633,2653294,2659947,2666609,2673274,2679943,2686616,2693289,2699959],"sections":[100,4,164],"levels":[3,5,6,5,6,5,6,5,6,6,6,6,6,6,6,5,7,6,7,6,7,6,8,7,3,6,6,6,6,7,6,6,5,5,6,7,6,7,6,7,7,7,7,7,6,7,6,7,6,7,6,7,6,7,6,7,6,8,7,8,6,7,7,8,8,5,8,7,7,7,8,7,7,6,7,7,7,7,7,7,7,7,7,6,7,7,8,7,7,7,8,7,7,7,8,7,8,3,0,0,0],"flags":"00800009f0600be0f0e06be070e00be174e00fe0f0e00be0f0e01fe1f0e00be1f4e00fe1f0e00fe0f0e02fe0f0e00fe1f0e02fe1f0e00fe0f0e46fe1f0e00fe9f0e00fe060602b6070e26de270e00fe172e00fe370e00de6f0e00fe0f00000000000f6f6f6fff0e05fe0f6e66fe4f4e02fe0f0e6efe0f0e23fe0f2e66fe2f0e00fe0f00003fffb07f0e01fe076e26ff6f0e01fe076e26f66f0e01fe4f4e26fe6f0e00ff7f6e00fe190e01fe376e02fe2d0e00fe076e01fe0f0e01fe0f2e46fe054e097fff2600fe0b4e00fe366e00fe1f4e00fe3f6e00fe0f0e01fe0f0e64ff1f4e00fe3f2e01f69f0e03de076e26fe574e00fe174e03fe770e00fe672e00ff6f00000000011feefe01ff0e10fe0f7e6efe6f0e00fe0fee6efe1f0e01fe0f6e6efe6f0e01fe7f2e6e7e6f0e00fe9e6e76fe7f0e00fe066e66fe3f0e00fe0f6e66ff6f2e02feff6e66fe6f0e00de066ef6fe7d0e01fe172e6ffe7f0e00fe0f2e6efe670e19fe6f2e7efe6f0e00fe26eee6fe6f0e03fe176ee6fe3f0e00fe0f6e6ffeee00000000000000000000000000000000000","finger":"ce68a66568b55c484474b65a6944a6ca9684374c577475696956946768758779487489999556687b9b9276995b8784579768973648947776586a948966669955489555b84569845797349753398543a742297336972277523873328532276425863257632765328743354443344453445434453344542335333343685cfce6798a896e655f74288b55bdb45cb7289564ac8636b7437b83498846b8846b8636c8447b8247a82568fa9b895948443784437644488447764657436747557534365525644375542744437462364534655355545a65536263364424662257624678357664696646684368565588245673476723655247734253443aff6a8eb7a7598b48888d5243b985243fd63438b853458a4537d86647ba8645bbb6435b874349775257cc8836b853359365335bb7756c84365a872825899798c88456c984532b76435ba94427db4334c983348b953cbf955469db4643cc4797a8c7694bc65c87c746967d57795b868976a43885764785773486864757976876696578a868868b877a5bb89768aa76a798777a8aa89a6b7675e5b8a995a6576e898b8a4a7345a577dacbc88859969ba97aa8557678778bb8988a78865877744675645555557879666668667566656556556556569f98665fc45cb78ba7696a6659978856b9a999cba8889fbfcca8d87888e9b9baccb9987c98898bab787898a687aa9999ac987689857767b577787989877c697799b777a9b6997ab8987b794754c7b57a96878798b6767ba879a9b9986a5ad877ab8989c798767b88879a7aa88aab978688676877867888665859885878f796958d66b96649986a9834b75489557a9349945987477745b744a74497636a736b557b56487747","fingerAt":4,"speed":[89.9,90.1],"match":31,"median":3.4,"bytes":10847647,"sha":"f31611140551affb38864fa82a11e767769c3dc0740e4a8564522d892e5b5f02"},{"id":"s04","title":"倔强","artist":"五月天","bpm":78,"duration":261.6184,"times":[16758,24467,32177,39882,47634,55347,63054,70750,78437,86129,93813,101510,109211,116885,124583,132283,139976,147669,155376,163035,170765,178373,186109,193776,201534,209208,216886,224592,232294,239958,247669,255305,263054,270736,278435,286127,293817,301498,309187,316861,324572,332264,339963,347647,355337,363017,370678,378368,386090,393786,401490,409188,416884,424579,432262,439980,447715,455383,463091,470773,478474,486155,493846,501505,509229,516913,524626,532302,540024,547699,555391,563094,570805,578478,586156,593851,601551,609222,616956,624594,632305,639949,647687,655368,663084,670748,678440,686112,693814,701515,709189,716900,724609,732292,739970,747652,755379,763116,770791,778472,786170,793863,801559,809253,816939,824582,832302,839997,847713,855366,862997,870742,878410,886104,893838,901515,909208,916863,924593,932287,940009,947686,955394,963073,970798,978464,986146,993762,1001461,1009141,1016823,1024505,1032189,1039883,1047655,1055335,1063027,1070723,1078421,1086066,1093788,1101510,1109258,1116871,1124610,1132287,1139990,1147641,1155342,1163030,1170711,1178399,1186049,1193773,1201441,1209105,1216866,1224488,1232160,1239843,1247565,1255278,1262974,1270648,1278343,1286013,1293769,1301403,1309197,1316896,1324607,1332261,1339984,1347668,1355394,1363035,1370783,1378455,1386107,1393773,1401541,1409175,1416860,1424520,1432312,1439992,1447697,1455387,1463157,1470771,1478478,1486133,1493901,1501564,1509256,1516923,1524649,1532330,1539992,1547665,1555376,1563099,1570783,1578479,1586206,1593885,1601568,1609252,1616980,1624633,1632322,1640017,1647747,1655408,1663092,1670745,1678510,1686171,1693839,1701531,1709223,1716935,1724627,1732272,1740054,1747742,1755441,1763143,1770875,1778543,1786205,1793930,1801641,1809298,1816979,1824653,1832349,1840029,1847735,1855434,1863106,1870822,1878480,1886153,1893825,1901498,1909269,1916948,1924605,1932292,1939984,1947664,1955274,1963019,1970705,1978386,1986158,1993803,2001493,2009181,2016923,2024612,2032228,2040009,2047747,2055442,2063054,2070735,2078472,2086153,2093849,2101499,2109249,2116925,2124642,2132302,2140025,2147709,2155392,2163095,2170779,2178501,2186180,2193960,2201580,2209280,2216943,2224628,2232306,2240017,2247708,2255382,2263095,2270788,2278444,2286200,2293892,2301579,2309276,2316960,2324686,2332341,2340016,2347731,2355441,2363152,2370796,2378467,2386209,2393886,2401574,2409233,2416942,2424633,2432293,2440002,2447735,2455405,2463029,2470665,2478351,2486038,2493727,2501405,2509116,2516817,2524532,2532250,2539981,2547690,2555405,2563112,2570811,2578518,2586229,2593949,2601646],"sections":[152,8,260],"levels":[1,1,0,0,2,2,2,3,5,5,3,3,5,3,3,3,3,3,3,3,4,6,6,5,5,7,7,7,7,7,7,7,7,8,7,6,6,7,6,6,5,6,6,6,6,6,7,7,7,7,8,7,7,8,8,8,7,7,7,6,6,7,3,7,7,7,8,8,7,7,7,7,8,7,7,7,8,7,7,7,4,2,1,0],"flags":"0000000000000000ffe40fe4ffe40fe4f5e66be6f3e643e0ffe46be6ffe629f6f5e767e6ffe421f4e4e566e7f6e664e6f5e40de4efe609e0d7e609e4d5ee6fe0f9eee9e2ffe209e77fe62be0dfee2be0ffe433e375f061e0f6e0b1e4e06006e0e6e6e46ef1660b60ef600be2b9662b60bbe27b60b1360b62f3e60b62fb666f60ffe22766d16009619be62be073e02be1bb603be0f960097efbee29ef7fe609eabfe62fe1f9e9a9e4ffe10debffe609e1bfe72b6fffe2fbf7f9e631e4fb6669f079660f66fbe6ef66e9622f60ff6007e6bb622b60b9e26666f3660122ff660be0af620f60ff726673f7700676ffe00160212001e0fbe07166020e0200f7600f62b3660322f001f22b73660360f3ee0be2f36667667f722b63f16f0160fb716766f3630b62f3e20b62f3660b66b9606f62fbe00f20f3620764f3621763ff60666270000000000000000000000000000000","finger":"55455444456466554545464553533354544656655536635846455448558567569578677975787667687587565765865965b64755c57d88b6967b68a78977978b6ba5787b86b98987ac7b898a99aa788a6798aa8989799aa886899b88a98eb6ca8d68987956969ba867c87d68d7b79a86e96967a76877886a57a55667a867867b8877898787778ca6765aa6a667566756697979868989b767b7989b88885a8769cb796a866d7877ba8768ba8fa8979f76f9da8cfa87ffb97bbacfca9a8fb7b9ae58f7899dd8dd9c99fa7fbda698caa6dcc899c798abd99d69d8cafecaa9da88caab78a57d978b6a699a687c777887779775a786679746576448464556454453543553233533332423332333222221111111111111111111111111111010001000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000798cb9a9b778b9d98f97fb47a5249966fb26c82466224224525323332222222123212211111110000111101011110110345b9588b568b9da8f97fb47a514a967fb27c825662242245255332222222221232121100111010000100000001101008cbccccbecac99a9aa79766766545655544434353334323323333333222322222222211111111111111111111101111113222233232221222111111111101111101111100110001000998c9ab7766796b68a58c56542235656a626742443232224545332222222111112111111110011001101000000000101999aaa98997866556545444343323332322222222212111348c45a6b476e8e7cf5bf7599316a85bf829b626751432253354333222","fingerAt":5,"speed":[77.9,78.0],"match":32,"median":5.6,"bytes":10524214,"sha":"00781f254cd4651db701e41144894ea6e3eb09b4266b4c266e7719f277386a5a"},{"id":"s05","title":"没有理想的人不伤心","artist":"新裤子乐队","bpm":130,"duration":341.0533,"times":[1950,6613,11242,15885,20531,25166,29759,34369,38992,43579,48208,52803,57393,62013,66625,71235,75828,80458,85048,89666,94277,98910,103540,108149,112790,117421,122046,126693,131322,135938,140566,145184,149778,154393,159002,163617,168224,172839,177463,182085,186715,191350,195976,200630,205248,209884,214504,219128,223760,228323,232890,237467,242050,246666,251273,255878,260502,265117,269733,274345,278969,283595,288228,292833,297460,301975,306691,311331,315861,320563,325138,329744,334348,338926,343522,348185,352818,357438,362048,366669,371284,375903,380515,385136,389786,394372,398978,403584,408199,412819,417425,422063,426689,431310,435935,440557,445177,449691,454409,459022,463637,468249,472875,477462,482063,486604,491316,495873,500478,505136,509746,514366,518974,523614,528225,532831,537450,542077,546701,551268,555951,560566,565150,569759,574381,578990,583612,588231,592830,597464,602076,606696,611332,615930,620545,625148,629816,634365,638989,643599,648212,652830,657445,662035,666637,671276,675888,680502,685152,689742,694366,698980,703554,708222,712832,717454,722060,726685,731290,735895,740423,745130,749706,754335,758925,763571,768187,772807,777391,782031,786671,791311,795922,800539,805155,809778,814384,818999,823593,828196,832808,837445,842075,846675,851253,855912,860522,865146,869752,874368,878988,883609,888174,892825,897490,902017,906648,911261,915876,920510,925078,929709,934310,938943,943563,948173,952786,957344,962002,966622,971231,975822,980425,985039,989634,994226,998846,1003463,1008064,1012685,1017303,1021933,1026557,1031126,1035825,1040456,1045089,1049726,1054255,1058948,1063566,1068160,1072773,1077384,1082011,1086578,1091242,1095855,1100488,1105096,1109654,1114318,1118910,1123465,1128143,1132737,1137350,1141917,1146549,1151158,1155800,1160412,1165080,1169691,1174318,1178865,1183520,1188163,1192786,1197400,1202017,1206634,1211252,1215883,1220463,1225117,1229695,1234305,1238934,1243549,1248124,1252737,1257337,1261965,1266549,1271123,1275721,1280361,1284962,1289542,1294221,1298868,1303471,1308100,1312784,1317360,1322023,1326660,1331269,1335895,1340538,1345106,1349729,1354313,1358898,1363514,1368187,1372805,1377423,1382032,1386655,1391271,1395848,1400519,1405113,1409733,1414335,1418913,1423521,1428143,1432775,1437370,1441992,1446587,1451192,1455826,1460451,1465057,1469673,1474336,1478920,1483513,1488122,1492748,1497384,1502029,1506627,1511236,1515853,1520491,1525063,1529729,1534349,1538995,1543630,1548216,1552811,1557416,1562040,1566637,1571261,1575867,1580520,1585093,1589732,1594348,1598972,1603578,1608194,1612818,1617415,1622048,1626632,1631255,1635861,1640468,1645084,1649698,1654308,1658936,1663520,1668157,1672786,1677384,1682008,1686618,1691241,1695796,1700426,1705026,1709624,1714276,1718911,1723526,1728144,1732774,1737381,1742023,1746646,1751251,1755866,1760485,1765105,1769707,1774317,1778974,1783602,1788243,1792801,1797444,1802083,1806675,1811272,1815950,1820503,1825095,1829767,1834362,1838997,1843590,1848213,1852829,1857466,1862060,1866693,1871287,1875914,1880529,1885145,1889777,1894362,1898966,1903560,1908190,1912840,1917409,1922026,1926657,1931278,1935856,1940551,1945149,1949769,1954381,1958978,1963611,1968203,1972829,1977442,1982085,1986673,1991259,1995889,2000491,2005076,2009695,2014297,2018922,2023517,2028155,2032769,2037388,2042016,2046638,2051264,2055876,2060497,2065126,2069713,2074346,2079043,2083553,2088181,2092756,2097439,2102001,2106631,2111230,2115884,2120490,2125104,2129679,2134308,2138944,2143513,2148100,2152696,2157276,2161915,2166520,2171138,2175740,2180368,2185081,2189698,2194306,2198940,2203547,2208171,2212785,2217407,2222000,2226612,2231201,2235847,2240442,2245067,2249666,2254252,2258926,2263536,2268128,2272785,2277403,2282019,2286673,2291260,2295866,2300504,2305097,2309684,2314290,2318962,2323534,2328174,2332807,2337413,2342027,2346632,2351236,2355832,2360459,2365074,2369707,2374319,2378945,2383600,2388205,2392807,2397424,2402039,2406696,2411216,2415863,2420497,2425177,2429670,2434346,2438963,2443579,2448216,2452821,2457428,2462052,2466673,2471272,2475890,2480552,2485129,2489733,2494338,2498949,2503562,2508213,2512790,2517443,2522058,2526665,2531261,2535877,2540519,2545104,2549727,2554381,2558951,2563587,2568193,2572816,2577433,2582029,2586620,2591240,2595841,2600425,2605041,2609679,2614305,2618948,2623558,2628209,2632787,2637427,2642058,2646707,2651293,2655923,2660499,2665195,2669752,2674319,2678961,2683558,2688193,2692809,2697443,2702040,2706664,2711263,2715884,2720468,2725108,2729710,2734332,2738926,2743521,2748150,2752753,2757379,2761978,2766633,2771259,2775885,2780528,2785097,2789712,2794309,2798934,2803577,2808183,2812789,2817389,2821991,2826624,2831257,2835862,2840456,2845076,2849703,2854341,2858944,2863587,2868185,2872820,2877444,2882038,2886658,2891257,2895848,2900428,2905056,2909619,2914223,2918865,2923527,2928134,2932735,2937372,2941973,2946611,2951229,2955805,2960480,2965078,2969657,2974302,2978939,2983556,2988182,2992789,2997405,3002029,3006635,3011251,3015866,3020463,3025098,3029706,3034341,3038967,3043557,3048212,3052809,3057425,3062034,3066656,3071262,3075897,3080501,3085122,3089736,3094367,3098987,3103573,3108158,3112729,3117348,3121961,3126588,3131218,3135831,3140510,3145131,3149740,3154347,3158963,3163578,3168194,3172792,3177422,3182045,3186657,3191236,3195850,3200433,3205075,3209673,3214311,3218957,3223570,3228155,3232782,3237418,3242036,3246653,3251270,3255882,3260500,3265120,3269738,3274356,3278959,3283589,3288200,3292818,3297417,3302019,3306614,3311277,3315858,3320483,3325096,3329717,3334324,3338943,3343557,3348171,3352782,3357381,3361996,3366604,3371214,3375827,3380442,3385057,3389672,3394288,3398903],"sections":[640,300,448],"levels":[0,0,0,1,0,0,0,1,2,1,2,1,2,1,1,1,3,3,3,3,3,3,3,2,3,3,3,3,3,3,4,3,5,3,5,4,5,4,5,4,5,4,6,4,5,4,6,5,5,4,7,5,6,6,7,4,5,4,6,4,6,5,7,6,6,4,7,5,7,5,7,8,7,7,7,7,7,7,8,8,7,8,7,7,7,8,8,7,7,4,6,4,5,3,6,4,5,5,6,6,6,6,6,6,6,5,6,5,6,6,7,5,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,8,8,7,6,7,8,8,7,8,7,7,7,7,7,8,7,8,7,8,7,7,8,7,8,7,7,7,7,7,7,7,7,8,6,7,6,7,7,8,7,8,6,7,6,7,7,7,7,7,5,4,5,3,1,1,0,0],"flags":"e0070020600600600000000000000000200200200002002160060060600712716000000000000220600000000006016020000000402300006000010000020020e2b266e3af3e66e683f2f0e20602002220000000000200b2f0020027000e00e02093200223360262e00602e0e20e02e260020220002e00b0206e0262f06e0262f60622e0622e00e0f0660062602000e6f0220620ee0e002030262066220e0e22f2666ee2e6662062f0ee00606600202ef22220e0e20600e0b00e06e0e0622062f0050000006002f0e00f00e0002002e0e40e0000006006e4e04e00e0000406f6e00e25e0e6262222e02e00f06e2e00f6e00e00e0666202f2e02e22e1220606f6e22e02e0e22e02e6e26e62e2e00603f0ee0e00f06e0200f2e00e20e0667677ff74fe1de3f6fe1767f6f65b6bf4fe9bff343e176b165e3febf0b69f61f1debfff52f61de5f0fe976f76b69fe1f0f69ffff4fe5fef72761debf036bfedf07efffff006000000000000e00e00f100002fe0f40e000000000000e04f00e000040df2e22f61e32e063260e00e30ef6206006ee00e0262620602e2e02e20e620226feee22e22f2e66e0262e00e10e2e61600e2f01e62e0e02e0262e06f22e2e0e06606f07e1f65f0fe132b72d6996bf0febbfaf63e17eff6f61febf4361fe3f1febffb52b61f6bf0de1b6ff2b6f979d0f619fb363e1f6bf25e3feff0563fe5f3f6ffedf02f026bf02d4ed6f06f57eff05f6bfff0470663704d4666701d22e1f0e765f7f02f06fbf44f656f605f26fff07f07fff00706e2f04f4677f02f04e1f27f4bfff0d61967f0fe9feff6fe9b7bf4f69ddfd63e556f70feffebf0761febf0d6bffff0b61969f4fe1f6ff2bedf6bf0fe1d9f30761fe3f2f6bfeff2b61f6170feffff60f79feff0fe3fe7f0b69fe3f0febfe1703615e1f0fe77e7f2be1563f4f63dbf70be9bf1f0f63f6bf0d61f6bf0f7ffedf0461761505e3fe570363fe371f6d567f000000000000000000000000000000000000000000000000000000000000000","finger":"549acc88769669556576853657887456496664646657446457668877757cdab5546797466469565664676466357654754574466348656bb7a798cfcfefefea8fbefeb986676665ad98975779868956686876567695a86898667555897554764666455766547664346545784654535656698778a99fb9fcbebb87a9b7aa78a799b86a8878a77967777897598476bb7baa887586bb9897868b4678945776787865676657a334765976835886575455bb96735756675654456764345445435652344455435644567a96b89bca6aebbfb76ae89c879c79da9a9777fa89a76b9a8ac85987a88a69979a58678497556a45a7455955a6567449646665595466557656755869665488564646746667464486555645745566554475663545867978968a7aebace688b47a866c787a698865a8998586986887985879ab8958a99787ab73778875668677657955577575468756733766576557745588889898a8b9968a98989867777a8a795779889376a677875787667659899788886a9876687687676677679676466688555556676564455866784797d888569aab754548a876766796766666765665795655755777957ba99ba888bacbbb86699cca8977b99ca88778a9aa9887799a9a887777988c98b78758a8b745478a88655679966457768555659757345889646758cac85658ba665998da87479b8975448ab455565a884555866884577876686acddfc7caccfbae6d9deb9a7a8cddb7799cc9b7a78996b9a6a6979b5ab5987657b878977c687487686879768846666668657446545463579eca7bdafcbbddcb9dbaab99c8baaac7aa9a979a7997987796687787888aa97968da957b8b878a98769876657764566544456534","fingerAt":3,"speed":[129.8,130.2],"match":32,"median":2.3,"bytes":13676702,"sha":"2b2a5d4e031678064829a82559bad807fee325d374f9d15fc2960e63e088b289"},{"id":"s06","title":"杀死那个石家庄人","artist":"万能青年旅店","bpm":93,"duration":344.2533,"times":[18499,24931,31402,37807,44271,50724,57169,63660,70131,76564,83016,89468,95957,102371,108822,115272,121665,128160,134588,141007,147501,153912,160364,166848,173314,179781,186218,192673,199162,205594,212053,218483,224931,231368,237815,244253,250712,257148,263619,270049,276558,282999,289464,295945,302391,308847,315305,321768,328226,334718,341161,347577,354046,360500,366979,373416,379869,386284,392774,399227,405700,412124,418606,425060,431552,437996,444427,450874,457308,463761,470228,476656,483102,489502,495982,502468,508976,515392,521846,528277,534773,541232,547611,554083,560536,566953,573410,579878,586334,592749,599218,605693,612146,618608,625068,631502,637950,644405,650828,657273,663783,670174,676609,683041,689499,695972,702435,708905,715379,721824,728296,734691,741165,747629,754059,760466,767015,773451,779941,786389,792839,799280,805756,812181,818619,825045,831511,837913,844382,850823,857258,863694,870137,876578,883034,889476,895942,902392,908857,915325,921788,928219,934672,941076,947546,953982,960432,966824,973328,979766,986222,992677,999136,1005637,1012064,1018557,1025056,1031457,1037936,1044389,1050839,1057315,1063771,1070250,1076693,1083124,1089606,1096029,1102474,1108907,1115372,1121834,1128242,1134694,1141162,1147594,1154045,1160502,1166948,1173436,1179871,1186273,1192795,1199247,1205710,1212154,1218617,1225081,1231522,1237883,1244370,1250778,1257234,1263679,1270163,1276643,1283126,1289505,1296045,1302480,1308906,1315342,1321828,1328271,1334675,1341180,1347612,1354007,1360476,1366937,1373415,1379891,1386375,1392785,1399245,1405699,1412136,1418607,1425033,1431547,1437956,1444477,1450901,1457296,1463743,1470205,1476618,1483115,1489509,1496005,1502419,1508856,1515319,1521779,1528223,1534667,1541130,1547592,1554025,1560503,1566966,1573470,1579848,1586288,1592719,1599187,1605638,1612094,1618540,1624992,1631424,1637895,1644337,1650798,1657231,1663713,1670208,1676602,1683033,1689473,1695942,1702392,1708844,1715303,1721741,1728213,1734667,1741101,1747600,1754013,1760473,1766923,1773363,1779812,1786261,1792682,1799161,1805598,1812065,1818521,1824969,1831418,1837870,1844322,1850777,1857204,1863697,1870166,1876604,1883065,1889508,1895959,1902411,1908876,1915305,1921766,1928217,1934669,1941131,1947574,1954028,1960519,1966944,1973390,1979846,1986296,1992741,1999151,2005600,2012066,2018520,2024962,2031423,2037871,2044337,2050780,2057234,2063665,2070141,2076592,2083056,2089508,2095978,2102420,2108863,2115306,2121766,2128217,2134669,2141149,2147579,2154014,2160475,2166927,2173379,2179830,2186263,2192734,2199176,2205627,2212098,2218540,2224992,2231453,2237869,2244347,2250817,2257261,2263696,2270149,2276611,2283090,2289530,2295962,2302412,2308855,2315333,2321765,2328215,2334655,2341095,2347554,2354005,2360465,2366907,2373359,2379810,2386253,2392704,2399165,2405617,2412068,2418520,2424972,2431414,2437875,2444326,2450778,2457229,2463662,2470131,2476573,2483025,2489488,2495952,2502407,2508851,2515332,2521728,2528217,2534669,2541122,2547584,2554047,2560491,2566936,2573397,2579829,2586298,2592736,2599184,2605623,2612084,2618536,2624980,2631424,2637904,2644337,2650798,2657250,2663720,2670186,2676586,2683037,2689508,2695951,2702420,2708816,2715314,2721766,2728227,2734669,2741121,2747572,2754024,2760475,2766936,2773379,2779821,2786263,2792734,2799177,2805656,2812089,2818542,2824996,2831450,2837913,2844375,2850818,2857288,2863721,2870172,2876624,2883072,2889502,2895962,2902412,2908863,2915329,2921766,2928199,2934669,2941121,2947572,2954024,2960494,2966927,2973359,2979820,2986280,2992717,2999176,3005635,3012088,3018530,3024992,3031443,3037895,3044365,3050798,3057250,3063701,3070153,3076614,3083056,3089508,3095961,3102439,3108889,3115344,3121778,3128251,3134697,3141141,3147592,3154046,3160472,3166939,3173386,3179815,3186255,3192735,3199171,3205597,3212086,3218530,3224991,3231443,3237855,3244347,3250781,3257222,3263666,3270134,3276567,3282983,3289467,3295951,3302389,3308878,3315297,3321743,3328181,3334629,3341067,3347497,3353949,3360394,3366835,3373279,3379737,3386198,3392662,3399126,3405588,3412044,3418498,3424951],"sections":[348,228,444],"levels":[1,1,1,1,1,1,1,1,1,2,1,1,1,1,1,1,1,2,1,1,1,1,1,1,1,2,1,2,2,2,1,2,1,2,2,2,3,2,2,1,1,2,1,2,1,2,1,1,2,3,2,2,3,3,2,2,3,3,3,3,3,3,3,3,3,3,4,3,4,3,3,3,5,7,4,6,7,6,5,7,8,7,8,7,8,7,8,7,8,5,6,5,6,5,6,6,7,7,7,7,8,7,7,7,7,8,8,8,8,8,8,7,8,7,7,7,7,7,7,7,8,6,7,7,7,6,7,6,5,3,4,1],"flags":"7fe6e13e07236f6e2ee2fefeffe66e27e7e2fe2ee3e6ef3ff67e7e26e7fe7e77e26e26eef06122e260010233e063206020202166b06000e2106160e2306002601000000200f000600020200610630e30002006100063260e006006110061002b0000610e10e1a0000001210ef0e0203f000161ee106ef00200000102b06000000060060060e1006000616100002100210061001000210121010020001000002060610010006fbe2b00000e10000070680000210210690ee00000000010290f000000000610f0f0000000210fa0e080eb000101e2102fef0f00000168702f00600000effef060fe4ff0c0fefef4f0ffcff0c4fffef0f0fe4ff0e0fffff0f0fecff040f2fcf0e6b06ef6e7fffff0e090eef0e5fffff0e2f2e2f4ebfffef0e0f2eef9f2fffeb660f66cf069f7fff0e0f0e6f049d9fff6e4f460f249fffef0ecf0e0f7ff5dfff363bff7ebee6ffff162b9e7e26662e1b3f2bbf76f6e26eef1e399ffe26fb6e77be6fbe3ffe6e0e0fbe7fbe6ffe6e4e6ffe6f9e2ffe7f0e6ffe6fbeef6f6fff6efe6ffe6b5e4fe0ff9e4ffe6b5e2e2efdde6ffe777e4ff6ff9e4dfe6e177b73bf960ff6751e0be1ff9e0dfe7f1f26266f9e4ffe69370bf0bf9f09be77b1797f3f1666fe7f7e0ffe6ff644fe6e3f7bff6dfe06fe7f3e6f7e6b9e64be7ffff6f67b3644fe6776677e7b96609e7e7f3fef65de66be2ffe47fe6ff66562602040000400000000000000000000000","finger":"534333354533335367b7dfe9f8ef7ff8f7df6cb8c57a7b69c7d7ad6ab4a96979988588595694885b5585963956727638556ba79cbe977773579698ae987785456345ab9579785343238a75779a434333775557a854355555998d9b976a7746765587a458673645446695575764343456654567644434233343534344342332424564577ae8ffbebbe8cb9ad8c9ca6a876455676895c78a587484464763935746547348456274463232223369664687775457767435876443567643346763333566323356632345653234455333444322233466abaca9e97c9ab78b85887a76a868869858758758758757746746646746646635645635644644643543774436878978a578969358a49346b56454a5547595547475646555756554665464664366463377344457bc869466a469548846654954476667365737664675565359446637724653663465346555543259f6af7dc7bd8ab7cd67b79b79b77b87b77a76b85a65b84873b937849837848826847939537849546d79457c69465b586759687557497546588446587437567338646347645355632564333553334553445855ac67664a664866674568365646645643564364346335426432543452344243424323432342588fdf98cfeb59cfa46ccb76acc758bba54ac9748ab845a9a546ba6469a8447a86269a63489842699637eae956f97998da47c8ba55bb7985bb26a99b43ba68659b4677683286335335323432212422122116bdff8eb99bc6cd49b969b4ac75ab58b47ca58b57b76ba57b67a848c67a65a947b659748b56a6488539956a887b78775aa578659b48556a6665468667545a46434785642467465346665323675433374556428eb68957c847947b75","fingerAt":5,"speed":[92.9,93.1],"match":32,"median":2.3,"bytes":13808035,"sha":"3c5c7b9a66738e4c10b34e7e9c222eeafa18c7e8ad0ff716fc3fd9e1ad609304"},{"id":"s07","title":"南山南","artist":"马頔","bpm":65,"duration":324.1796,"times":[5450,14629,23949,33142,42354,51612,60835,70065,79296,88515,97753,107017,116187,125437,134638,143852,153085,162300,171544,180791,190005,199236,208491,217701,226928,236139,245427,254638,263832,273045,282320,291504,300685,309968,319055,328315,337579,346789,356120,365245,374462,383719,392917,402161,411395,420698,429958,439186,448461,457637,466885,476134,485334,494545,503785,513044,522243,531542,540707,550009,559233,568455,577722,586865,596141,605372,614603,623836,633088,642313,651543,660756,670005,679249,688486,697737,706912,716164,725387,734620,743871,753111,762314,771571,780832,790021,799254,808482,817700,826916,836154,845357,854583,863822,873075,882285,891497,900688,909929,919109,928291,937572,946798,956030,965269,974491,983791,993043,1002337,1011557,1020769,1029978,1039223,1048430,1057657,1066905,1076104,1085335,1094575,1103791,1113021,1122272,1131494,1140763,1149947,1159196,1168427,1177657,1186868,1196115,1205332,1214573,1223776,1233004,1242234,1251483,1260695,1269925,1279147,1288381,1297618,1306865,1316180,1325304,1334564,1343767,1352959,1362284,1371501,1380741,1389942,1399196,1408409,1417653,1426869,1436099,1445339,1454523,1463791,1473018,1482261,1491478,1500725,1509932,1519122,1528331,1537598,1546837,1556041,1565298,1574523,1583756,1592983,1602226,1611442,1620713,1629964,1639178,1648420,1657653,1666889,1676074,1685352,1694623,1703822,1713031,1722294,1731492,1740743,1749985,1759224,1768441,1777733,1786948,1796190,1805421,1814650,1823859,1833091,1842363,1851522,1860723,1869977,1879220,1888419,1897666,1906895,1916139,1925384,1934609,1943862,1953096,1962338,1971563,1980792,1990000,1999231,2008460,2017709,2026940,2036157,2045412,2054640,2063947,2073102,2082332,2091562,2100790,2110017,2119212,2128462,2137676,2146913,2156148,2165388,2174613,2183832,2193085,2202351,2211600,2220775,2230021,2239227,2248459,2257683,2266899,2276191,2285426,2294696,2303853,2313130,2322357,2331491,2340727,2349972,2359257,2368468,2377660,2386928,2396197,2405390,2414659,2423853,2432990,2442339,2451564,2460768,2470062,2479255,2488498,2497705,2506983,2516158,2525334,2534540,2543786,2552986,2562249,2571464,2580695,2589908,2599164,2608415,2617619,2626917,2636109,2645419,2654616,2663812,2673082,2682332,2691569,2700803,2709996,2719255,2728430,2737697,2746937,2756155,2765365,2774603,2783810,2793100,2802317,2811486,2820755,2829985,2839218,2848445,2857671,2866893,2876159,2885351,2894574,2903809,2913024,2922267,2931430,2940734,2949946,2959157,2968388,2977657,2986869,2996100,3005331,3014563,3023814,3033047,3042308,3051501,3060675,3069948,3079174,3088410,3097582,3106830,3116077,3125401,3134523,3143738,3152945,3162152,3171332,3180587,3189810,3199032,3208263,3217496],"sections":[280,56,176],"levels":[5,4,4,3,6,5,3,2,3,2,3,2,3,2,4,4,7,6,6,5,8,6,6,2,1,1,1,2,5,5,5,4,5,5,5,2,3,2,4,2,4,2,4,5,7,7,7,7,9,7,7,6,8,8,8,7,9,8,7,3,6,3,2,2,2,2,2,3,2,1,7,8,7,9,7,7,6,4,5,4,3,4,5,4,4,2,1],"flags":"f60cf650e10020009760a033b000f000f609f000f076100c0000a00000009000eb02f0a09000a007a00fa0b22000b00fb6a820e02000f00fe020e6b0008ef0e0f00ef0eff020b0a6f0eb0020b02be0b0f000e4eff02bb0a2b029f001b00000000000000000000e200600000100e000e09100b02090619000b000f0601000200096b0b022f222b021b0209066b0001000f600a060f001f003e00e21b02020b000ff608660a000b000e000e0b20002f0e0f2e2f429e677b200b26df223960bf0b2f61bf466b069f0a6b219f229b009f0b0f6eff427fe6f2622b6e9a06f9629b0b2f66ff062f0eff020f209f22bb000102ff600f60090009000e020b000f020e000f0009020e0009080b0a0f000f000e000f0009090f000a000f669f0e0f0e9f009f6ebb069f029b229f469f020f06bf029b029f029f020a020f000f00ef0e0f0e0b006b0e0f0e2f0e0b02eb00ef0e0f0e0f02e90000000020000000000","finger":"22222212221211222121221112122222211221221221222223332235454868acabcbbaace99999bba8cadbbb9dfcedcfdcddddecccfddcddcccddcbcdddddcccdcecccccccdbccccdccccccddbcccbacccabbbbdbcbacfaadca9cbaaaba89d868a659754233223545424453434533333533343433433342343343232332245434479868987677676876678779879688989989888888898988988989889989889798898789999999889987999998898998879898788787677556656543333312321222221222222222222222222212212222221212235536656665765576567646765654665575456645554644555445454444543332222334333342433543244353533536645988556649a8bc9a8a9d79bb897b9bbf9a89aca9c968ab9998799a9988989ab88b7b99a999b98a7a9b9988a988a8899a8998a989989989a88897886a77878796877678575677756677676696776877666575736455563533334433334333342342344433433232123232232222133232212233222232222322123222212223122222212222122222313223222223312322112321213312232212322222222321222221232221222221222221222132231211222122221212122121121111121122111111121111111111111112112112112111312233322223333223673896578446456756575987997787753766656544a4463466384364468254646574554495437448544565553466354326245434343345343234334433342368362345566666875586776828755375476684874854755745433332233322446556746536667657466468676365576577465467674753313222323445564838486584864836647757746546657655365","fingerAt":4,"speed":[65.0,65.1],"match":32,"median":8.3,"bytes":13014016,"sha":"fa24cbe03b8da0385f19f9f3f545b0a006c274d9e41f158baba991bba8bf86c8"},{"id":"s08","title":"杀死我的孤独","artist":"添儿呗","bpm":102,"duration":167.2059,"times":[23578,29433,35341,41218,47107,52986,58886,64782,70670,76554,82447,88336,94198,100109,105982,111865,117739,123629,129502,135385,141276,147159,153051,158905,164806,170689,176573,182438,188351,194254,200119,205983,211865,217774,223645,229516,235396,241277,247159,253024,258924,264817,270701,276584,282469,288351,294237,300119,305982,311881,317752,323622,329512,335394,341276,347159,353022,358924,364806,370669,376570,382461,388333,394213,400085,405974,411846,417727,423610,429503,435387,441263,447147,453048,458919,464801,470675,476552,482433,488316,494200,500103,505969,511853,517746,523629,529531,535385,541267,547160,553053,558909,564822,570725,576590,582463,588346,594238,600111,605984,611885,617767,623649,629532,635395,641296,647177,653054,658933,664809,670698,676569,682449,688338,694200,700082,705965,711858,717743,723618,729501,735413,741276,747149,753041,758933,764806,770688,776571,782462,788335,794218,800091,805982,811884,817738,823620,829512,835394,841278,847159,853041,858924,864815,870688,876580,882453,888316,894218,900100,905982,911865,917738,923629,929512,935385,941276,947178,953041,958924,964806,970698,976571,982434,988335,994227,1000100,1005973,1011855,1017747,1023629,1029521,1035394,1041271,1047159,1053041,1058923,1064813,1070684,1076555,1082436,1088317,1094200,1100085,1105969,1111900,1117746,1123620,1129512,1135413,1141276,1147159,1153041,1158933,1164806,1170688,1176580,1182453,1188345,1194218,1200091,1205982,1211865,1217745,1223629,1229515,1235394,1241286,1247170,1253041,1258929,1264802,1270681,1276562,1282436,1288317,1294198,1300075,1305942,1311844,1317715,1323566,1329458,1335350,1341217,1347087,1352984,1358860,1364759,1370629,1376530,1382413,1388300,1394183,1400077,1405966,1411846,1417745,1423629,1429512,1435385,1441276,1447159,1453041,1458924,1464806,1470698,1476552,1482453,1488316,1494227,1500100,1505982,1511884,1517747,1523620,1529503,1535396,1541281,1547175,1553051,1558933,1564826,1570699,1576581,1582473,1588355,1594238,1600120,1606002,1611875,1617767,1623646,1629543,1635407,1641297,1647195,1653064,1658967,1664838,1670722],"sections":[60,28,124],"levels":[4,5,4,6,6,7,6,7,6,7,7,7,6,8,7,7,6,8,7,6,6,7,7,7,6,7,7,6,5,6,6,6,5,7,6,6,6,7,7,7,6,7,7,6,6,7,6,7,6,7,7,5,2,1,2,5,7,8,8,8,6,8,7,7,6,7,6,8,1,0],"flags":"090900090920126909e00000906ef2eff3ebf6efef6ef6efeff6f6effffe64eff7fff6efefee76ebe1f0700201202069e4efeeefefeeeeefe9f6e0efffeeeeef69ffeeefefeeeeefe1f6f0000000f0eff7ebf6efefeee6efeff6f6efff7e66efeffff6efefeef6ebedf6f002010062efe6efe6efefeeeeefeff6f6efffeee6efefffe6efefeef6efeff6f00000006069e6efeeefefeefeefe1f6e0effffeeeef69ffeeefefeeeeefe9f6f0000000f06ff3ebf6efefeee6efeff4f4efff7e64effffff6efefeef6ebeff0f0022100000000100000000000000000900000009001010000000020000000001000006e62eff1ebf6efefeee6efefe4f6effffe66effffff6efefeef6e9e5f4f4e6f72300000000000000100000","finger":"222fffb98bafa9f678878dbb7a559ac4d4467d5d556395a5856783754558776745857685576edfb79666555659474354646463844656384647647672855477476738755783767478566947965655557663357469377656959846875ba459acfa79736a78758cbae837ca8fb48a96fd57fe8dfe6f64a59768433699477843cc669a53ef69b943cf59b7438e69b4425c87c3324ba5d8337cb5bb988954627358522475475434674556467878587858989797669776a775a775a67fde8bb8587576757655664564555445344534442433232334322222322232322222222222356ff9c89433697aafc8d684479cb9e6956769bcd3c794a6b5d6b5a695b6b6a89697a79a9879887a693632223223222322222222222122345322222222211221122122211211111111128ff5cad35b36d35a33a43832742752453454343344323323422332332232223122222222ffddac66457676b6895465656677676657775676666866686669665a565a574a573b6a4b7759697988698988a897b776a885c675b686b586cbbfcf7f987655999f6ea854497d8d979646ff98a57c7acf96f899775367e78f7a6656487c87e69486a3a8a85a574a6b4b9a76a884c6b5a9a689693653333233333223233222222323222323232222222222222122322222322222233454533343323323232232222222222222222221222222222121211222111221212121112334445443443333342333322223222222212212122121122211222222222222222121222226657447556566466564765747567474756658675766686664647585959484848484758485857657986b8a9959769688869887785777668687875979587586856727456575654756","fingerAt":5,"speed":[101.9,102.0],"match":32,"median":2.4,"bytes":6743174,"sha":"dfbeab21c5a6e13ba7d26522577b22bfd8d435f70eea52821f6d71d931999154"}];
+// A three-level exercise over the recording's own timing and section dynamics.
+// Notes never exceed two simultaneous touch targets; the first level uses one hand.
+function makeTourChart(song,level,start,bars){
+ const pattern=[];
+ for(let n=0;n<bars*8;n++){
+  const cell=start*2+n,band=parseInt(song.flags[cell],16);
+  const bar=Math.floor(cell/8),loud=song.levels[bar],k=n%8,main=k%2===0;
+  const intro=loud<3,up=bar>0&&loud-song.levels[bar-1]>=2;
+  const lift=!k&&(!n||up||(bar%8===0&&loud>5));
+  let hit='';
+  const accent=!!(band&1),top=!!(band&4),body=!!(band&2);
+  if(level===0){
+   if(main)hit=k%4===0?'K':'S';
+  }else if(level===1){
+   if(main)hit=k%4===0?'K':'S';
+   if(!main&&!intro&&(top||accent||k===3))hit=accent&&!top?'K':'H';
+   if(!main&&k===7&&body&&bar%4===3)hit='T';
+   if(lift&&n>0)hit='C'
+  }else{
+   if(main){
+    hit=k%4===0?'K':'S';
+    if(lift)hit+='C';else if(!intro&&(top||loud>5))hit+='H'
+   }else if(!intro){
+    if(accent||top||body||loud>=5)hit=accent?'K':'H';
+    if(body&&k>=5&&(bar%4===3||bar%8===6))hit=k===7?'T':'S'
+   }
+  }
+  pattern.push(hit)
+ }
+ return {id:33,title:song.title,sub:2,pattern,repeats:1}
+}
+function findPadding(song,buffer){
+ // Match envelope in the decoded file; handle browsers retaining encoder delay.
+ if(!song.finger||buffer.duration<song.fingerAt+6)return {delta:0,score:0};
+ const a=buffer.getChannelData(0),b=buffer.getChannelData(Math.min(1,buffer.numberOfChannels-1));
+ const rate=buffer.sampleRate,z=Float32Array.from(song.finger,c=>parseInt(c,16));
+ const avg=z.reduce((s,v)=>s+v,0)/z.length;let power=0;
+ for(let j=0;j<z.length;j++){z[j]-=avg;power+=z[j]*z[j]}
+ const origin=Math.round(rate*(song.fingerAt-.13)),N=Math.round(5.26*rate)+5;
+ const sums=new Float64Array(N+1);
+ for(let i=0;i<N;i++){const v=(a[i+origin]+b[i+origin])*.5;sums[i+1]=sums[i]+v*v}
+ let score=-1,delta=0;
+ for(let ms=-120;ms<=120;ms++){
+  let left=Math.round((.13+ms/1000)*rate),cross=0,sq=0,sum=0;
+  for(let k=0;k<z.length;k++){
+   const right=Math.round((.13+ms/1000+(k+1)/250)*rate);
+   const v=Math.sqrt(Math.max(0,(sums[right]-sums[left])/(right-left)));
+   cross+=z[k]*v;sq+=v*v;sum+=v;left=right
+  }
+  const match=cross/Math.sqrt(Math.max(1e-12,power*(sq-sum*sum/z.length)));
+  if(match>score){score=match;delta=ms/1000}
+ }
+ return {delta:score>.55?delta:0,score}
+}
+let tour=null;
+function initTour(){
+ const by=id=>document.getElementById(id),room=by('liveRoom'),pane=by('tourDetail'),list=by('tourList');
+ const colors=['#fa9477','#65ccff','#62e1c5','#b6a0ff','#f9d05c','#ff749f','#5ae2fa','#c8f16c'];
+ const config=/*TRACK_FILES*/{};
+ let choice=null,level=0,range=0,tune=0,clickBeat=true,guide=true,preview=false,stopTimer=0,pending=0,clip=null,lock=false;
+ const ram=new Map(),localIds=new Set();
+ const shown=()=>!room.hidden;
+ const stamp=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0');
+ const speak=m=>by('tourFeedback').textContent=m;
+ const hasSong=s=>!!config[s.id]||localIds.has(s.sha);
+ const formatBoost=s=>s.id==='s04'?'78 BPM · 半速计拍':s.bpm+' BPM';
+ const buttonsIn=id=>Array.from(by(id).querySelectorAll('button'));
+ const paintDisc=(d,n)=>{d.style.setProperty('--tint',colors[n%colors.length]);d.style.setProperty('--rot',(n*51+8)+'deg')};
+ const cacheName='drum-lab:user-recordings:v1';
+ let database;
+ function db(){
+  return database||(database=new Promise(resolve=>{
+   try{
+    if(guestMode||!window.indexedDB){resolve(null);return}
+    const r=indexedDB.open(cacheName,1);
+    r.onupgradeneeded=()=>r.result.createObjectStore('files');
+    r.onerror=r.onblocked=()=>resolve(null);r.onsuccess=()=>resolve(r.result)
+   }catch(_){resolve(null)}
+  }))
+ }
+ function localTx(d,method,id,data){
+  return new Promise((ok,bad)=>{
+   const tx=d.transaction('files',method==='put'?'readwrite':'readonly'),t=tx.objectStore('files');
+   const q=method==='put'?t.put(data,id):method==='get'?t.get(id):t.getAllKeys();
+   tx.oncomplete=()=>ok(q.result);tx.onerror=tx.onabort=()=>bad(Error('存储空间不足。'))
+  })
+ }
+ function getPart(){
+  const end=choice.levels.length*4;
+  const count=[32,64,end][range];
+  const begin=range===2?0:Math.max(0,Math.min(end-count,choice.sections[0]));
+  return {begin,count,point:choice.times[begin]/10000,stop:choice.times[begin+count]/10000}
+ }
+ function drawList(){
+  const out=by('tourRows');out.replaceChildren();
+  const n=tourSongs.filter(hasSong).length;
+  by('tourBatch').hidden=n===tourSongs.length;
+  by('tourIntro').textContent=n?'原声跟练，音符落到鼓面就敲。':'先跟鼓声练节拍，音符落到鼓面就敲。';
+  by('tourCredits').textContent=(n===tourSongs.length?'已载入 '+n+' 首原曲。':n?n+' 首可用原曲，其余可跟示范鼓练习。':'曲目已配好练习节拍，可直接跟示范鼓打。原唱录音需在本机匹配。')+' 练习谱按难度编排。';
+  for(const [i,s] of tourSongs.entries()){
+   const row=document.createElement('button');row.className='tourRow';
+   function part(tag,cls,t,parent=row){const v=document.createElement(tag);v.className=cls;v.textContent=t;parent.appendChild(v);return v}
+   paintDisc(part('span','tourRec',''),i);
+   const name=part('span','tourName','');
+   part('b','',s.title,name);part('small','',s.artist+' · '+stamp(s.duration)+' · '+(hasSong(s)?'原曲':'示范鼓'),name);
+   const v=part('span','tourSpeed',String(s.bpm));part('small','','BPM',v);
+   part('span','tourPlay','');row.onclick=()=>select(s);out.appendChild(row)
+  }
+ }
+ function clearPreview(){
+  if(preview){quiet();preview=false}
+  clearTimeout(stopTimer);by('tourPreview').textContent='对拍试听'
+ }
+ function busy(yes){
+  lock=yes;
+  for(const id of ['tourGo','tourPreview','pickLocalTrack','tourKeys','tourMinus','tourPlus','tourZero','tourGuide','tourClick'])by(id).disabled=yes;
+  for(const id of ['tourDifficulty','tourParts'])for(const b of buttonsIn(id))b.disabled=yes
+ }
+ function leave(){pending++;clearPreview();busy(false);clip=null;room.hidden=true;document.querySelector('main').inert=false}
+ function open(id=null){
+  by("batchResult").textContent="";
+  pending++;clearPreview();busy(false);clip=null;
+  if(dialogUp())shutMixer();
+  go('catalog');catalogTab=3;paint(true);
+  document.querySelector('main').inert=true;room.hidden=false;room.scrollTop=0;pane.hidden=true;list.hidden=false;
+  if(location.hash!=='#tracks')try{history.replaceState(null,'','#tracks')}catch(_){}
+  drawList();
+  const song=tourSongs.find(s=>s.id===id);
+  if(song)select(song,true)
+ }
+ function back(){if(!pane.hidden)open();else goSchool()}
+ function goSchool(){leave();try{history.replaceState(null,'','#starter')}catch(_){} go('catalog');catalogTab=0;paint(true)}
+ function display(){
+  const s=choice;const {begin,count,point,stop}=getPart();
+  const ava=hasSong(s);
+  by('currentTrack').textContent=s.title;
+  by('currentBand').textContent=s.artist+' · '+formatBoost(s)+' · '+(ava?'原曲':'示范鼓');
+  paintDisc(by('currentDisc'),tourSongs.indexOf(s));
+  by('tourTime').textContent=stamp(s.duration)+' · '+count/4+' 小节';
+  by('tourRange').textContent=stamp(point)+' – '+stamp(stop);
+  by('startStamp').textContent='起打 '+(point+tune/1000).toFixed(3)+' 秒';
+  by('tourOffset').textContent=(tune>0?'+':'')+tune+' ms';
+  const strip=by('peakStrip');strip.replaceChildren();
+  s.levels.forEach((n,k)=>{const col=document.createElement('i');col.style.height=(9+9.6*n)+'%';if(4*k>=begin&&4*k<begin+count)col.className='selected';strip.appendChild(col)});
+  for(const [id,sel] of [['tourDifficulty',level],['tourParts',range]])buttonsIn(id).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===sel)));
+  by('tourTip').textContent=['每拍敲一下，底鼓和军鼓交替。','交替打底鼓、军鼓和踩镲，跟住半拍。','两指一起打连线音，注意吊镲和通鼓加花。'][level];
+  by('tourClick').setAttribute('aria-pressed',String(clickBeat));by('tourClick').textContent='节拍器 '+(clickBeat?'开':'关');
+  by('tourGuide').setAttribute('aria-pressed',String(guide));by('tourGuide').textContent='示范鼓 '+(guide?'开':'关');
+  by('tourGo').textContent=ava?'跟原曲开打':'跟节拍开打';
+  by('pickLocalTrack').hidden=ava;
+  by('tourMinus').parentNode.hidden=by('startStamp').parentNode.hidden=!ava;
+  const best=getPref('live-'+s.id+'-'+level+'-'+begin+'-'+count/4);
+  speak((ava?'四拍预备后开始。':'当前为节奏练习，无原唱录音。')+(best?' 最高 '+best+' 分。':'')+(ava?' 音乐偏晚可增加起点。':''))
+ }
+ function select(s,restore=false){
+  pending++;clearPreview();busy(false);clip=null;choice=s;
+  level=clamp(Number(getPref('live-level'))||0,0,2);
+  range=restore?clamp(Number(getPref('live-range'))||0,0,2):0;
+  tune=clamp(Number(getPref('tune-'+s.id))||0,-200,200);
+  guide=!hasSong(s)||getPref('live-guide')==='1';
+  clickBeat=!hasSong(s)||getPref('live-click')==='1';
+  pane.hidden=false;list.hidden=true;room.scrollTop=0;display()
+ }
+ async function bytes(s){
+  const url=config[s.id];
+  if(url==='inline'){
+   const block=by('media-'+s.id);if(!block)throw Error('此版本没有内置录音。');
+   const b=block.textContent.trim(),n=b.length*3/4-(b.endsWith('==')?2:b.endsWith('=')?1:0);
+   const dst=new Uint8Array(n);
+   for(let i=0,j=0;i<b.length;i+=196608){
+    const part=atob(b.slice(i,i+196608));for(let k=0;k<part.length;k++)dst[j++]=part.charCodeAt(k)
+   }
+   return dst.buffer
+  }
+  if(url){
+   const result=await fetch(url,{credentials:'same-origin'});
+   if(!result.ok)throw Error('音频暂时无法载入，请稍后重试。');
+   return result.arrayBuffer()
+  }
+  const d=await db();const src=ram.get(s.sha)||(d&&await localTx(d,'get',s.sha));
+  if(!src){localIds.delete(s.sha);display();throw Error('未找到本机录音，请重新匹配。')}
+  return src.slice(0)
+ }
+ async function prepare(s,token){
+  if(!hasSong(s))return null;
+  if(clip&&clip.id===s.id)return clip;
+  speak('正在载入 '+s.title+'…');
+  const data=await bytes(s);
+  if(pending!==token)return null;
+  speak('正在准备原声与落点…');
+  const decoder=window.OfflineAudioContext?new OfflineAudioContext(2,1,32000):ac;
+  const buffer=await decoder.decodeAudioData(data);
+  if(pending!==token)return null;
+  if(Math.abs(buffer.duration-s.duration)>.25)throw Error('音频时长不匹配，请核对版本。');
+  const match=findPadding(s,buffer);
+  if(match.score<=.55)throw Error('音频与练习谱版本不匹配，请换用对应录音。');
+  clip={id:s.id,buffer,delta:match.delta};return clip
+ }
+ async function play(check=false){
+  if(lock)return;
+  if(preview&&check){clearPreview();display();return}
+  clearPreview();audioOn();
+  if(!ready||!ac){speak('正在准备鼓组，请稍后再次点击。');return}
+  if(mute)doAction('audio');
+  busy(true);
+  const token=++pending,s=choice;
+  try{
+   const loaded=await prepare(s,token);if(token!==pending)return;
+   const {point,count,begin}=getPart();
+   const points=s.times.slice(begin,begin+count+1).map(t=>t/10000);
+   const shift=(loaded?.delta||0)+tune/1000,start=point+shift;
+   if(start<0)throw Error('起点早于音频开头，请减少提前量。');
+   if(loaded&&start+points[count]-point>loaded.buffer.duration+.002)throw Error('微调超出曲尾，请稍微提前起点。');
+   const chart=makeTourChart(s,level,begin,count/4);
+   if(check){
+    const grid=makeSongGrid(points),t=clock()+.085,len=grid.seconds(8);
+    if(loaded){
+     const source=ac.createBufferSource(),gain=ac.createGain();source.buffer=loaded.buffer;gain.gain.value=.58;
+     source.connect(gain);gain.connect(mix);sources.add(source);
+     source.onended=()=>{sources.delete(source);gain.disconnect();source.disconnect()};
+     source.start(t,start,len)
+    }
+    for(let j=0;j<8;j++)playTone(j%4?'click':'one',t+grid.seconds(j),.76,0);
+    if(!loaded||guide)for(let j=0;j<16;j++)for(const h of chart.pattern[j])playTone(h,t+grid.seconds(j/2),.39,j);
+    preview=true;by('tourPreview').textContent='停止试听';
+    speak(loaded?'听两小节，检查滴声和音乐重拍是否重合。':'试听两小节示范鼓和节拍器。');
+    stopTimer=setTimeout(()=>{clearPreview();if(!room.hidden)display()},(len+.18)*1000);
+    return
+   }
+   leave();privateBeats=points;tourChart=chart;
+   course=courses[32];localOwner=course.id;localBuffer=loaded?.buffer||null;
+   bpm=s.bpm;localStart=start;importBars=count/4;kitPart=0;showStage=false;ownTrack=true;
+   songSession={tour:true,id:s.id,title:s.title,level,begin,whole:range===2,click:clickBeat,guide};
+   storePref('live-range',range);const sk=scoreKey();records[sk]=Number(getPref(sk))||0;
+   go('play');paint(true)
+  }catch(err){if(token===pending)speak(err.message||'读取失败，请稍后再试。')}
+  finally{if(token===pending)busy(false)}
+ }
+ function toggle(id){clearPreview();if(id==='click')clickBeat=!clickBeat;else guide=!guide;
+  if(!hasSong(choice)&&!guide&&!clickBeat){if(id==='click')guide=true;else clickBeat=true}
+  if(hasSong(choice)){storePref('live-click',+clickBeat);storePref('live-guide',+guide)}
+  display()
+ }
+ for(const [id,k] of [['tourPlus',10],['tourMinus',-10],['tourZero',0]])by(id).onclick=()=>{
+  clearPreview();tune=k?clamp(tune+k,-200,200):0;storePref('tune-'+choice.id,tune);display()
+ };
+ by('tourGuide').onclick=()=>toggle('guide');by('tourClick').onclick=()=>toggle('click');
+ by('tourKeys').onclick=()=>{clearPreview();showKeys()};
+ by('tourJam').onclick=()=>{leave();audioOn();go('free');paint(true)};
+ by('tourSchool').onclick=goSchool;
+ by('tourLocal').onclick=()=>{leave();openSongShelf()};
+ by('returnList').onclick=()=>open();
+ by('tourGo').onclick=()=>play(false);by('tourPreview').onclick=()=>play(true);
+ buttonsIn('tourDifficulty').forEach((b,i)=>b.onclick=()=>{clearPreview();level=i;storePref('live-level',i);display()});
+ buttonsIn('tourParts').forEach((b,i)=>b.onclick=()=>{clearPreview();range=i;display()});
+ by('tourFirst').onclick=()=>{select(tourSongs[0]);range=0;level=0;display();play()};
+ const picker=by('tourLocalFile'),batchMsg=by('batchResult'),batch=by('tourBatch');
+ function browse(many){
+  clearPreview();picker.value='';picker.multiple=many;picker.click()
+ }
+ by('pickLocalTrack').onclick=()=>browse(false);
+ batch.onclick=()=>browse(true);
+ picker.onchange=async ev=>{
+  const files=Array.from(ev.target.files),many=picker.multiple,s=choice;
+  if(!files.length)return;
+  const token=++pending;busy(true);batch.disabled=true;
+  let volatile=false,fail=0,done=0;
+  const accepted=new Set();
+  function note(t){if(token!==pending)return;if(many)batchMsg.textContent=t;else speak(t)}
+  try{
+   for(const file of files){
+    if(token!==pending)break;
+    note('正在核对录音 '+(++done)+' / '+files.length+'…');
+    try{
+     if(!file.size||file.size>90*1024*1024)throw Error('请使用不超过 90 MB 的文件。');
+     const raw=await file.arrayBuffer();
+     const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)),v=>v.toString(16).padStart(2,'0')).join('');
+     const track=tourSongs.find(a=>a.sha===hash&&(many||a===s));
+     if(!track)throw Error('录音版本不同，请在本地曲库导入并单独测速。');
+     if(token!==pending)break;
+     let saved=false;
+     try{const d=await db();if(d){await localTx(d,'put',hash,raw);saved=true}}catch(_){}
+     if(!saved){ram.set(hash,raw);volatile=true}
+     accepted.add(hash);localIds.add(hash);
+    }catch(err){if(!many)throw err;fail++}
+   }
+   if(token!==pending)return;
+   if(many)drawList();else{const prev=range;select(s);range=prev;display()}
+   const message='已匹配 '+accepted.size+' 首。'+(fail?fail+' 个文件未匹配，可去本地曲库单独测速。':'')+(accepted.size?(volatile?'部分录音仅本次可用。':'录音仅保留在此浏览器。'):'');
+   if(many)note(message);else speak(message)
+  }catch(err){note(err.message||'未能读取文件，请重试。')}finally{
+   if(token===pending)busy(false);
+   batch.disabled=false;picker.value=''
+  }
+ };
+ by('tourArt').src=artData.kit3d;
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&shown()){clearPreview();pending++;busy(false)}});
+ db().then(async d=>{if(d)for(const key of await localTx(d,'keys'))localIds.add(key);if(shown()&&!list.hidden)drawList()}).catch(()=>{});
+ return {open,close:leave,shown,back}
+}
 
 // Two bars per phrase. The clocks below also drive the in-browser player.
 function kitCues(c){
@@ -2001,7 +2513,7 @@ let catalogTab=0,kitPart=0;
 const isKit=()=>course.id>=12;
 function kitsplit(c=course){
  if(isPro(c)){
-  const raw=(showStage&&c.id===33)?'TSKHC':c.pattern.join('');
+  const raw=(showStage&&c.id===33)?'TSKHC':typeof songSession!=='undefined'&&songSession?.tour&&tourChart?'TSKHC':c.pattern.join('');
   return ['TSKHC','TSK','HC'].map(part=>[...part].filter(h=>raw.includes(h)).join(''))
  }
  return c.id===12?['SK','S','K']:c.id===13?['SH','S','H']:['SKH','SK','H']
@@ -2017,6 +2529,7 @@ function trialCourse(){
  return {...src,pattern:src.pattern.map(s=>[...s].filter(h=>filter.includes(h)).join(''))}
 }
 function scoreKey(){
+ if(ownTrack&&songSession?.tour)return 'live-'+songSession.id+'-'+songSession.level+'-'+songSession.begin+'-'+importBars;
  return course.id+'-'+bpm+(isKit()&&kitPart?'-part'+kitPart:'')+(showStage?'-show':ownTrack?'-user'+importBars+(songSession?'-'+songSession.id:''):'')
 }
 function syncSpeed(){
@@ -2433,6 +2946,7 @@ function resetSpecial(){
  showStage=false;runChart=null;
 }
 function getChart(){
+ if(ownTrack&&typeof tourChart!=='undefined'&&tourChart&&songSession?.tour)return tourChart;
  if(showStage)return stageChart(course);
  if(ownTrack)return {...course,repeats:importBars/2};
  return course
@@ -2947,7 +3461,10 @@ const songUrls=[
 ];
 function attachTrack(start){
  if(!localBuffer||!ac||localOwner!==course.id)return;
- const pos=Math.max(0,start),span=judge.duration-pos;
+ // A slow resume must seek past elapsed samples, not shift the backing
+ // relative to the already anchored count-in, targets and animation.
+ const lead=judge.grid&&typeof songSession!=='undefined'&&songSession?.whole?-Math.min(localStart,3.8*judge.grid.leadStep):0;
+ const pos=Math.max(lead,start,judge.grid?clock()-zero:0),span=judge.duration-pos;
  if(span<=0||pos+localStart>=localBuffer.duration)return;
  const src=ac.createBufferSource(),gain=ac.createGain();
  src.buffer=localBuffer;gain.gain.value=.5;src.connect(gain);gain.connect(mix);
@@ -3025,7 +3542,7 @@ if(mixer){
   if(typeof songShelf!=='undefined'&&songShelf?.page){
    if(songShelf.active&&!ownTrack){localBuffer=null;localOwner=0;restAt=0}
    songShelf.release();
-   if(location.hash==='#songs'&&!songSession)try{history.replaceState(null,'','#pop')}catch(_){}
+   if(['#songs','#local'].includes(location.hash)&&!songSession)try{history.replaceState(null,'','#pop')}catch(_){}
   }
   retry++;mixer.hidden=true;el('pickAudio').value='';buttons.inert=false};
  openMixer=guide=>{
@@ -3118,7 +3635,7 @@ if(mixer){
   openSongShelf=(restore=null)=>{
    if(dialogUp())shutMixer();
    songSession=null;go('catalog');catalogTab=3;paint(true);
-   if(location.hash!=='#songs')try{history.replaceState(null,'','#songs')}catch(_){}
+   if(location.hash!=='#local')try{history.replaceState(null,'','#local')}catch(_){}
    mixer.hidden=false;buttons.inert=true;
    if(!el('drillStyle').children.length){
     for(const c of courses.filter(c=>c.song)){
@@ -3170,7 +3687,7 @@ function stagePanel(t,now){
  const chart=runChart,step=judge.step,b=t/step,sub=chart.sub;
  const parts=kitsplit(),all=parts[0],active=parts[kitPart]||all;
  const bars=judge.bars,beats=judge.beats,barNo=clamp(Math.floor(b/4),0,bars-1);
- const concert=course.id===33&&bars===16;
+ const concert=course.id===33&&bars===16&&!(typeof songSession!=="undefined"&&songSession?.tour);
  const stage=concert?['主歌','推进','副歌','尾奏'][Math.floor(barNo/4)]:'';
  const waiting=b<0&&!judge._next,pulse=Math.exp(-7*(b-Math.floor(b))),err='#ff9579';
  const top=m?365:137,tn=judge.targets;
@@ -3869,7 +4386,7 @@ if(drumDialog&&typeof drumDialog.querySelector==='function'){
   let access=null,inputs=new Set();
   const gm={35:'K',36:'K',37:'S',38:'S',39:'S',40:'S',41:'T',43:'T',45:'T',47:'T',48:'T',50:'T',42:'H',44:'H',46:'H',49:'C',51:'C',52:'C',53:'C',55:'C',57:'C',59:'C'};
   function onNote(e){
-   if(!ready||!access||document.hidden||dialogUp()||showHelp||paused||dragging)return;
+   if(!ready||!access||document.hidden||(typeof tour!=='undefined'&&tour?.shown())||dialogUp()||showHelp||paused||dragging)return;
    const [type,note,v]=e.data;
    if((type&240)!==144||!v||!gm[note])return;
    let h=gm[note];
@@ -3956,6 +4473,11 @@ function setTimeline(start,lead=0){
   (course.id===1?lessonCues:course.id>=22?proCues(course):isKit()?kitCues(course):filmCues(course)).forEach(([s,k,v],i)=>{if(s>=start-.001)playTone(k,zero+s,v*.91,i)})
  }else if(mode==='play'||mode==='calRun'){
   const cal=mode==='calRun';
+  if(!cal&&judge.grid){
+   attachTrack(start);
+   queueSongCues(start);
+   return
+  }
   if(!cal&&isKit()&&kitPart){
    const play=kitsplit()[kitPart];
    Array.from({length:runChart.repeats||2},()=>runChart.pattern).flat().forEach((chord,i)=>{
@@ -3979,7 +4501,8 @@ function go(where){
  quiet();showHelp=paused=dragging=false;mode=where;lastKey='';lastVerdict=null;verdictAt=strikeAt=-10;lessonResponse='';press=-10;
  for(const h of ['R','L',...kitHands])recent[h]=sideAt[h]=-10;
  if(!['play','result'].includes(where)){
-  if(songSession){songSession=null;localBuffer=null;localOwner=0}
+  if((ownTrack||judge?.grid)&&typeof privateBeats!=='undefined')privateBeats=null;
+  if(songSession){if(typeof tourChart!=='undefined')tourChart=null;songSession=null;localBuffer=null;localOwner=0}
   resetSpecial()
  }
  if(where==='catalog')catalogTab=sectionOf(course);
@@ -3990,14 +4513,16 @@ function go(where){
  }
  if(mode==='play'){
   runChart=isKit()?getChart():null;
-  judge=isKit()?new KitJudge(trialCourse(),bpm):new DrumJudge(course,bpm);setTimeline(-4*judge.step,.16);
+  const grid=ownTrack&&typeof privateBeats!=='undefined'&&privateBeats?makeSongGrid(privateBeats):null;
+  judge=isKit()?new KitJudge(trialCourse(),bpm,grid):new DrumJudge(course,bpm);
+  setTimeline(-4*(grid?grid.leadStep:judge.step),.16);
   readout.textContent=(songSession?.title||course.title)+'，'+bpm+' BPM。四声预备后敲'+judge.targets.length+'下。'
  }else if(mode==='learn'){
   setTimeline(0,.13);readout.textContent='44秒示范，按 P 暂停。'
  }else if(mode==='result'){
   const k=scoreKey();
   recordSet=judge.points>(records[k]||0);records[k]=Math.max(records[k]||0,judge.points);
-  if(!ownTrack)storePref(k,records[k]);readout.textContent=judge.points+'分，击中'+(judge.perfect+judge.good)+'下。'+judge.tip();
+  if(!ownTrack||songSession?.tour)storePref(k,records[k]);readout.textContent=judge.points+'分，击中'+(judge.perfect+judge.good)+'下。'+judge.tip();
  }else if(mode==='calRun'){
   calTaps=Array(8).fill(null);proposal=null;
   if(mute){mute=false;if(mix)mix.gain.value=.82}
@@ -4038,7 +4563,7 @@ function hit(hand,event){
 function hold(){
  if(mode!=='play'&&mode!=='learn')return;
  if(!paused){
-  frozen=clamp(time(),mode==='play'?-4*judge.step:0,mode==='learn'?44:judge.duration+judge.step);
+  frozen=clamp(time(),mode==='play'?-4*(judge.grid?.leadStep||judge.step):0,mode==='learn'?44:judge.duration+judge.step);
   paused=true;quiet()
  }else{
   if(mode==='learn'&&frozen>=43.96)frozen=0;
@@ -4047,6 +4572,10 @@ function hold(){
 }
 function doAction(act,ev){
  if(!ready)return;audioOn();
+ if(typeof tour!=='undefined'&&tour&&((songSession?.tour&&['back','next','recalibrate'].includes(act))||act==='songs')){
+  const songId=songSession?.id;
+  tour.open(act==='recalibrate'?songId:null);return
+ }
  if(act==='recalibrate'&&songSession){openSongShelf(songSession.id);return}
  if(act==='songs'||(songSession&&['back','next'].includes(act))){openSongShelf();return}
  else if(act==='free')go('free');
@@ -4149,7 +4678,8 @@ function paint(force=false){
   t=clamp(t,0,44)
  }else if(mode==='play'&&!paused){
   // Keep a small input buffer so a queued touch uses its original timestamp.
-  remember(judge.tick(t-.04-offset*.001));
+  if(judge.grid)queueSongCues();
+  remember(judge.tick(t-(judge.grid ? .14 : .04)-offset*.001));
   if(judge.done&&t>=judge.duration+.28)go('result')
  }else if(mode==='calRun'&&t>=6)finishCal();
  draw(now,t);
@@ -4194,6 +4724,7 @@ window.addEventListener('pointercancel',dragStop);
 if(guestMode)document.title='鼓点练习室 · 访客练习（不保存）';
 loadDrumKeys();
 window.addEventListener('keydown',e=>{
+ if(!keysOpen()&&tour?.shown()){if(e.key==='Escape')tour.back();return}
  if(keysOpen()){editDrumKey(e);return}
  if(dialogUp()){if(e.key==='Escape')shutMixer();return}
  if(!ready||e.ctrlKey||e.metaKey||e.altKey||document.hidden)return;
@@ -4230,13 +4761,18 @@ course=courses[(specific||+getPref('lesson'))-1]||courses[0];
 catalogTab=sectionOf(course);syncSpeed();
 function sectionLink(){
  hideKeys();
- if(location.hash==='#songs'&&songShelf){openSongShelf();return true}
+ if(tour){
+  if(['','#tracks','#songs'].includes(location.hash)){tour.open();return true}
+  if(tour.shown())tour.close()
+ }
+ if((location.hash==='#local'||!tour&&location.hash==='#songs')&&songShelf){openSongShelf();return true}
  if(location.hash==='#free'){shutMixer();if(mode!=='free')go('free');return true}
  const dest=['#starter','#kit','#advanced','#pop'].indexOf(location.hash);
  if(dest<0)return false;
  shutMixer();go('catalog');catalogTab=dest;
  readout.textContent=['入门','中级','高级','跟着热门音乐学打鼓'][dest];return true
 }
+if(document.querySelector('#liveRoom'))tour=initTour();
 sectionLink();
 window.addEventListener('hashchange',()=>{if(sectionLink()){paint(true);return}const c=courses[Number(location.hash.slice(1))-1];if(c){chooseCourse(c);paint(true)}});
 
