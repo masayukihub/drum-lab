@@ -8,6 +8,7 @@
 *{box-sizing:border-box;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;background:#080e28;color:white;overflow:hidden;overscroll-behavior:none;font:16px system-ui,-apple-system,sans-serif}
 main{position:absolute;inset:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);user-select:none;-webkit-user-select:none}
+#kitBase{position:absolute;inset:0;pointer-events:none}#stage{position:relative}
 canvas{display:block;width:100%;height:100%;touch-action:none}
 button,input{display:block;position:absolute;border:0;border-radius:1.5rem;padding:0;background:transparent;color:transparent;cursor:pointer;margin:0;outline:0}
 button.pad{touch-action:none}
@@ -21,6 +22,7 @@ input::-moz-range-thumb,input::-moz-range-track{border:none;background:transpare
 #readout{position:fixed;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 </style>
 <main aria-label="鼓点练习室，3D 架子鼓与 39 节互动课">
+<canvas id="kitBase" aria-hidden="true"></canvas>
 <canvas aria-label="架子鼓。第一课用空格，入门课左右手用 F、J。架子鼓支持多指触控和自定义键盘。" id="stage">请用支持 Canvas 的浏览器打开。</canvas>
 <div id="buttons"></div>
 <input type="range" id="position" min="0" max="44" value="0" step=".1" aria-label="示范进度" style="display:none">
@@ -2822,7 +2824,32 @@ function station(cx,cy,w){
  for(const h of kitOrder)q[h]=zone(h==='K'?'B':h);
  return q
 }
+// Cache the camera view at the current backing resolution. Recreate only
+// when the viewport or layout changes. The metronome and all notes stay live.
+const kitLayer=document.querySelector('#kitBase');
+let kitCache='',layerActive=false;
 function kitMat(cx,cy,w,boost=0){
+ layerActive=false;
+ if(!kitLayer||!art?.kit3d||!canvas.width||!canvas.height){
+  paintMat(cx,cy,w,boost);return
+ }
+ const signature=[W,H,canvas.width,canvas.height,cx,cy,w].join('|');
+ if(kitCache!==signature){
+  kitLayer.width=canvas.width;kitLayer.height=canvas.height;
+  const context=kitLayer.getContext('2d',{alpha:false});
+  if(!context){paintMat(cx,cy,w,boost);return}
+  const main=g;
+  try{
+   g=context;g.scale(canvas.width/W,canvas.height/H);g.lineCap='round';g.imageSmoothingQuality='high';
+   paintMat(cx,cy,w,0);
+   g.drawImage(art.kit3d,cx-w/2,cy-w/kitAspect/2,w,w/kitAspect);kitCache=signature
+  }finally{g=main}
+ }
+ g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,canvas.width,canvas.height);g.restore();
+ if(boost)alpha(boost,()=>circle(cx,cy,w*.48*1.06,lime,3,w*.336*1.06));
+ layerActive=true
+}
+function paintMat(cx,cy,w,boost=0){
  const d=Math.max(W,H),bg=g.createRadialGradient(cx,cy-w*.15,0,cx,cy,d*.87);
  bg.addColorStop(0,'#233557');bg.addColorStop(.51,'#10182e');bg.addColorStop(1,'#050918');
  g.fillStyle=bg;g.fillRect(0,0,W,H);
@@ -2853,6 +2880,7 @@ function instrumentHit(h,p,dt){
  })
 }
 function drawShell(q){
+ if(layerActive){layerActive=false;return}
  if(!art?.kit3d)return;
  g.drawImage(art.kit3d,q.left,q.top,q.w,q.height)
 }
@@ -3498,7 +3526,12 @@ function doAction(act,ev){
  else if(act==='keyedit'){showKeys();return}
  else if(mode==='free'&&act.startsWith('jam')){freeJam.action(act);if(freeJam.armed)jamLog.length=0;lastKey=''}
  else if(['tap','L','R'].includes(act))hit(act==='L'?'L':'R',ev);
- else if(kitHands.includes(act))hit(act,ev);
+ else if(kitHands.includes(act)){
+  hit(act,ev);
+  // The animation loop already renders these views. A chord must not block
+  // delivery of its second event on an intermediate synchronous repaint.
+  if((mode==='play'||mode==='free')&&!paused)return
+ }
  else if(/^tab[0-3]$/.test(act)){catalogTab=Number(act.slice(-1));readout.textContent=['入门','中级','高级','跟着热门音乐学打鼓'][catalogTab]}
  else if(act==='audiofile'||act==='listen'){openMixer(act==='listen');return}
  else if(act==='showcase'){showStage=true;ownTrack=false;kitPart=0;go('play')}
@@ -3607,7 +3640,7 @@ function resize(){
  const rect=canvas.getBoundingClientRect(),d=Math.min(2.1,window.devicePixelRatio||1,2400/Math.max(rect.width,rect.height));
  if(rect.width<1||rect.height<1)return;
  sizeFor(rect.width,rect.height);canvas.width=Math.round(rect.width*d);canvas.height=Math.round(rect.height*d);
- g=canvas.getContext('2d',{alpha:false});g.scale(canvas.width/W,canvas.height/H);g.imageSmoothingQuality='high';lastKey='';
+ g=canvas.getContext('2d',{alpha:true});g.scale(canvas.width/W,canvas.height/H);g.imageSmoothingQuality='high';lastKey='';
  paint(true)
 }
 function loop(){paint();requestAnimationFrame(loop)}
