@@ -41,6 +41,64 @@ input::-moz-range-thumb,input::-moz-range-track{border:none;background:transpare
 <aside id="mixer" role="dialog" aria-modal="true" aria-labelledby="mixTitle" hidden>
 <article><button type="button" id="mixClose" class="round" aria-label="关闭窗口">×</button>
 <strong id="mixArtist"></strong><h2 id="mixTitle"></h2><small id="mixChart"></small>
+<style>
+#mixer #shelfPanel{margin-top:15px}
+#mixer #shelfPanel p{font-size:13px;line-height:1.55;margin:9px 0 12px}
+#mixer #songList {display:grid;gap:5px}
+#mixer .songRow{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:11px;align-items:center;text-align:left;min-height:64px;padding:9px 12px;background:#ffffff08;border:1px solid #ffffff11}
+#mixer .songRow:hover,#mixer .songRow:focus-visible{background:#ffffff18}
+#mixer .songRow.done{background:#d8ff4009;border-color:#cbff4344}
+#mixer .songRow .numDisc{border:1px solid #ffffff2b;width:34px;height:34px;display:grid;place-items:center;background:radial-gradient(circle,#26213e 45%,#42334b 46%,#19192f 52%,#332738 62%,#11142a 68%);border-radius:50%;font-size:12px;color:#fff2d9;font-variant-numeric:tabular-nums}
+#mixer .songRow.done .numDisc{background:#dcff41;color:#18162a;border-color:#dcff41}
+#mixer .songRow b,#mixer .songRow small{display:block;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#mixer .songRow small{font-size:12px;opacity:.84;font-weight:470;margin-top:3px}
+#mixer .songRow b{font-size:15px}
+#mixer .songRow .rowTag{font-weight:600;font-size:12px;color:#c0b7d3}
+#mixer .done .rowTag{color:#dcff41}
+#mixer .songLabel{min-width:0}
+#mixer .micro button,#mixer .micro select,#mixer .micro label{font-size:13px;padding:6px 3px}
+#mixer .micro{gap:6px;margin:9px 0}
+#mixer .micro button{font-variant-numeric:tabular-nums}
+#mixer #shelfInfo,#mixer #shelfWarn{font-size:13px;overflow-wrap:anywhere}
+#mixer #shelfWarn{color:#ffcf9e;max-height:115px;overflow:auto;white-space:pre-line}
+#mixer #shelfInfo{color:#dcff41;margin:13px 0 7px}
+#mixer #shelfSearch{font-size:16px;padding:10px 14px;text-align:left;cursor:text}
+#mixer #shelfProgress{width:100%;accent-color:#dcff41;height:7px}
+#mixer button:disabled{opacity:.5;cursor:wait}
+#mixer #removeSong{border-color:transparent;color:#ffc4aa;background:none;font-size:13px}
+#mixer #trainerMain{padding:8px 0 0}
+#mixer #trainerMain .mixline{margin-top:5px}
+#mixer #trainerMain select{font-size:15px}
+#mixer #trainerMain label:first-child{flex:1.42}
+#mixer #shelfEditTools button {font-size:14px}
+#mixer #trackNotice{overflow-wrap:anywhere}
+#mixer #songHelp{font-size:12px;line-height:1.45;margin:7px 0}
+#mixer .shelfLead{display:flex;align-items:center;gap:9px}
+#mixer #batchCancel{flex:0 0 26%;font-size:14px}
+#mixer #batchOpen{font-size:16px}
+#mixer #shelfSearch::placeholder{color:#b6afc8}
+#mixer #startSong{margin-top:9px}
+#mixer .hotNote{color:#ffd288}
+#mixer .redConfirm{background:#95392c!important;color:white!important}
+#mixer .songTools{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:6px}
+#mixer .songTools button{font-size:13px;padding:6px 1px}
+#mixer #openShelf{margin:8px 0 0;font-size:14px;color:#dcff41;border-color:#dcff4161}
+#mixer .savedTip{color:#c7f899}
+</style>
+<div id="shelfPanel" hidden>
+ <div class="shelfLead">
+ <button class="main" id="batchOpen">＋ 批量导入音频</button>
+ <button id="batchCancel" hidden>停止</button>
+ </div>
+ <input id="batchAudio" type="file" multiple hidden accept="audio/*,.mp3,.wav,.flac,.m4a,.aac,.ogg,.aiff">
+ <input id="slotAudio" type="file" hidden accept="audio/*,.mp3,.wav,.flac,.m4a,.aac,.ogg,.aiff">
+ <p id="shelfTip"></p>
+ <input type="search" id="shelfSearch" placeholder="搜索歌名或歌手" aria-label="搜索歌名或歌手" autocomplete="off">
+ <div id="shelfInfo" role="status" aria-live="polite"></div>
+ <progress id="shelfProgress" value="0" max="1" hidden></progress>
+ <div id="shelfWarn" role="status"></div>
+ <div id="songList"></div>
+</div>
 <div id="mixGuide" hidden>
 <div class="hint"><strong>第一遍，听歌曲</strong><p id="mixListen"></p></div>
 <div class="hint"><strong>第二遍，打练习</strong><p id="mixPractice"></p></div>
@@ -48,20 +106,37 @@ input::-moz-range-thumb,input::-moz-range-track{border:none;background:transpare
 <div class="mixline"><a id="mixFind" target="_blank" rel="noreferrer noopener">在 Apple Music 搜索</a><a id="mixSource" class="smallLink" target="_blank" rel="noreferrer noopener">查看榜单来源</a></div>
 <div class="mixline"><button id="mixDemo">看示范</button><button id="toLocal" class="main">用本地歌曲跟练</button></div></div>
 <div id="mixEdit" hidden>
+<div id="shelfEditTools" hidden>
+<div class="mixline micro"><button id="backShelf">‹ 回到曲库</button><button id="saveSong">保存校准</button></div>
+</div>
+<div id="singleIntro"><button id="openShelf">华语曲库 · 批量导入</button>
 <p>选择自己的音频文件，只在本机解码。用本课原创鼓谱，跟着选定片段练习。</p>
 <input id="pickAudio" hidden type="file" accept="audio/*,.mp3,.wav,.m4a,.aac">
 <div class="mixline"><button id="chooseAudio">选择音频文件</button><button id="listenTips">听歌提示</button></div>
-<div id="mixLoaded" hidden>
+</div><div id="mixLoaded" hidden>
 <span id="trackName"></span>
+<div id="trainerMain" hidden>
+<div class="mixline"><label>原创节奏练习<select id="drillStyle"></select></label>
+<label>分轨<select id="drillPart"><option value="0">完整练习</option><option value="1">只练双鼓</option><option value="2">只练踩镲</option></select></label></div>
+</div>
 <div class="mixline"><button id="listenSong">试听</button><button id="markBeat">这里是第一拍</button></div>
 <input id="seekSong" aria-label="试听进度" type="range" min="0" max="1" step="0.01" value="0">
 <small id="posSong"></small>
-<div class="mixline"><label>起点（秒）<input id="downBeat" inputmode="decimal" value="0" type="number" step="0.01" min="0"></label><label>速度 BPM<input id="importTempo" inputmode="decimal" value="80" type="number" step="0.1" min="40" max="180"></label><label>长度<select id="importSize"><option value="4">4 小节</option><option value="8">8 小节</option><option value="16">16 小节</option></select></label></div>
-<div class="mixline"><button id="tapBeat">跟拍测速</button><button id="checkSync">对拍试听</button></div>
-<small>播放时跟着每一拍点「跟拍测速」至少 4 次。再标记乐句第一拍，听听滴声是否合拍。</small>
+<div class="mixline"><label>起点（秒）<input id="downBeat" inputmode="decimal" value="0" type="number" step="0.001" min="0"></label><label>速度 BPM<input id="importTempo" inputmode="decimal" value="80" type="number" step="0.1" min="40" max="180"></label><label>长度<select id="importSize"><option value="4">4 小节</option><option value="8">8 小节</option><option value="16">16 小节</option></select></label></div>
+<div id="songFine" hidden>
+<div class="songTools">
+<button id="nudgeLess">−10 毫秒</button><button id="nudgeMore">＋10 毫秒</button><button id="scanHere">从这里分析</button>
+</div><div class="mixline micro">
+<button id="earlierBeat">前一拍</button><button id="laterBeat">后一拍</button><button id="halfBeat">半速计拍</button><button id="doubleBeat">双速计拍</button>
+</div>
+</div><div class="mixline"><button id="tapBeat">跟拍测速</button><button id="checkSync">对拍试听</button></div>
+<small id="tapAdvice">播放时跟着每一拍点「跟拍测速」至少 4 次。再标记乐句第一拍，听听滴声是否合拍。</small>
 </div>
 <p id="trackNotice" role="status">建议选鼓点清楚、速度稳定的 4/4 拍片段。</p>
 <button id="startSong" class="main" hidden>预备四拍后跟练</button><button id="noSong" class="main">先用节拍器练习</button>
+<div id="songFooter" hidden>
+<small id="songHelp">对拍试听时，若滴声总比鼓点早，增加起点。若越来越早，降低 BPM。确认合拍后保存。</small>
+<button id="removeSong">从本机曲库移除</button></div>
 </div></article></aside>
 <style>
 #drumKeys{position:fixed;inset:0;box-sizing:border-box;width:min(468px,100vw - 24px);max-width:none;max-height:calc(100% - 28px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain;padding:clamp(14px,4vw,24px);margin:auto;border:1px solid #bacdff36;border-radius:26px;background:radial-gradient(ellipse at 10% 0%,#273967,#121c39 53%,#10172d);box-shadow:0 28px 88px #01031388;color:#fff;font:15px/1.55 system-ui,-apple-system,sans-serif;z-index:30;touch-action:pan-y}
@@ -762,13 +837,14 @@ function header(view){
  if(view==='menu'){
   if(!m){mark(pad+5,y,43);textAt('鼓点练习室',pad+60,y+1,31,white,780,'left',fontZH,.045,1)}
   const left=W-pad-d*2-210;
-  action('free','自由打鼓',m?pad:left-207,y-d/2,m?204:188,d,'fill','sticks','free',m?30:26);
+  action('free','自由打鼓',m?pad:left-207,y-d/2,m?166:188,d,'fill','sticks','free',26);
+  action('songs','曲库',m?pad+178:left-(isKit()?523:342),y-d/2,m?110:118,d,'ghost','','songs',m?29:26);
   if(!m&&isKit())action('keyedit','键位设置',left-387,y-d/2,162,d,'ghost','','keyedit',25);
   action('catalog','全部课程',W-pad-d*2-210,y-d/2,176,d,'ghost','','catalog',m?30:26);
   iconBtn('help','玩法与校准',W-pad-d*1.5-15,y,'question',d)
  }else{
   iconBtn('back','返回首页',pad+d/2,y,'home',d);
-  let title=tagNum(course.id)+'   '+(showStage?'毕业演出':course.title);
+  let title=ownTrack&&songSession?songSession.title:tagNum(course.id)+'   '+(showStage?'毕业演出':course.title);
   if(view==='play')title+='   /   '+bpm+' BPM';
   else if(view==='learn')title+='   /   示范';
   else if(view==='catalog'){title='全部课程';action('free','自由打鼓',W-pad-d-232,y-d/2,210,d,'fill','sticks','free',m?30:26)}
@@ -1065,12 +1141,12 @@ function results(){
  textAt((recordSet?'新纪录   ·   ':'')+bpm+' BPM    '+(saveOK&&!ownTrack?'本机最高':'本次最高')+' '+records[scoreKey()]+' 分',x,textY+(m?83:56),m?30:25,lime,660,'center');
  if(m){
   action('again','再来一轮',x-312,textY+155,297,97,'ghost','again','again',32);
-  action('next',isKit()&&kitPart?(kitPart===1?'换一轨':'完整练习'):course.id===39?'全部课程':course.id===33?'兴趣课':course.id===21?'进入高级':course.id===11?'进入中级':'下一课',x+11,textY+155,301,97,'fill','','next',34);
-  action('adjust','调整速度',x-311,textY+289,622,80,'ghost','','back',30)
+  action('next',songSession?'返回曲库':isKit()&&kitPart?(kitPart===1?'换一轨':'完整练习'):course.id===39?'全部课程':course.id===33?'兴趣课':course.id===21?'进入高级':course.id===11?'进入中级':'下一课',x+11,textY+155,301,97,'fill','','next',34);
+  action('adjust',songSession?'重新校准':'调整速度',x-311,textY+289,622,80,'ghost','',songSession?'recalibrate':'back',30)
  }else{
-  action('adjust','调整速度',x-403,textY+121,239,73,'ghost','','back',28);
+  action('adjust',songSession?'重新校准':'调整速度',x-403,textY+121,239,73,'ghost','',songSession?'recalibrate':'back',28);
   action('again','再来一轮',x-137,textY+121,262,73,'ghost','again','again',28);
-  action('next',isKit()&&kitPart?(kitPart===1?'换一轨':'完整练习'):course.id===39?'全部课程':course.id===33?'兴趣课':course.id===21?'进入高级':course.id===11?'进入中级':'下一课',x+151,textY+121,252,73,'fill','','next',28)
+  action('next',songSession?'返回曲库':isKit()&&kitPart?(kitPart===1?'换一轨':'完整练习'):course.id===39?'全部课程':course.id===33?'兴趣课':course.id===21?'进入高级':course.id===11?'进入中级':'下一课',x+151,textY+121,252,73,'fill','','next',28)
  }
 }
 function draw(now,t){
@@ -1941,7 +2017,7 @@ function trialCourse(){
  return {...src,pattern:src.pattern.map(s=>[...s].filter(h=>filter.includes(h)).join(''))}
 }
 function scoreKey(){
- return course.id+'-'+bpm+(isKit()&&kitPart?'-part'+kitPart:'')+(showStage?'-show':ownTrack?'-user'+importBars:'')
+ return course.id+'-'+bpm+(isKit()&&kitPart?'-part'+kitPart:'')+(showStage?'-show':ownTrack?'-user'+importBars+(songSession?'-'+songSession.id:''):'')
 }
 function syncSpeed(){
  const last=Number(getPref(tempoKey(course)));
@@ -2367,8 +2443,9 @@ function gallery(){
  schoolBg(catalogTab,x*.9,top+86);header('catalog');
  switchbar(l,top-(m?11:32),m?w:812,m?91:76,['入门','中级','高级','热门音乐'],catalogTab,['tab0','tab1','tab2','tab3'],m?30:30);
  const title=['小军鼓基础','架子鼓配合','五轨演奏','跟着热门音乐学打鼓'][catalogTab];
- textAt(title,m?l:l+850,top+(m?119:8),m?33:28,white,720);
- textAt(hot?'2026 选曲':P+' / '+list.length+' 课达标',l+w,top+(m?119:8),m?29:25,hot?'#ffbb79':lime,640,'right');
+ textAt(title,m?l:l+834,top+(m?119:8),m?33:25,white,720);
+ if(hot)action('songs','华语曲库',l+w-(m?191:155),top+(m?87:-21),m?191:155,m?64:57,'fill','','songs',m?29:24);
+ else textAt(P+' / '+list.length+' 课达标',l+w,top+(m?119:8),m?29:25,lime,640,'right');
  const cols=hot?(m?1:2):m?2:3,dx=(w+18)/cols,dy=hot?(m?138:177):m?139:136,base=top+(m?161:70);
  for(const [i,c] of list.entries()){
   const xx=l+i%cols*dx,y=base+Math.floor(i/cols)*dy,ww=dx-18,a=c.id===course.id,score=personal(c);
@@ -2489,6 +2566,374 @@ function proHelp(){
  action('close','知道了',x+10,top+h-(m?150:104),(w-107)/2,m?96:72)
 }
 
+// Estimate a local, constant-tempo practice grid. No samples leave the device.
+function estimateSongBeat(buffer, fromSec=null){
+ const rate=buffer?.sampleRate,duration=buffer?.duration;
+ if(!(duration>=5.33&&rate>=4000&&buffer.numberOfChannels>0))return null;
+ const manual=fromSec!=null;
+ const from=manual?Math.min(duration,Math.max(0,Number(fromSec)||0)):0;
+ const start=manual?Math.max(0,Math.min(from-1.6,duration-10)):0;
+ const length=Math.min(duration-start,manual?24:96);
+ const hop=Math.max(1,Math.round(rate*.005)),dt=hop/rate,base=Math.round(rate*start);
+ const frames=Math.floor((length*rate-1)/hop),flux=new Float32Array(frames),power=new Float32Array(frames);
+ // Low, full-band and treble energy changes. Keep channels separate to avoid phase cancellation.
+ const lowPass=1-Math.exp(-2*Math.PI*155/rate);
+ for(let ch=0;ch<Math.min(2,buffer.numberOfChannels);ch++){
+  const samples=buffer.getChannelData(ch);
+  let low=0,prev=0,a=0,b=0,c=0;
+  for(let i=0,p=base;i<frames;i++){
+   let bass=0,full=0,top=0;
+   for(let end=p+hop;p<end;p++){
+    const x=samples[p],d=x-prev;
+    low+=lowPass*(x-low);prev=x;
+    bass+=low*low;full+=x*x;top+=d*d;
+   }
+   power[i]+=full;
+   bass=Math.sqrt(bass/hop);full=Math.sqrt(full/hop);top=Math.sqrt(top/hop);
+   if(i>0||!base)flux[i]+=1.5*Math.max(0,bass-a)+Math.max(0,full-b)+.8*Math.max(0,top-c);
+   a=Math.max(bass,.86*a);b=Math.max(full,.86*b);c=Math.max(top,.86*c);
+  }
+ }
+ const env=new Float32Array(frames),sum=new Float64Array(frames+1);
+ for(let i=0;i<frames;i++){
+  env[i]=flux[i]+.6*(flux[i-1]||0)+.6*(flux[i+1]||0)+.25*(flux[i+2]||0);
+  sum[i+1]=sum[i]+env[i];
+ }
+ const peaks=[];
+ for(let i=0;i<frames;i++){
+  if(env[i]<.00012||env[i]<env[i-1]||env[i]<=env[i+1])continue;
+  const lo=Math.max(0,i-54),hi=Math.min(frames,i+55),mean=(sum[hi]-sum[lo])/(hi-lo);
+  const v=env[i]-2.3*mean;
+  if(v<=0)continue;
+  const prev=peaks[peaks.length-1];
+  if(prev&&i-prev.i<12){if(prev.v>=v)continue;peaks.pop()}
+  peaks.push({i,t:start+(i+.4)*dt,v});
+ }
+ if(peaks.length<7)return null;
+ // Fold peaks over candidate beat periods. Normalization penalizes both skipping hits
+ // at half tempo and inventing empty beats at double tempo.
+ function scan(begin,end){
+  // Steady tones may alias into periodic energy changes at the analysis frame rate.
+  // Require some true energy variation across longer 100 ms blocks.
+  let energyLo=Infinity,energyHi=0;
+  for(let i=Math.max(0,Math.round((begin-start)/dt));i+20<=Math.min(frames,(end-start)/dt);i+=20){
+   let block=0;
+   for(let j=i;j<i+20;j++)block+=power[j];
+   energyLo=Math.min(energyLo,block);energyHi=Math.max(energyHi,block);
+  }
+  if(energyHi<=1.12*energyLo)return null;
+  const hits=peaks.filter(o=>o.t>=begin&&o.t<end);
+  if(hits.length<7)return null;
+  const sorted=hits.map(o=>o.v).sort((a,b)=>b-a),cap=sorted[Math.floor(hits.length*.095)];
+  let sq=0;
+  for(const p of hits){p.w=Math.pow(Math.min(1.5,p.v/cap),.84);sq+=p.w*p.w}
+  const periodMax=Math.ceil(1.5/dt)+1, bins=new Float32Array(periodMax);
+  const weights=[1,.98,.91,.79,.63,.47,.31,.18,.09,.03];
+  let best=0,P=0,origin=0;
+  for(let bpmSweep=40;bpmSweep<180.44;bpmSweep*=1.0024){
+   const bpm=Math.min(180,bpmSweep),period=60/bpm;
+   const count=Math.round(period/dt),scale=count/period;
+   bins.fill(0,0,count);
+   let match=0,phase=0;
+   for(const p of hits){
+    if(p.w<.045)continue;
+    const bin=Math.round((p.t-begin)*scale)%count;
+    for(let j=-9;j<=9;j++){
+     const k=bin+j,idx=k<0?k+count:k>=count?k-count:k;
+     const z=bins[idx]+=p.w*weights[Math.abs(j)];
+     if(z>match){match=z;phase=idx}
+    }
+   }
+   const n=(hits[hits.length-1].t-hits[0].t)/period+1;
+   const prior=1-.12*Math.min(1,Math.abs(Math.log2(bpm/105)));
+   const score=match*prior/Math.pow(n,.415);
+   if(score>best){best=score;P=period;origin=begin+phase/scale}
+  }
+  if(!P)return null;
+  // Regress inliers in seconds rather than quantizing the tempo to the hop.
+  for(const tol of [.055,.038]){
+   let xx=0,xy=0,x=0,y=0,s=0;
+   for(const h of hits){
+    const k=Math.round((h.t-origin)/P),err=h.t-origin-k*P;
+    if(Math.abs(err)>tol)continue;
+    const w=h.w*(1-.65*(err/tol)**2);
+    xx+=k*k*w;xy+=k*h.t*w;x+=w*k;y+=w*h.t;s+=w;
+   }
+   if(s*xx-x*x<1e-6)return null;
+   P=Math.min(1.5,Math.max(1/3,(s*xy-x*y)/(s*xx-x*x)));
+   origin=(y-P*x)/s;
+  }
+  let matched=0,energy=0,first=Infinity,last=-Infinity;
+  const accents=[0,0,0,0],strong=[];
+  for(const h of hits){
+   const k=Math.round((h.t-origin)/P),err=Math.abs(h.t-origin-P*k);
+   if(err>.045)continue;
+   const w=h.w*Math.exp(-.5*(err/.023)**2);
+   energy+=w*w;
+   if(w<.18)continue;
+   first=Math.min(first,k);last=Math.max(last,k);
+   matched++;accents[(k%4+4)%4]+=w;
+   strong.push({k,w});
+  }
+  if(matched<7||last-first<6)return null;
+  const coverage=matched/(last-first+1),alignment=Math.sqrt(energy/sq);
+  const confidence=Math.min(.99,alignment*Math.min(1,coverage*1.2)*Math.min(1,matched/11));
+  if(alignment<.39||coverage<.46||confidence<.29)return null;
+  const peak=Math.max(...accents);
+  const target=manual?from:begin;
+  const usable=strong.filter(p=>p.w>=.3&&origin+p.k*P>=target-.025);
+  if(!usable.length)return null;
+  const bar=usable.find(p=>p.k<usable[0].k+4&&accents[(p.k%4+4)%4]>=peak*.92);
+  const lead=bar&&origin+(bar.k+16)*P<=duration?bar:usable[0];
+  let point=origin+P*lead.k;
+  if(Math.abs(point-target)<.008)point=target;
+  const bpm=Math.round(600/P)/10;
+  if(point+960/bpm>duration&&point+960/bpm-duration<.016)point=Math.max(0,duration-960/bpm);
+  return {bpm,point:Math.round(Math.max(0,point)*1000)/1000,confidence:Math.round(confidence*100)/100};
+ }
+ let best=null,score=-1;
+ for(let t=start;t<start+length-5;t+=12){
+  const result=scan(t,Math.min(t+24,start+length));
+  if(result){
+   const s=result.confidence-(result.point-start)*.0025-(result.point+960/result.bpm>duration ? .6 : 0);
+   if(s>score){best=result;score=s}
+   if(s>.89)break;
+  }
+  if(manual||t+24>=start+length)break;
+ }
+ return best;
+}
+
+// Only names and artists ship with the page. Every recording comes from the file picker.
+const chinaSongs=[
+ ['平凡之路','朴树'],['蓝莲花','许巍'],['夜空中最亮的星','逃跑计划'],['曾经的你','许巍'],
+ ['恋人','李荣浩'],['乌梅子酱','李荣浩'],['成都','赵雷'],['南山南','马頔'],
+ ['孤勇者','陈奕迅'],['倔强','五月天'],['海阔天空','Beyond'],['光辉岁月','Beyond'],
+ ['再见杰克','痛仰乐队'],['公路之歌','痛仰乐队'],['没有理想的人不伤心','新裤子'],['生命因你而火热','新裤子'],
+ ['火车驶向云外，梦安魂于九霄','刺猬乐队'],['白日梦蓝','刺猬乐队'],['杀死那个石家庄人','万能青年旅店'],['逆战','张杰']
+];
+function songToken(s){return s.normalize('NFKC').toLowerCase().replace(/[^a-z0-9\u3400-\u9fff]/g,'')}
+function songSlot(filename){
+ const stem=filename.replace(/\.[^.]*$/,'');
+ const clean=songToken(stem.replace(/^\s*\d{1,3}\s*[-.、_ ]*/,''));
+ return chinaSongs.findIndex(([title,singer])=>{
+  const t=songToken(title),a=songToken(singer).replace(/乐队$/,'');
+  return clean===t || (clean.includes(t)&&clean.includes(a)) ||
+   (t.length>=4&&(clean.startsWith(t)||clean.endsWith(t))) ||
+   stem.split(/[—\-_｜|]/).some(v=>songToken(v)===t)
+ })
+}
+let songShelf=null,openSongShelf=()=>{},songSession=null;
+function createSongShelf(ui){
+ const e=id=>document.getElementById(id),dbName='drum-lab:local-songs:v1';
+ const catalog=new Map(),temporary=new Map();
+ let db=null,opening=null,active=null,page='',serial=0,busy=false,slot=null,confirmDelete=false,scroll=0;
+ let artist=e('mixArtist'),title=e('mixTitle'),chart=e('mixChart');
+ const audioLabel=m=>m.title+(m.artist?' · '+m.artist:'');
+ const msg=m=>e('shelfInfo').textContent=m;
+ const warn=m=>e('shelfWarn').textContent=m;
+ function prepare(){
+  if(opening)return opening;
+  return opening=new Promise(ok=>{
+   if(guestMode){ok();return}
+   let req;
+   try{if(!window.indexedDB){ok();return}req=window.indexedDB.open(dbName,1)}catch(_){ok();return}
+   req.onupgradeneeded=()=>{for(const k of ['catalog','tracks'])req.result.createObjectStore(k)};
+   req.onerror=()=>ok();
+   req.onsuccess=()=>{
+    db=req.result;
+    db.onversionchange=()=>{db.close();db=null;opening=null};
+    try{
+     const read=db.transaction('catalog').objectStore('catalog').getAll();
+     read.onsuccess=()=>{for(const m of read.result)catalog.set(m.id,m);ok()};
+     read.onerror=()=>{db.close();db=null;ok()}
+    }catch(_){db=null;ok()}
+   }
+  })
+ }
+ function transact(mode,fn){
+  return new Promise((ok,fail)=>{
+   const tx=db.transaction(['catalog','tracks'],mode);
+   let r;
+   tx.oncomplete=()=>ok(r?.result);tx.onabort=tx.onerror=()=>fail(tx.error||Error('storage'));
+   try{r=fn(tx.objectStore('catalog'),tx.objectStore('tracks'))}catch(err){tx.abort();fail(err)}
+  })
+ }
+ async function persist(m,raw){
+  if(!db||temporary.has(m.id)){
+   if(raw)temporary.set(m.id,raw);
+   if(!temporary.has(m.id))throw Error('storage')
+  }else{
+   await transact('readwrite',(c,t)=>{if(raw)t.add(raw,m.id);c.put(m,m.id)})
+  }
+  catalog.set(m.id,m)
+ }
+ function changeView(next){
+  page=next;
+  e('shelfPanel').hidden=next!=='list';
+  e('mixGuide').hidden=true;
+  e('mixEdit').hidden=next!=='edit';
+  e('singleIntro').hidden=next==='edit';
+  for(const k of ['shelfEditTools','trainerMain','songFine','songFooter'])e(k).hidden=next!=='edit';
+  e('tapAdvice').hidden=next==='edit';
+  if(next!=='edit')active=null;
+  e('mixer').scrollTop=0;
+  e('mixClose').focus({preventScroll:true})
+ }
+ const rows=()=>[...chinaSongs.map(([title,artist],i)=>catalog.get('c'+i)||{id:'c'+i,title,artist}),
+   ...[...catalog.values()].filter(m=>!m.id.startsWith('c'))].sort((a,b)=>Number(catalog.has(b.id))-Number(catalog.has(a.id)));
+ function draw(){
+  const list=e('songList'),query=songToken(e('shelfSearch').value);
+  list.replaceChildren();
+  let count=0;
+  const countReady=chinaSongs.filter((_,i)=>catalog.has('c'+i)).length;
+  chart.textContent='已匹配 '+countReady+' / 20 首'+(catalog.size>countReady?'   ·   另有 '+(catalog.size-countReady)+' 首':'');
+  for(const m of rows()){
+   if(query&&!songToken(audioLabel(m)+' '+(m.name||'')).includes(query))continue;
+   const done=catalog.has(m.id);
+   const b=document.createElement('button');b.type='button';b.className='songRow'+(done?' done':'');
+   const part=(tag,text,cls='',parent=b)=>{const v=document.createElement(tag);v.textContent=text;v.className=cls;parent.appendChild(v);return v};
+   part('span',done?'▶':String(+m.id.slice(1)+1).padStart(2,'0'),'numDisc');
+   const middle=part('span','','songLabel');
+   part('b',m.title,'',middle);
+   part('small',[m.artist,done?(m.verified?'已校准':m.confidence>=.55?'估算节拍':'请校准'):''].filter(Boolean).join(' · '),'',middle);
+   part('span',done?(m.bpm?m.bpm+' BPM':'手动对拍'):'＋ 添加','rowTag');
+   b.disabled=busy;
+   b.onclick=()=>{
+    if(busy)return;
+    if(done)loadTrack(m);else{slot=m;ui.audio();e('slotAudio').value='';e('slotAudio').click()}
+   };
+   list.appendChild(b);count++
+  }
+  if(!count)list.textContent='没找到这首歌。可以清空搜索，再批量导入。'
+ }
+ function lock(yes,canCancel=false){
+  busy=yes;e('batchOpen').disabled=yes;e('batchCancel').hidden=!yes||!canCancel;
+  e('shelfProgress').hidden=!yes||!canCancel;
+  draw()
+ }
+ function tip(){
+  e('shelfTip').textContent=(db?'选中的音频和校准值只保存在此浏览器，清除网站数据后需重新导入。':'当前仅临时保存，刷新后需重新导入。')+' 支持 MP3、M4A、WAV 等，每首最多 90 MB。'
+ }
+ async function show(restore=null){
+  const token=++serial;ui.reset();
+  changeView('list');
+  artist.textContent='跟着热门音乐学打鼓'; title.textContent='华语练鼓曲库';
+  e('shelfSearch').value='';msg('读取本机曲库…');warn('');lock(true);
+  await prepare();
+  if(token!==serial)return;
+  tip();lock(false);
+  msg(catalog.size?'按文件名匹配，选曲后请核对版本和节拍。':'按文件名匹配歌单。请选用有权使用的音频。');
+  e('mixer').scrollTop=scroll;
+  if(typeof restore==='string'&&catalog.has(restore))await loadTrack(catalog.get(restore))
+ }
+ function release(){serial++;page='';active=null;busy=false;scroll=0}
+ function errText(err){
+  return ({storage:'本机空间不足或保存失败',large:'超过 90 MB',short:'不足 5.34 秒',missing:'请重新添加文件',type:'请选择普通音频文件',duplicate:'已存在，保留原文件',unknown:'无法解码，请换普通音频格式'})[err.message]||'无法解码或保存'
+ }
+ async function decode(bytes){
+  if(!ac||!bytes)throw Error('missing');
+  let buf;
+  try{buf=await ac.decodeAudioData(bytes)}catch(_){throw Error('unknown')}
+  if(buf.duration<5.34)throw Error('short');
+  return buf
+ }
+ async function addFile(f,chosen,token){
+  if(f.size>90*1024*1024)throw Error('large');
+  if(!/\.(mp3|wav|ogg|flac|aac|m4a|aiff?|opus|webm)$/i.test(f.name)&&!f.type?.startsWith('audio/'))throw Error('type');
+  const idx=songSlot(f.name),meta=chosen||(idx>=0?{id:'c'+idx,title:chinaSongs[idx][0],artist:chinaSongs[idx][1]}:
+   {id:'u'+f.size+'-'+f.name,title:f.name.replace(/\.[^.]*$/,''),artist:'本地音乐'});
+  if(catalog.has(meta.id))throw Error('duplicate');
+  const raw=await f.arrayBuffer();if(token!==serial)return;
+  const buf=await decode(raw.slice(0));if(token!==serial)return;
+  const est=estimateSongBeat(buf);
+  const bpm=est?.bpm||null, confidence=est?.confidence||0;
+  let point=est?.point||0;
+  if(bpm&&point+960/bpm>buf.duration+.001)point=0;
+  const data={...meta,name:f.name,bpm,confidence,point,bars:4,style:34,part:0,verified:false};
+  try{await persist(data,raw)}catch(err){throw Error(err.name==='ConstraintError'?'duplicate':'storage')}
+  return data
+ }
+ async function batch(input,chosen){
+  const files=Array.from(input.files||[]);input.value='';
+  if(!files.length||busy||page!=='list')return;
+  ui.audio();const token=++serial;
+  const p=e('shelfProgress');p.max=files.length;p.value=0;
+  lock(true,true);warn('');e('shelfSearch').value='';
+  const errors=[];let received=0,estimates=0,last;
+  for(const [i,file] of files.entries()){
+   if(token!==serial)return;
+   msg('分析 '+(i+1)+' / '+files.length+'   '+file.name);
+   try{
+    const item=await addFile(file,chosen,token);
+    if(item){last=item;received++;if(item.bpm)estimates++}
+   }catch(err){errors.push(file.name+' · '+errText(err))}
+   if(token!==serial)return;
+   p.value=i+1;draw()
+  }
+  lock(false);msg('导入 '+received+' 首 · 估算出速度 '+estimates+' 首'+(errors.length?' · 跳过 '+errors.length+' 首':''));
+  warn(errors.join('\n'));
+  if(last&&files.length===1)await loadTrack(last)
+ }
+ async function loadTrack(m){
+  if(busy||page!=='list')return;
+  ui.audio();const token=++serial;lock(true);msg('载入 '+m.title+'…');warn('');
+  try{
+   const raw=temporary.has(m.id)?temporary.get(m.id).slice(0):await transact('readonly',(c,t)=>t.get(m.id));
+   if(token!==serial)return;
+   const buf=await decode(raw);if(token!==serial)return;
+   scroll=e('mixer').scrollTop;
+   lock(false);active=m;changeView('edit');dirty();
+   e('removeSong').textContent='从本机曲库移除';e('removeSong').classList.toggle('redConfirm',false);
+   artist.textContent=m.artist;title.textContent=m.title;chart.textContent='跟练片段 · 4/4 拍 · 原创练习谱';
+   e('drillStyle').value=String(m.style);e('drillPart').value=String(m.part);
+   ui.load(m,buf);
+   ui.notice(m.verified?'已恢复上次保存的校准。':!m.bpm?'没找到稳定节拍。请试听并跟拍测速，当前速度是练习默认值。':
+    (m.confidence<.55?'节拍不够稳定，':'已估算速度和起点，')+'先点「对拍试听」核对重拍。')
+  }catch(err){
+   if(token!==serial)return;
+   lock(false);msg(errText(err)+'。请尝试其他版本。')
+  }
+ }
+ function dirty(){
+  if(!active)return;
+  e('saveSong').textContent='保存校准';confirmDelete=false;
+  e('removeSong').textContent='从本机曲库移除';e('removeSong').classList.toggle('redConfirm',false)
+ }
+ async function save(q,confirmed=false){
+  if(!active||!q)return false;
+  const previous=active;
+  const m={...previous,bpm:q.speed,point:q.point,bars:q.bars,style:+e('drillStyle').value,part:+e('drillPart').value};
+  m.verified=confirmed||(previous.verified&&m.point===previous.point&&m.bpm===previous.bpm);
+  try{
+   await persist(m);
+   if(active!==previous)return false;
+   active=m;
+   if(confirmed){e('saveSong').textContent='已保存';ui.notice(db?'已在本机保存本曲的速度、起点和练习设置。':'当前仅临时保存。')}
+   return true
+  }catch(_){if(active===previous)ui.notice('无法保存，请检查浏览器存储空间。');return false}
+ }
+ e('removeSong').onclick=async()=>{
+  if(!active)return;
+  if(!confirmDelete){e('removeSong').textContent='再点一次移除本机副本';confirmDelete=true;e('removeSong').classList.add('redConfirm');return}
+  const m=active;
+  try{
+   if(db&&!temporary.has(m.id))await transact('readwrite',(c,t)=>{c.delete(m.id);t.delete(m.id)});
+   temporary.delete(m.id);catalog.delete(m.id);
+   if(m===active){await show();msg('已移除本机副本，原文件保留。')}
+  }catch(_){ui.notice('移除失败，请稍后再试。')}
+ };
+ e('batchOpen').onclick=()=>{ui.audio();e('batchAudio').value='';e('batchAudio').click()};
+ e('batchAudio').onchange=ev=>batch(ev.target,null);
+ e('slotAudio').onchange=ev=>batch(ev.target,slot);
+ e('batchCancel').onclick=()=>{serial++;lock(false);msg('已停止，已保存的歌曲会保留。')};
+ e('shelfSearch').oninput=draw;
+ e('backShelf').onclick=show;
+ e('saveSong').onclick=()=>save(ui.read(),true);
+ for(let id of ['drillStyle','drillPart','importTempo','importSize','downBeat'])e(id).addEventListener('input',dirty);
+ return {show,release,save,dirty,get active(){return active},get page(){return page}}
+}
+
 let importBars=4,localBuffer=null,localStart=0,localOwner=0;
 const mixer=document.querySelector('#mixer'),mixEl=id=>document.querySelector('#'+id);
 const dialogUp=()=>!!mixer&&!mixer.hidden;
@@ -2510,6 +2955,7 @@ function attachTrack(start){
  src.start(Math.max(zero+pos,clock()),pos+localStart,span)
 }
 let openMixer=()=>{},shutMixer=()=>{};
+
 if(mixer){
  const el=mixEl,notice=s=>el('trackNotice').textContent=s;
  let retry=0,preview=null,previewStart=0,restAt=0,taps=[],tick=0,isChecking=false;
@@ -2575,9 +3021,20 @@ if(mixer){
   el('startSong').textContent='预备四拍 · '+partLabel(kitPart);
   if(usable())syncScrub()
  }
- shutMixer=()=>{if(!dialogUp())return;stop();retry++;mixer.hidden=true;el('pickAudio').value='';buttons.inert=false};
+ shutMixer=()=>{if(!dialogUp())return;stop();
+  if(typeof songShelf!=='undefined'&&songShelf?.page){
+   if(songShelf.active&&!ownTrack){localBuffer=null;localOwner=0;restAt=0}
+   songShelf.release();
+   if(location.hash==='#songs'&&!songSession)try{history.replaceState(null,'','#pop')}catch(_){}
+  }
+  retry++;mixer.hidden=true;el('pickAudio').value='';buttons.inert=false};
  openMixer=guide=>{
   if(!course.song)return;
+  if(typeof songShelf!=='undefined'&&songShelf){
+   songShelf.release();
+   for(const k of ['shelfPanel','shelfEditTools','trainerMain','songFine','songFooter'])el(k).hidden=true;
+   el('singleIntro').hidden=el('tapAdvice').hidden=false
+  }
   if(localOwner&&localOwner!==course.id){localBuffer=null;localOwner=0;restAt=0}
   stop();resetTap();mixer.hidden=false;buttons.inert=true;
   el('mixTitle').textContent=course.song[0];el('mixArtist').textContent=course.song[1]+'  /  '+course.title;
@@ -2616,7 +3073,7 @@ if(mixer){
  el('listenSong').onclick=()=>startPreview();
  el('checkSync').onclick=()=>startPreview(true);
  el('seekSong').oninput=()=>{const pos=Number(el('seekSong').value);const was=!!preview;stop();restAt=pos;resetTap();if(was)startPreview();else syncScrub()};
- el('markBeat').onclick=()=>{el('downBeat').value=readPos().toFixed(2);notice('已记下第一拍。点「对拍试听」检查是否对齐。')};
+ el('markBeat').onclick=()=>{el('downBeat').value=readPos().toFixed(typeof songShelf!=='undefined'&&songShelf?.active?3:2);notice('已记下第一拍。点「对拍试听」检查是否对齐。')};
  function tap(){
   const t=normalTime(),span=t-taps[taps.length-1];
   if(span>1.55)resetTap();
@@ -2634,9 +3091,74 @@ if(mixer){
  el('tapBeat').onpointerdown=e=>{e.preventDefault();tap()};el('tapBeat').onclick=e=>{if(e.detail===0)tap()};
  el('startSong').onclick=()=>{
   const q=readMix();if(!q)return;
+
+  if(typeof songShelf!=='undefined'&&songShelf?.active){
+   const a=songShelf.active;
+   songShelf.save(q);
+   songSession={id:a.id,title:a.title};
+   course=courses[Number(el('drillStyle').value)-1];kitPart=Number(el('drillPart').value);
+   localOwner=course.id;ownTrack=true
+  }
   shutMixer();audioOn();if(mute)doAction('audio');bpm=q.speed;localStart=q.point;importBars=q.bars;
   ownTrack=true;showStage=false;go('play');paint(true)
  };
+ if(typeof createSongShelf==='function'&&el('shelfPanel')){
+  const dirty=()=>songShelf.dirty();
+  songShelf=createSongShelf({
+   reset(){stop();resetTap();retry++;localBuffer=null;localOwner=0;restAt=0;readyUI()},
+   audio:audioOn,notice,read:()=>readMix(),
+   load(m,buf){
+    localOwner=course.id;localBuffer=buf;restAt=m.point;
+    el('trackName').textContent=m.name;el('seekSong').max=String(buf.duration);
+    el('importTempo').value=String(m.bpm||80);el('downBeat').value=m.point.toFixed(3);
+    el('importSize').value=String(m.bars);resetTap();readyUI();
+    el('startSong').textContent='预备四拍后跟练'
+   }
+  });
+  openSongShelf=(restore=null)=>{
+   if(dialogUp())shutMixer();
+   songSession=null;go('catalog');catalogTab=3;paint(true);
+   if(location.hash!=='#songs')try{history.replaceState(null,'','#songs')}catch(_){}
+   mixer.hidden=false;buttons.inert=true;
+   if(!el('drillStyle').children.length){
+    for(const c of courses.filter(c=>c.song)){
+     const opt=document.createElement('option');
+     opt.value=String(c.id);opt.textContent=c.title;el('drillStyle').appendChild(opt)
+    }
+   }
+   songShelf.show(restore)
+  };
+  el('openShelf').onclick=openSongShelf;
+  function adjustPoint(delta){
+   const q=readMix(false);if(!q)return;
+   stop();restAt=clamp(q.point+delta,0,localBuffer.duration-.001);
+   el('downBeat').value=restAt.toFixed(3);syncScrub();dirty();notice('练习起点 '+restAt.toFixed(3)+' 秒。请对拍试听。')
+  }
+  el('nudgeLess').onclick=()=>adjustPoint(-.01);
+  el('nudgeMore').onclick=()=>adjustPoint(.01);
+  el('earlierBeat').onclick=()=>adjustPoint(-60/Number(el('importTempo').value));
+  el('laterBeat').onclick=()=>adjustPoint(60/Number(el('importTempo').value));
+  function countTempo(factor){
+   const v=Number(el('importTempo').value)*factor;
+   if(!Number.isFinite(v)||v<40||v>180){notice('调整后会超出 40–180 BPM。');return}
+   stop();resetTap();dirty();el('importTempo').value=v.toFixed(1);notice('已更改计拍速度，原音频的播放速度保持不变。')
+  }
+  el('halfBeat').onclick=()=>countTempo(.5);el('doubleBeat').onclick=()=>countTempo(2);
+  el('scanHere').onclick=()=>{
+   if(!usable())return;
+   stop();const est=estimateSongBeat(localBuffer,restAt);
+   if(!est){notice('附近没有稳定节拍。请换一段或跟拍测速。');return}
+   resetTap();dirty();el('importTempo').value=String(est.bpm);
+   restAt=est.point;el('downBeat').value=restAt.toFixed(3);syncScrub();
+   notice('估算 '+est.bpm+' BPM，请用对拍试听检查第一拍。')
+  };
+  el('markBeat').addEventListener('click',dirty);
+  el('tapBeat').addEventListener('pointerdown',dirty);el('tapBeat').addEventListener('click',dirty);
+  el('downBeat').addEventListener('change',()=>{
+   if(!usable()||el('downBeat').value==='')return;const v=Number(el('downBeat').value);
+   if(v>=0&&v<localBuffer.duration){stop();restAt=v;syncScrub()}
+  });
+ }
  mixer.addEventListener('click',e=>{if(e.target===mixer)shutMixer()});
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&dialogUp())stop()})
 }
@@ -3456,7 +3978,10 @@ function go(where){
  }
  quiet();showHelp=paused=dragging=false;mode=where;lastKey='';lastVerdict=null;verdictAt=strikeAt=-10;lessonResponse='';press=-10;
  for(const h of ['R','L',...kitHands])recent[h]=sideAt[h]=-10;
- if(!['play','result'].includes(where))resetSpecial();
+ if(!['play','result'].includes(where)){
+  if(songSession){songSession=null;localBuffer=null;localOwner=0}
+  resetSpecial()
+ }
  if(where==='catalog')catalogTab=sectionOf(course);
  if(mode==='free'){
   freeJam.enter();if(!freeJam.count)jamLog.length=0;
@@ -3466,7 +3991,7 @@ function go(where){
  if(mode==='play'){
   runChart=isKit()?getChart():null;
   judge=isKit()?new KitJudge(trialCourse(),bpm):new DrumJudge(course,bpm);setTimeline(-4*judge.step,.16);
-  readout.textContent=course.title+'，'+bpm+' BPM。四声预备后敲'+judge.targets.length+'下。'
+  readout.textContent=(songSession?.title||course.title)+'，'+bpm+' BPM。四声预备后敲'+judge.targets.length+'下。'
  }else if(mode==='learn'){
   setTimeline(0,.13);readout.textContent='44秒示范，按 P 暂停。'
  }else if(mode==='result'){
@@ -3522,7 +4047,9 @@ function hold(){
 }
 function doAction(act,ev){
  if(!ready)return;audioOn();
- if(act==='free')go('free');
+ if(act==='recalibrate'&&songSession){openSongShelf(songSession.id);return}
+ if(act==='songs'||(songSession&&['back','next'].includes(act))){openSongShelf();return}
+ else if(act==='free')go('free');
  else if(act==='keyedit'){showKeys();return}
  else if(mode==='free'&&act.startsWith('jam')){freeJam.action(act);if(freeJam.armed)jamLog.length=0;lastKey=''}
  else if(['tap','L','R'].includes(act))hit(act==='L'?'L':'R',ev);
@@ -3703,6 +4230,7 @@ course=courses[(specific||+getPref('lesson'))-1]||courses[0];
 catalogTab=sectionOf(course);syncSpeed();
 function sectionLink(){
  hideKeys();
+ if(location.hash==='#songs'&&songShelf){openSongShelf();return true}
  if(location.hash==='#free'){shutMixer();if(mode!=='free')go('free');return true}
  const dest=['#starter','#kit','#advanced','#pop'].indexOf(location.hash);
  if(dest<0)return false;
