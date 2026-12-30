@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080e28">
-<meta name="description" content="跟着华语歌曲的节拍学架子鼓。8 首练习谱、39 节互动课，手机触屏和键盘都能玩。"><meta name="apple-mobile-web-app-capable" content="yes"><title>鼓点练习室 · 3D 架子鼓与 39 节互动课</title>
+<meta name="description" content="跟着华语歌曲的节拍学架子鼓。8 首原曲、24 节图解乐理、39 节互动课，手机触屏和键盘都能玩。"><meta name="apple-mobile-web-app-capable" content="yes"><title>鼓点练习室 · 3D 架子鼓与 39 节互动课</title>
 <style>
 *{box-sizing:border-box;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;background:#080e28;color:white;overflow:hidden;overscroll-behavior:none;font:16px system-ui,-apple-system,sans-serif}
@@ -23,7 +23,7 @@ input::-moz-range-thumb,input::-moz-range-track{border:none;background:transpare
 #waiting{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font-weight:650}
 #readout{position:fixed;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 </style>
-<main aria-label="鼓点练习室，3D 架子鼓与 39 节互动课">
+<main aria-label="鼓点练习室，原曲跟练与图解乐理">
 <canvas id="kitBase" aria-hidden="true"></canvas>
 <canvas aria-label="架子鼓。第一课用空格，入门课左右手用 F、J。架子鼓支持多指触控和自定义键盘。" id="stage">请用支持 Canvas 的浏览器打开。</canvas>
 <div id="buttons"></div>
@@ -290,6 +290,148 @@ input::-moz-range-thumb,input::-moz-range-track{border:none;background:transpare
  #liveRoom #peakStrip{height:34px}
 }
 #liveRoom .tourChoice button{min-height:44px}
+/* Reading room */
+#liveRoom #theoryLink{color:var(--hi)}
+#liveRoom #vSongSource{border:1px solid #adbee139;color:#e2ebff;font-size:13px;white-space:nowrap;border-radius:14px;padding:0 11px;margin-left:auto;min-height:42px}
+#liveRoom #vSongSource[aria-pressed=true]{color:var(--hi);border-color:#d9fc4b6e;background:#cede4910}
+#liveRoom #tourDetail .tourHead{gap:12px}
+#liveRoom #tourGo{white-space:nowrap;font-size:16px;padding:10px}
+#liveRoom .thHome{display:flex;gap:12px;width:100%;align-items:center;justify-content:space-between;text-align:left;border-top:1px solid #ffffff25;color:#f6f7ff;padding:16px 0 0;margin-top:19px}
+#liveRoom .thHome span:first-child{font-size:21px;line-height:38px;width:38px;border-radius:11px;color:#e7ff8b;background:#d6ec6517;text-align:center}
+#liveRoom .thHome span:nth-child(2){flex:1;min-width:0}
+#liveRoom .thHome b{font-size:16px}
+#liveRoom .thHome small{color:#d3d3e8;display:block;font-weight:450;font-size:13px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#liveRoom .thHome i{font-style:normal;font-size:24px;color:#c4c9e3}
+#theoryRoom{padding:12px 0 22px;--ink:#ddfb64;--accent:#ddfb64;line-height:1.68}
+#theoryRoom button{text-align:left;padding:0 10px;font-size:15px;font-weight:600}
+#theoryRoom :is(h1,h2,h3,p){margin:0}
+#theoryRoom .thIndex{display:grid;grid-template-columns:0.88fr 1.35fr;gap:clamp(24px,5vw,70px);padding-top:18px}
+#theoryRoom .thLead{align-self:start;position:sticky;top:16px}
+#theoryRoom .thLead:has(details[open]){position:static}
+#theoryRoom .thOver,#theoryRoom .thQuiz>span{font-size:14px;color:var(--hi);font-weight:650}
+#theoryRoom .thLead h1{font-size:clamp(34px,5vw,57px);line-height:1.3;letter-spacing:-.04em;margin:14px 0}
+#theoryRoom .thLead p{color:#c9cfe4;font-size:16px;line-height:1.85}
+#theoryRoom .thMeter{font-size:14px;font-variant-numeric:tabular-nums;color:#acb3d0;margin:22px 0 5px}
+#theoryRoom .thMeter b{color:white;font-size:21px}
+#theoryRoom .thTicks{display:flex;gap:4px}
+#theoryRoom .thTicks i{flex:1;height:7px;border-radius:2px;background:#414766}
+#theoryRoom .thTicks i:nth-child(6n+1):not(:first-child){margin-left:6px}
+#theoryRoom .thTicks .learned{background:var(--hi)}
+#theoryRoom .thStart{border-radius:17px;background:var(--hi);color:#131824;display:flex;flex-direction:column;padding:15px 20px;width:100%;margin:25px 0 16px;gap:5px}
+#theoryRoom .thStart span{font-size:13px}
+#theoryRoom .thStart strong{font-size:19px}
+#theoryRoom .thLead small,#theoryRoom #thStatus,#theoryRoom .thKey{color:#afb6d1;font-size:13px}
+#theoryRoom summary{font-size:15px;min-height:44px;line-height:44px}
+#theoryRoom dl{display:grid;grid-template-columns:85px 1fr;gap:13px 5px;font-size:14px;margin-top:8px}
+#theoryRoom dt{font-weight:650;color:#e8efef}
+#theoryRoom dd{margin:0;color:#bec7dd}
+#theoryRoom .thUnits section{margin-bottom:34px}
+#theoryRoom .thUnits h2{display:flex;gap:12px;align-items:center;font-size:21px;margin-bottom:7px}
+#theoryRoom .thUnits h2 small{color:#b5c1db;font-size:14px;margin-left:auto;font-weight:500}
+#theoryRoom .thUnits h2 span{font-size:16px;color:var(--ink)}
+#theoryRoom .thCourse{display:flex;align-items:center;gap:16px;width:100%;padding:12px 3px;min-height:56px;border-bottom:1px solid #c9d5ff24;font-size:16px}
+#theoryRoom .thCourse:hover{background:#ffffff08}
+#theoryRoom .thCourse span{font-size:14px;font-weight:500;color:#a6afca;font-variant-numeric:tabular-nums}
+#theoryRoom .thCourse i{margin-left:auto;color:#b5bdd8;font-size:15px;font-style:normal}
+#theoryRoom .thCourse i.learned{color:var(--hi);font-size:13px}
+#theoryRoom .thCrumb{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--accent)}
+#theoryRoom .thCrumb button{padding:0;color:#e1e7f8}
+#theoryRoom .thIntro{margin:12px 0 25px}
+#theoryRoom .thIntro h1{font-size:clamp(26px,3vw,37px);letter-spacing:-.035em;line-height:1.35;margin-bottom:6px}
+#theoryRoom .thIntro p{font-size:16px;color:#ced4e9}
+#theoryRoom .thRead{display:grid;grid-template-columns:minmax(0,1fr) minmax(365px,1.04fr);gap:0 clamp(25px,4vw,60px);align-items:start}
+#theoryRoom :is(.thLearn,.thText)>p{margin-bottom:16px;line-height:1.9;color:#dce0f2;font-size:17px}
+#theoryRoom .thLearn strong{font-size:16px;display:block;color:#fff}
+#theoryRoom .thLearn h2{font-size:21px;margin:25px 0 9px}
+#theoryRoom .thPlayer{grid-column:2;grid-row:1/span 2;position:sticky;top:10px;padding:19px;border:1px solid #9ab4ff38;box-shadow:0 12px 36px #05091b2c;border-radius:20px;background:linear-gradient(150deg,#1b203d,#101629 75%)}
+#theoryRoom .thPlayer:has(details[open]){position:relative}
+#theoryRoom .thNow{display:flex;align-items:center;justify-content:space-between;font-size:17px}
+#theoryRoom #thTempo{color:#c7d0e8;font-size:13px}
+#theoryRoom .thStaff svg{display:block;width:100%;height:auto;margin:11px 0;max-height:175px}
+#theoryRoom .thStaff .pulse{opacity:.21}
+#theoryRoom .thLine{display:grid;grid-template-columns:2.3rem repeat(var(--slots),minmax(0,1fr));color:var(--ink);gap:0;align-items:center;line-height:26px}
+#theoryRoom .thLine span{font-size:13px}
+#theoryRoom .thLine i{font-size:13px;text-align:center;font-style:normal;background:#090c1e;line-height:27px}
+#theoryRoom .thLine:first-child i{font-size:11px;background:transparent}
+#theoryRoom .thLine .beat{box-shadow:inset 1px 0 #acb9de40;font-weight:750}
+#theoryRoom .thLine .off{color:#777fa0}
+#theoryRoom .thLine .pulse{background:#d9fc4b2e}
+#theoryRoom .thLine .accent{font-size:15px}
+#theoryRoom .thLine .ghost{font-size:11px}
+#theoryRoom .thKey{margin:8px 0 14px;text-align:center}
+#theoryRoom .thBtns,#theoryRoom .thSolo,#theoryRoom .thMoving{display:flex;gap:8px;margin-top:10px}
+#theoryRoom .thMoving{margin-top:18px}
+#theoryRoom :is(.thBtns,.thSolo,.thMoving) button,#theoryRoom .thRelated{display:block;flex:auto;text-align:center;min-height:44px;border:1px solid #adb8e336;border-radius:12px;font-size:14px;padding:6px;background:#abbcff09}
+#theoryRoom .thBtns button[aria-pressed=true],#theoryRoom .thSolo button[aria-pressed=true]{border-color:var(--ink);color:var(--ink);background:#b8c77712}
+#theoryRoom #thPlay,#theoryRoom .thMoving button:last-child{color:#111628;background:var(--hi);font-weight:800;border-color:transparent}
+#theoryRoom .thSolo button{color:var(--ink);padding:3px 1px}
+#theoryRoom #thStatus{text-align:center;margin-top:9px}
+#theoryRoom .thLegend{display:flex;gap:7px 14px;flex-wrap:wrap;margin:9px 0;font-size:14px}
+#theoryRoom details p{color:#c1c9df;line-height:1.8;font-size:14px}
+#theoryRoom .thCall{padding:7px 0 7px 16px;margin:5px 0 19px;border-left:3px solid var(--accent)}
+#theoryRoom .thCall b{font-size:13px;color:var(--accent)}
+#theoryRoom .thCall strong{font-size:18px;margin:2px 0 4px}
+#theoryRoom .thCall p{font-size:15px;color:#c3cde5}
+#theoryRoom .thLearn .thCare{color:#c9d2e9}
+#theoryRoom .thQuiz{margin-top:24px;padding:19px;border-radius:18px;background:#9dacf510}
+#theoryRoom .thQuiz h3{font-size:18px;line-height:1.6;margin:6px 0 15px}
+#theoryRoom .thQuiz button{width:100%;color:#e4eafc;padding:12px 10px;display:flex;align-items:center;gap:13px;border-radius:11px;border:1px solid #adbae537;margin-top:9px;font-weight:500}
+#theoryRoom .thQuiz button span{font-weight:700;color:#b2c2df}
+#theoryRoom .thQuiz button.right{border-color:#b5f779;color:#ceff94}
+#theoryRoom .thQuiz button.wrong{border-color:#ff906b;color:#ffaf93}
+#theoryRoom #thAnswer:not(:empty){margin-top:12px;font-size:15px;color:#ced7eb}
+#theoryRoom .thRelated{width:100%;color:#96e8fc;margin-top:21px;min-height:48px}
+#theoryRoom button:disabled{cursor:default}
+@media(max-width:800px){
+ #liveRoom .thHome{margin-top:13px;padding:12px 0 0}
+ #liveRoom .thHome b{font-size:15px}
+ #liveRoom .tourLinks{gap:12px}
+ #theoryRoom .thIndex,#theoryRoom .thRead{display:block}
+ #theoryRoom .thIndex{padding-top:5px}
+ #theoryRoom .thLead,#theoryRoom .thPlayer{position:static;margin-bottom:24px}
+ #theoryRoom .thLead h1{font-size:32px;margin:4px 0}
+ #theoryRoom .thLead p{font-size:15px;line-height:1.6}
+ #theoryRoom .thMeter{margin:12px 0 5px}
+ #theoryRoom .thStart{margin:16px 0 11px;padding:11px 16px}
+ #theoryRoom{padding-top:4px}
+ #theoryRoom .thIntro{margin:8px 0 15px}
+ #theoryRoom :is(.thLearn,.thText)>p{font-size:16px;line-height:1.8;margin-bottom:13px}
+ #theoryRoom .thPlayer{padding:14px;margin:17px 0}
+ #theoryRoom .thLine i{font-size:12px}
+ #theoryRoom .thCourse{gap:12px}
+}
+@media(max-width:365px){
+ #liveRoom .tourLinks{gap:10px;font-size:13px}
+ #liveRoom .brand{font-size:14px}
+ #liveRoom .brand svg{width:21px}
+ #liveRoom .tourNav{gap:6px}
+ #liveRoom .tourHero #tourFast{font-size:12px}
+ #liveRoom .tourHero .tourMain{padding:9px 12px}
+ #theoryRoom .thPlayer{padding:10px}
+ #theoryRoom .thLine{grid-template-columns:29px repeat(var(--slots),minmax(0,1fr))}
+ #theoryRoom .thLine span,#theoryRoom .thLine i{font-size:11px}
+ #theoryRoom .thBtns button,#theoryRoom .thSolo button{font-size:12px}
+ #liveRoom #tourDetail .tourHead{gap:8px}
+ #liveRoom #vSongSource{padding:0 7px;font-size:12px}
+ #liveRoom #tourGo{font-size:14px}
+}
+@media(max-height:650px){#theoryRoom .thPlayer{position:static}}
+
+#liveRoom .tourNav,#liveRoom .tourLinks button,#liveRoom .brand{white-space:nowrap}
+#theoryRoom .thCompare button{font-size:13px}
+#theoryRoom .thCall strong{word-break:keep-all;text-wrap:balance}
+#theoryRoom .thIntro p,#theoryRoom .thText p{text-wrap:pretty}
+@media(max-width:365px){
+ #liveRoom .tourLinks{gap:10px}
+ #liveRoom .brand svg{display:none}
+ #liveRoom .brand{font-size:13px}
+ #liveRoom .tourWrap{padding-left:max(11px,env(safe-area-inset-left));padding-right:max(11px,env(safe-area-inset-right))}
+ #theoryRoom .thCall strong{font-size:16px}
+ #theoryRoom .thNow b{font-size:15px}
+ #theoryRoom #thTempo{font-size:12px}
+ #theoryRoom .thCourse{font-size:15px;gap:8px}
+}
+
 </style>
 <style>
 #liveRoom .tourCols{align-items:start}
@@ -391,8 +533,8 @@ input::-moz-range-thumb,input::-moz-range-track{border:none;background:transpare
 <section id="liveRoom" hidden aria-label="跟着音乐打鼓">
 <div class="tourWrap">
 <div class="tourNav">
-<div class="brand"><svg width="28" height="25" viewBox="0 0 28 25" aria-hidden="true"><path d="M2 10v5M8 5v15M14 2v21M20 6v13M26 10v5" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>鼓点练习室 <span class="vTag">2.1</span></div>
-<div class="tourLinks"><button id="tourSchool">全部课程</button><button id="tourJam">自由打鼓</button></div>
+<div class="brand"><svg width="28" height="25" viewBox="0 0 28 25" aria-hidden="true"><path d="M2 10v5M8 5v15M14 2v21M20 6v13M26 10v5" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>鼓点练习室 <span class="vTag">2.2</span></div>
+<div class="tourLinks"><button id="theoryLink">学乐理</button><button id="tourSchool">全部课程</button><button id="tourJam">自由打鼓</button></div>
 </div>
 <div id="tourList" class="tourCols">
 <div class="tourHero">
@@ -400,8 +542,8 @@ input::-moz-range-thumb,input::-moz-range-track{border:none;background:transpare
 <h1>跟着音乐打鼓</h1>
 <p id="tourIntro">从四拍开始，跟着落点敲响鼓面。</p>
 <img class="tourArt" id="tourArt" alt="">
-<div class="spotline"><button class="tourMain" id="tourFirst">新手试敲</button><button id="tourFast">直接打 8 小节 ›</button></div>
-</div>
+<div class="spotline"><button class="tourMain" id="tourFirst">新手试敲</button><button id="tourFast">跟原曲打 8 小节 ›</button></div>
+<button class="thHome" id="theoryHome"><span aria-hidden="true">♫</span><span><b>图解乐理 · 24 课</b><small id="thContinue">从零读鼓谱，边听边学</small></span><i aria-hidden="true">›</i></button></div>
 <div class="lineUp">
 <div class="tourSection"><h2>选一首开练</h2><div class="tourImports"><button id="tourBatch">批量匹配</button><button id="tourLocal">本地曲库</button></div></div>
 <p id="batchResult" role="status" aria-live="polite"></p><div id="tourRows"></div>
@@ -409,7 +551,7 @@ input::-moz-range-thumb,input::-moz-range-track{border:none;background:transpare
 </div></div>
 <section class="tourStage" id="tourDetail" hidden>
 <div class="tourDetailTop"><button id="returnList">‹ 选其他歌曲</button><button id="tourCal">设备校准</button></div>
-<div class="tourHead"><span class="tourRec" id="currentDisc"></span><div><h2 id="currentTrack"></h2><p id="currentBand"></p></div></div>
+<div class="tourHead"><span class="tourRec" id="currentDisc"></span><div><h2 id="currentTrack"></h2><p id="currentBand"></p></div><button id="vSongSource" aria-pressed="true">原曲</button></div>
 <div id="peakStrip" aria-hidden="true"></div>
 <div class="tourMeta"><span id="tourRange"></span><span id="tourTime"></span></div>
 <h3>练习段落</h3>
@@ -463,6 +605,7 @@ input::-moz-range-thumb,input::-moz-range-track{border:none;background:transpare
 <div class="vPair"><button class="vMinor" id="reAgain">再来一轮</button><button class="vMinor" id="reEdit">调整练习</button></div>
 <div class="vPair"><button class="vMinor" id="reCal">重新校准</button><button class="vMinor" id="reReturn">返回原片段</button></div>
 </section>
+<section id="theoryRoom" aria-label="图解乐理" hidden></section>
 <input id="tourLocalFile" type="file" multiple accept="audio/*,.mp3,.wav,.m4a,.flac" hidden>
 </div></section>
 
@@ -2525,6 +2668,746 @@ async function renderDrumAudio(inputBuffer,startSeconds,endSeconds,rate,attenuat
  return destination
 }
 
+// One user-authorized, metadata-free recording per request. Never preload a playlist.
+const liveRecordings={"s01":{"bytes":5231564,"file":"audio/s01.mp3","hash":"4223add400f4e51d8a1913cf00789180c891aaefe24efc9c35d7f15c05277f09"},"s02":{"bytes":5046284,"file":"audio/s02.mp3","hash":"01ec92879a9048065c2d46e8bbd324c9a32070677d3871ea190d6069df76a2f1"},"s03":{"bytes":5411564,"file":"audio/s03.mp3","hash":"753bb25a270ba3d7c6a308451613ae6f0e380c130e9511ed10c7adccd980a8d2"},"s04":{"bytes":5233484,"file":"audio/s04.mp3","hash":"d4adcfe46f6905739d23ef2806cfb459874f753147312eb888d673242a2efd14"},"s05":{"bytes":6822284,"file":"audio/s05.mp3","hash":"495711e6c805aed28e1c6e82773dc9384bcb1790b21261e96e08529b88cbb2dd"},"s06":{"bytes":6886124,"file":"audio/s06.mp3","hash":"20260f0a23934222da849fc3f44aacd669287d791c6740748e2b3ce7760e1ca4"},"s07":{"bytes":6484844,"file":"audio/s07.mp3","hash":"18f066416587925ae61cb6c6a08676942fbcd7dc6636459b9636e81d34619a16"},"s08":{"bytes":3345164,"file":"audio/s08.mp3","hash":"75f465e255f325f06e40c97aed483e0851a4a2939116ace89557db0e0efc7e18"}};
+function initWebAudioFiles(){
+ let controller=null;
+ const abort=()=>{controller?.abort();controller=null};
+ function checked(s,data,entry){
+  if(!data||data.byteLength!==entry.bytes)throw Error('音频没有完整载入，请再试一次。');
+  return data
+ }
+ async function get(s,report,local){
+  abort();
+  const job=new AbortController(),signal=job.signal;controller=job;
+  const entry=liveRecordings[s.id],cacheKey='mobile-'+entry.hash;
+  const valid=async data=>{
+   checked(s,data,entry);
+   if(window.crypto?.subtle){
+    const hash=await crypto.subtle.digest('SHA-256',data);
+    if(Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('')!==entry.hash)throw Error('音频版本有变化，请重新载入。')
+   }
+   return data
+  };
+  const guard=()=>{if(signal.aborted)throw Error('已取消读取')};
+  let timer;
+  try{
+   let cache;
+   try{cache=await local('get',cacheKey);if(cache)return await valid(cache)}catch(_){}
+   guard();
+   let error;
+   for(let attempt=0;attempt<2;attempt++){
+    try{
+     report(attempt?'重新连接…':'准备原曲…');
+     const timeout=()=>{clearTimeout(timer);timer=setTimeout(()=>job.abort(),24000)};
+     timeout();
+     const resp=await fetch(entry.file,{signal,credentials:'same-origin',cache:attempt?'reload':'default'});
+     if(!resp.ok)throw Error('原曲暂时不可用');
+     let buf;
+     if(!resp.body?.getReader)buf=await resp.arrayBuffer();
+     else{
+      const stream=resp.body.getReader(),bytes=new Uint8Array(entry.bytes);
+      let offset=0,last=-1;
+      while(true){
+       const {done,value}=await stream.read();guard();if(done)break;
+       if(offset+value.length>entry.bytes){stream.cancel().catch(()=>{});throw Error('音频长度异常')}
+       bytes.set(value,offset);offset+=value.length;
+       const p=Math.floor(offset*100/entry.bytes);
+       if(p!==last){last=p;report('载入原曲 '+p+'%');timeout()}
+      }
+      if(offset!==entry.bytes)throw Error('传输中断');buf=bytes.buffer
+     }
+     clearTimeout(timer);
+     await valid(buf);guard();
+     local('put',cacheKey,buf.slice(0)).catch(()=>{});
+     return buf
+    }catch(e){clearTimeout(timer);guard();error=e}
+   }
+   throw error
+  }catch(e){throw Error('原曲加载中断，点开打重试，也可以切换到「示范鼓」。')}
+  finally{clearTimeout(timer);if(controller===job)controller=null}
+ }
+ return {abort,get}
+}
+
+// Standalone reading lessons. A character represents one subdivision.
+// X = accent, x = regular, o = quiet, - = no new attack.
+const drumTheory = [
+  // 01–06  听见拍子
+  {
+    title:'脚走拍子，手打节奏',
+    goal:'分清一直走的拍子和时疏时密的节奏。',
+    body:[
+      '听歌时，你可能会不自觉地点头。试着让每次点头之间隔得一样久，这个稳定的脉搏就是拍子。',
+      '在同样四次点头里，你可以拍四下手，也可以只拍两下。声音落在哪儿、空出多少时间，合起来就是节奏。',
+      '从左往右读图。每一列是一拍，底鼓四拍都响，军鼓只在第二、第四拍加入。没有军鼓时，脚下的拍子还在走。'
+    ],
+    count:'一、二、三、四，循环数。',
+    work:'脚跟轻点地面四下，嘴里同步数数。第二遍只在喊到二和四时拍手，第三遍把口令改成默数。',
+    watch:'拍完手容易多停一下。保持脚跟像走路一样均匀。',
+    quiz:{q:'这一轮脚下点了四拍，手只拍了两下。一共走过几拍？',opts:['两拍','四拍','六拍'],key:1,why:'拍子由持续的脉搏决定。手与脚同时落下，仍然只占同一个时间点。'},
+    tempo:68,beats:4,unit:1,meter:'4/4',rows:{K:'xxxx',S:'-x-x'},
+    cue:'底鼓给出每一步，军鼓在二、四拍回应。',
+    practice:'连走四轮，脚点十六拍，手拍八下，最后一次手脚同时落下。'
+  },
+  {
+    title:'BPM 决定你走多快',
+    goal:'听懂速度数字，找到可以打稳的起步速度。',
+    body:[
+      'BPM 表示每分钟有多少拍。这一课把四分音符当作一拍。60 BPM 时一秒一拍，120 BPM 时一秒两拍。',
+      '想算一拍有多长，用 60 除以 BPM。80 BPM 时一拍是 0.75 秒，四拍合起来正好 3 秒。',
+      '速度和击打次数可以分开调。这里四次踩镲都一样远，底鼓只打第一、第三拍。少打两下底鼓，踩镲的间距仍然不变。'
+    ],
+    count:'一、二、三、四。每个数字一样长。',
+    work:'看秒针每走一格点一次手指，再改成一格点两次。回到一秒一下时，试着每两下点一次脚。',
+    watch:'把练习速度减半时，每拍要等原来两倍的时间，依然数满四拍。',
+    quiz:{q:'四分音符每分钟 120 拍，打完一个完整的 4/4 小节要多久？',opts:['1 秒','4 秒','2 秒'],key:2,why:'每拍 60 ÷ 120 = 0.5 秒。四拍共 2 秒，计算到下一小节第一拍的起点。'},
+    tempo:60,beats:4,unit:1,meter:'4/4',rows:{H:'xxxx',K:'x-x-'},
+    cue:'听四下踩镲，在第一、第三下加脚。',
+    practice:'按 60 BPM 数完四个小节，从开头到下一轮第一拍约 16 秒。'
+  },
+  {
+    title:'从哪一拍开始数',
+    goal:'在 4/4 拍里找到小节边界和轻重层次。',
+    body:[
+      '拍号写成 4/4。下面的 4 指四分音符，上面的 4 表示一小节容纳四个这样的时值。数到四以后，下一拍就是新一小节的一。',
+      '常见的四拍分组可以念成“强、弱、次强、弱”。第一拍像一句话的开头，第三拍稍微提一下，二、四拍轻轻带过。',
+      '实际演奏时，鼓手也常把军鼓重重放在二、四拍上。所以听到最响的一下，先别急着喊一。听几轮，留意旋律和低音反复回来的位置。'
+    ],
+    count:'一、二、三、四｜一、二、三、四',
+    work:'第一拍拍掌，第二拍指尖点掌心，第三拍轻拍大腿，第四拍再点掌心。围成一个四拍循环。',
+    watch:'强拍可以更响，但别把它拖长。四个数字仍须等距。',
+    quiz:{q:'4/4 拍的第四拍走完，下一次脚点该数什么？',opts:['下一小节的一','这一小节的五','先停一拍'],key:0,why:'小节线只划分拍组，不占时间。上一小节第四拍过完，下一拍直接数一。'},
+    tempo:74,beats:4,unit:1,meter:'4/4',rows:{S:'Xoxo'},
+    cue:'同一面军鼓，第一拍最响，第三拍次之。',
+    practice:'闭眼数四小节，每次第一拍都能用稍响的一下标出来。'
+  },
+  {
+    title:'音符有多长，休止有多久',
+    goal:'算清一小节的时间，能在无声处继续数拍。',
+    body:[
+      '在 4/4 拍里，全音符占四拍，二分音符占两拍，四分音符占一拍。一个二分音符加两个四分音符，正好装满一小节。',
+      '休止符也有时值。遇到四分休止符，留出完整一拍。鼓皮的余响会自然消失，你仍然要等到约定的位置再敲下一下。',
+      '格子只记录新的一击从哪里开始。把本例读成“敲一拍、休一拍、敲一拍、敲一拍”。第二拍没有新声，不能把第三拍挪到它前面。'
+    ],
+    count:'一、空、三、四。空字也占一拍。',
+    work:'匀速挥手四次，第一、三、四次让指尖落桌，第二次停在桌面上方。下一轮把空字留在心里。',
+    watch:'最后一击之后还要走完第四拍，才能回到一。',
+    quiz:{q:'4/4 小节里已有一个二分音符和一个四分休止符，还剩多长？',opts:['两拍','一拍','没有剩余'],key:1,why:'二分音符占两拍，四分休止符占一拍，合计三拍，还可放一个四分音符。'},
+    tempo:66,beats:4,unit:1,meter:'4/4',rows:{S:'x-xx'},
+    cue:'第二列留白，听第三拍是否准时回来。',
+    practice:'默数第二拍，连续四次都能在第三拍准确接回。'
+  },
+  {
+    title:'八分音符与反拍',
+    goal:'把一拍均分成两格，找到两个数字正中间的位置。',
+    body:[
+      '每拍念一个数字，再在它和下一个数字中间加一个“和”。在四分音符为一拍时，每个字占半拍，也就是一个八分音符。',
+      '数字落在正拍，“和”落在反拍。先匀速读“一和二和三和四和”，再让手只在“和”上发声。',
+      '本例底鼓打数字，踩镲打“和”。一低一高交替出现，两种声音之间的距离应该相等。'
+    ],
+    count:'一 和｜二 和｜三 和｜四 和',
+    work:'脚踩数字，手拍“和”。先把八个字都念出来，再只念数字，拍手位置保持不动。',
+    watch:'“四和”后面还有下一轮的一。最后半拍别缩短。',
+    quiz:{q:'数到“三和”里的“和”时，处于什么位置？',opts:['第三拍起点','第四拍起点','第三拍与第四拍起点的正中间'],key:2,why:'两格均分一拍。三落在前半拍起点，和落在后半拍起点。'},
+    tempo:70,beats:4,unit:2,meter:'4/4',rows:{K:'x-x-x-x-',H:'-x-x-x-x'},
+    cue:'底鼓和踩镲轮流出现，注意最后一个“和”。',
+    practice:'连打四小节，手和脚轮流落下，不挤在同一点上。'
+  },
+  {
+    title:'一拍里的四个位置',
+    goal:'用十六分音符定位细小的提前和延后。',
+    body:[
+      '现在每拍分成四等份。把“一、哒、和、哒”读得一样长，每个字就是一个十六分音符的时值，四拍一共十六格。',
+      '数字在每组第一格，“和”在第三格。只打这两格，听起来仍是均匀的八分音符。要打得更密，可以把第二格和第四格也加进去。',
+      '示例前三拍各敲两下，第四拍敲满四下。脚继续点四拍，最后一拍虽然多了两击，占用的时间和前面每拍一样。'
+    ],
+    count:'一哒和哒｜二哒和哒｜三哒和哒｜四哒和哒',
+    work:'每拍右手先敲第一、第三格。到了第四拍，把左手插入第二、第四格，形成右左右左。',
+    watch:'连续四击后，下一小节第一拍仍由右手落下。别临时加一拍换手。',
+    quiz:{q:'一拍分四格，八分反拍“和”在第几格？',opts:['第三格','第二格','第四格'],key:0,why:'每格四分之一拍，前两格走完正好半拍，因此第三格起点就是“和”。'},
+    tempo:56,beats:4,unit:4,meter:'4/4',rows:{K:'x---x---x---x---',S:'x-x-x-x-x-x-xxxx'},
+    cue:'军鼓前三组隔格敲，最后一组四格全敲。',
+    practice:'每轮军鼓共十击，脚点四次。连做三轮，第一拍保持均匀。'
+  },
+  // 07–12  读懂鼓谱
+  {
+    title:'认识鼓组的五种声音',
+    goal:'从声音和位置分辨底鼓、军鼓、通鼓、踩镲和吊镲。',
+    body:[
+      '底鼓由脚踩踏板触发，声音低沉，像“咚”。军鼓底部有响弦，声音短而脆，像“啪”。通鼓也叫嗵鼓，鼓声圆润，常用来做衔接。',
+      '踩镲由两片镲组成。用脚把它们合拢后再用鼓棒敲，能听到短促的“次”。吊镲的声音更开阔，常用来标记段落的开始。',
+      '在这张图里，第一拍听底鼓，第二拍换军鼓，第三拍换通鼓，第四拍先打踩镲，再在“和”上打吊镲。记住五个声音各自的性格。'
+    ],
+    count:'咚、啪、通、次 嚓',
+    work:'先把五个声音用嘴念出来，再找出最低沉和余音最长的两种。第二遍只跟着两种镲声做动作。',
+    watch:'踩镲和吊镲都用金属发声。听它们收尾的长短，比只听开头的亮度更容易分辨。',
+    quiz:{q:'本例中，最后一声在第四拍后半拍响起，来自哪件乐器？',opts:['军鼓','底鼓','吊镲'],key:2,why:'顺着第四拍往后读一格，最后一击落在吊镲一行。它通常比闭合的踩镲留下更长的余音。'},
+    tempo:64,beats:4,unit:2,meter:'4/4',rows:{K:'x-------',S:'--x-----',T:'----x---',H:'------x-',C:'-------x'},
+    cue:'四拍里轮流听五种声音，最后一拍分给两种镲。',
+    practice:'遮住名称，按顺序说出五件乐器，并指出哪两件在同一拍里先后响。'
+  },
+  {
+    title:'五线鼓谱从哪里读',
+    goal:'看懂线、间、符头和横向时值。',
+    body:[
+      '五条线和线之间的四个空隙都从下往上数。鼓谱用高度区分乐器。不同教材的位置可能不同，拿到新谱先看开头的图例。',
+      '这套图例里，底鼓在第一间，军鼓在第三间，通鼓在第四间。踩镲用顶线上方紧邻的叉形符头，吊镲再高一级，画在上加一线上。',
+      '从左往右看时间。常见的实心符头带符干、没有符尾的是四分音符。加一条尾通常是八分音符，加两条是十六分。相邻音符也能用横梁把符尾连起来。'
+    ],
+    count:'一 和｜二 和｜三 和｜四 和',
+    work:'先找最低的圆符头，再找最高的叉形符头。接着按时间念出底、镲、军、镲、通、镲、吊、镲。',
+    watch:'叉形符头提示镲片类乐器。想知道落在哪一拍，还得看它横向的位置和符尾。',
+    quiz:{q:'按这里的图例，第三间的圆符头要打哪里？',opts:['军鼓','底鼓','通鼓'],key:0,why:'从最下方第一间向上数，第三间对应军鼓。第一间是底鼓，第四间是通鼓。'},
+    tempo:64,beats:4,unit:2,meter:'4/4',rows:{K:'x-------',S:'--x-----',T:'----x---',C:'------X-',H:'-x-x-x-x'},
+    cue:'四个正拍逐步升高，四个反拍都回到踩镲。',
+    practice:'逐个指出八个符头对应的乐器，最后能认出两个高度不同的叉形符头。'
+  },
+  {
+    title:'竖着对齐就一起打',
+    goal:'一眼区分两件乐器同时响和先后响。',
+    body:[
+      '读鼓谱时，先沿同一条竖线从上往下看。一个位置上出现两个符头，表示两件乐器同时击打。它们共用一个起点。',
+      '本例每拍都有踩镲。第一、第三拍下面叠着底鼓，第二、第四拍下面换成军鼓。四个时间点，一共八次乐器击打。',
+      '可以先把右手分给踩镲，左手分给军鼓，右脚分给底鼓。惯用左手时可以镜像安排，关键是让两声同时出来。'
+    ],
+    count:'镲和脚｜镲和手｜镲和脚｜镲和手',
+    work:'右手在桌面点四下。右脚加入第一、第三下。等手脚能一起落地，再用左手点第二、第四下。',
+    watch:'若听见“啪嗒”两声分开，先只练这一组，把两个动作的落点合在一起。',
+    quiz:{q:'第一拍的踩镲和底鼓竖着对齐，应该怎么打？',opts:['先踩镲再底鼓','两件乐器同时响','先底鼓再踩镲'],key:1,why:'竖直对齐表示同一时刻发声。先后打会在谱上产生两个不同的起点。'},
+    tempo:60,beats:4,unit:1,meter:'4/4',rows:{H:'xxxx',K:'x-x-',S:'-x-x'},
+    cue:'每列都有上下两击。数四次，手脚合四次。',
+    practice:'连做四轮，右手每轮四下，左手和脚各两下，每一组都只听到一个起点。'
+  },
+  {
+    title:'打出第一条流行律动',
+    goal:'把持续的八分踩镲与交替的底鼓、军鼓组合起来。',
+    body:[
+      '律动可以理解为一组持续重复、能托住歌曲的节奏。这一课保留第一、第三拍的底鼓和第二、第四拍的军鼓，把踩镲加密到每拍两下。',
+      '右手的八次踩镲像一把刻度尺。数字上是两件乐器同时响，“和”上只留右手。先把右手的间距摆稳，再加其他声部。',
+      '军鼓落在第二、第四拍的做法常叫后拍。它和每拍后半个位置的反拍不同。这里的军鼓打在数字二、四上。'
+    ],
+    count:'咚 次｜啪 次｜咚 次｜啪 次',
+    work:'先敲八次右手，再在第一、第五下加脚，最后在第三、第七下加左手。慢慢把三层合起来。',
+    watch:'军鼓一响，右手容易跟着停。每次拍完军鼓，都提醒自己下一格还要补一次踩镲。',
+    quiz:{q:'这一小节数到“二和”中的“和”时，哪件乐器需要发声？',opts:['底鼓和军鼓','只有踩镲','踩镲和军鼓'],key:1,why:'第二拍起点有踩镲和军鼓，紧跟着的“和”只有踩镲。'},
+    tempo:68,beats:4,unit:2,meter:'4/4',rows:{H:'xxxxxxxx',K:'x---x---',S:'--x---x-'},
+    cue:'踩镲铺满八格。底鼓和军鼓轮流站在正拍上。',
+    practice:'连续打八小节，不丢任何一个“和”，每小节都能数出两次军鼓。'
+  },
+  {
+    title:'让重音和轻音有层次',
+    goal:'用同一件乐器打出主次，认识轻到像耳语的幽灵音。',
+    body:[
+      '重音是相对周围更突出的那一下。可以先把普通音放轻，再让需要强调的位置清楚地冒出来。',
+      '谱上常用大于号标出重音，用括号包住很轻的符头表示幽灵音。幽灵音常出现在军鼓主拍之间，用来补充细节。',
+      '这条军鼓练习每拍两格。第二、第四拍的开头打重，所有“和”都轻轻带过。先听响度变化，八下的间距始终相等。'
+    ],
+    count:'中 轻｜重 轻｜中 轻｜重 轻',
+    work:'指尖轻点四个“和”，再用手掌加入二、四拍。最后把一、三拍补成普通音量。手腕放松，轻音用更小的动作。',
+    watch:'重音经常会被提前。先对齐时间，再逐步拉开强弱差距。',
+    quiz:{q:'谱上有一个很轻的幽灵音，应该怎么处理？',opts:['按时轻敲','完全不打','比普通音晚半拍'],key:0,why:'幽灵音仍然有清楚的时间位置，主要区别在于力度很轻。'},
+    tempo:64,beats:4,unit:2,meter:'4/4',rows:{S:'xoXoxoXo'},
+    cue:'每组第二格最轻，第二、第四组的开头最突出。',
+    practice:'请自己只听不看，能听清两个主重音，也能数出四下轻音。'
+  },
+  {
+    title:'加花之后回到第一拍',
+    goal:'学会给一小节留出结尾，再把下一小节接稳。',
+    body:[
+      '加花是短暂改变原来律动的一小段演奏，常用来提醒乐队接下来要换句或换段。最短可以只占最后一拍。',
+      '这条练习前三拍维持底鼓、军鼓和踩镲。到第四拍，踩镲让开，两下军鼓接两下通鼓，用四个十六分音符填完一拍。',
+      '加花的终点是下一小节第一拍。最后一个通鼓只占四分之一拍，紧接着就要回到底鼓和踩镲。'
+    ],
+    count:'一 和｜二 和｜三 和｜四 哒 和 哒',
+    work:'把左半边桌面当军鼓，右半边当通鼓。单练“右左、右左、脚”，前四击均匀，第五个动作回到下一拍。',
+    watch:'最后一下通鼓很容易和下一拍底鼓一起敲。两者相隔一个十六分音符。',
+    quiz:{q:'第四拍已经敲完四个十六分音符，接下来应该落在哪里？',opts:['再打一拍通鼓','停半拍','下一小节第一拍'],key:2,why:'四个十六分音符恰好占完第四拍，下一格已经属于新小节。'},
+    tempo:58,beats:4,unit:4,meter:'4/4',rows:{H:'x-x-x-x-x-x-----',K:'x-------x-------',S:'----x-------xx--',T:'--------------xx'},
+    cue:'看最后四格，前两格军鼓，后两格通鼓。',
+    practice:'循环四轮，每次最后一下通鼓之后都能直接接回第一拍。'
+  },
+  // 13–18  节奏进阶
+  {
+    title:'切分，重音挪了位置',
+    goal:'让重音落在弱位置上，脚下仍能守住正拍。',
+    body:[
+      '本来期待有重音的地方空了，前面较弱的位置却突然被强调，你会听到一种向前推的感觉。这是常见的切分效果。',
+      '先念“一和二和三和四和”。本例在一和三的起点轻敲，紧跟着的两个“和”用重音。到了二和四的起点，军鼓故意不出声。',
+      '先在心里保留四个均匀的数字。把重音落在数字之间，脚仍踩数字。两条线互相参照，切分才不会变成整体抢拍。'
+    ],
+    count:'一 重｜空 和｜三 重｜空 和',
+    work:'脚走四拍，手先只打“一和”和“三和”里的两个“和”。再加回一、三拍的轻音和二、四拍后半拍的普通音。',
+    watch:'听见重音时别把它当成新的第一拍。下一次脚点与它还相隔半拍。',
+    quiz:{q:'本例第一个重音在“一和”的“和”上。接下来的第二拍起点怎么做？',opts:['继续数二，军鼓留空','再补一次重音','等到第三拍才数二'],key:0,why:'让第二拍起点空出来，刚才的反拍重音就更突出。脚下的时间继续走。'},
+    tempo:62,beats:4,unit:2,meter:'4/4',rows:{S:'oX-xoX-x'},
+    cue:'留意第二和第六格的重音，紧随其后的正拍都留空。',
+    practice:'脚稳稳点四拍，手上两次最响的声音都夹在两次脚点之间。'
+  },
+  {
+    title:'给音符加一个点',
+    goal:'把附点音符换算成格数，打出三加一的长短组合。',
+    body:[
+      '符头右侧的小圆点叫附点，它把原时值延长一半。四分音符原来一拍，加点后变成一拍半。八分音符原来半拍，加点后变成四分之三拍。',
+      '把一拍分四格，普通八分音符占两格，附点八分音符占三格。最后再接一个十六分音符，刚好把这一拍填满。',
+      '鼓敲下去以后声音会自然衰减。这里说的三格，是从第一击到第二击要等的时间。第一格落下，第二、第三格默数，第四格才补一下。'
+    ],
+    count:'一 哒 和 哒，每拍只敲第一个和最后一个字。',
+    work:'嘴里念四个等长音节，右手打数字，左手打最后一个哒。接着把下一拍的右手接上，听短短的左右两击。',
+    watch:'第二击若落在“和”上，听起来就成了等长的两个八分音符。',
+    quiz:{q:'一个附点八分音符后面接多长，正好占满一拍？',opts:['一个四分音符','一个八分音符','一个十六分音符'],key:2,why:'附点八分占三个十六分格，最后一格只容纳一个十六分音符。'},
+    tempo:54,beats:4,unit:4,meter:'4/4',rows:{S:'X--xX--xX--xX--x'},
+    cue:'每四格敲第一格和第四格。前三格的时值合在一起。',
+    practice:'能说出附点八分占三格，并打出四组“长、短”间隔。'
+  },
+  {
+    title:'把一拍平均分成三份',
+    goal:'掌握八分三连音，听清三等分和二等分。',
+    body:[
+      '在 4/4 拍里，一拍通常可以装下两个八分音符。换成八分三连音，就在相同的一拍里均匀放进三下，谱上常用数字 3 标出这组音。',
+      '把“一、哩、啦”念成三个等长音节。数字和脚同落，接下来是哩、啦，下一次脚点正好回到下一个数字。',
+      '左右手交替打三下，奇数次交替会让下一拍换手开头。第一拍右左右，第二拍左右左，第三拍才回到右手。'
+    ],
+    count:'一 哩 啦｜二 哩 啦｜三 哩 啦｜四 哩 啦',
+    work:'一只脚每秒点一次地。先每秒拍手两下，再每秒拍三下。脚的速度保持不变，只改变手的均分方式。',
+    watch:'别把“啦”挤到最后一刻。啦到下一个数字的间隔，和数字到哩的间隔相同。',
+    quiz:{q:'四拍都打满八分三连音，军鼓共响多少次？',opts:['八次','十二次','十六次'],key:1,why:'一拍三下，四拍共十二下。拍数仍然是四。'},
+    tempo:60,beats:4,unit:3,meter:'4/4',rows:{S:'XxxXxxXxxXxx'},
+    cue:'每组三个等长的音，只强调第一格。',
+    practice:'一小节打十二下，第二拍和第四拍都能自然换成左手起。'
+  },
+  {
+    title:'Shuffle 的长短摆动',
+    goal:'用三连音的第一、第三格做出摇摆感。',
+    body:[
+      '把刚学过的每拍三格保留下来。这次把中间的“哩”留空，只让数字和“啦”发声。这是入门时常用的 Shuffle 练法。',
+      '从数字到“啦”隔两格，从“啦”到下一个数字只隔一格，长短间隔约为二比一。真实演奏可以更灵活，先练稳这一种比例。',
+      '和上一课的三连音相比，脚的位置没有动。和附点八分加十六分的三比一相比，Shuffle 的第二击会稍早一些。'
+    ],
+    count:'一（哩）啦｜二（哩）啦｜三（哩）啦｜四（哩）啦',
+    work:'先把三连音全部念响。让右手只跟数字和“啦”，把“哩”改成默念。最后再加入二、四拍的军鼓。',
+    watch:'把“啦”放在正中间会变回平直八分。默念中间一格能帮你留住摆动。',
+    quiz:{q:'按三等分练 Shuffle，踩镲在每拍哪两格发声？',opts:['第一格和第二格','第二格和第三格','第一格和第三格'],key:2,why:'先响，空一格，再响。这样才会形成两格长、一格短的间隔。'},
+    tempo:62,beats:4,unit:3,meter:'4/4',rows:{H:'x-xx-xx-xx-x',K:'x-----x-----',S:'---x-----x--'},
+    cue:'每组三格的中间都空出来，听“啦”如何贴近下一拍。',
+    practice:'能把同样两下踩镲先打成平直八分，再打成二比一的摆动，脚速不变。'
+  },
+  {
+    title:'三拍子和六八拍',
+    goal:'听出六个八分音符可以有两种不同的分组。',
+    body:[
+      '3/4 拍通常有三个四分音符大拍，每个大拍再分成两个八分音符。六格按二加二加二来数，重心依次落在第一、第三、第五格。',
+      '6/8 拍每小节有六个八分音符，常合成两个大拍，每个大拍是一个附点四分音符。六格按三加三来数，重心落在第一和第四格。',
+      '对照试听时，六个八分音符的间距保持不变。6/8 以附点四分音符为一拍，3/4 以四分音符为一拍。听听同样长的小节，为什么每分钟拍数变了？'
+    ],
+    count:'一 哩 啦｜二 哩 啦',
+    work:'用手指连续敲六下，间距保持一样。第一遍按“强弱、强弱、强弱”分组，第二遍按“强弱弱、强弱弱”分组，手指间距保持不变。',
+    watch:'别只靠音符总数判断拍号。听重复的重心落在第几格，再看谱上的连梁和拍号。',
+    quiz:{q:'这段 6/8 拍分成两个大拍，第二个大拍从哪一格开始？',opts:['第四格','第三格','第五格'],key:0,why:'前三个八分音符构成第一大拍，第四个八分音符是第二大拍的起点。'},
+    tempo:55,beats:2,unit:3,meter:'6/8',rows:{H:'XxxXxx',K:'x-----',S:'---x--'},
+    cue:'一小节六格，每三格一组，脚和军鼓各带一组。',
+    practice:'不改变六格的速度，能在三个两格组和两个三格组之间切换。'
+  },
+  {
+    title:'弱起，乐句可以先开口',
+    goal:'分清乐句的第一个声音和小节的第一拍。',
+    body:[
+      '有些旋律会在第一个完整小节之前先唱一两个字，带着听众走向接下来的重拍。这种在强拍前开始的乐句叫弱起。',
+      '这条练习把准备的一小节也写了出来。前三拍半保持安静，第四拍的“和”上军鼓轻敲一下。把它想成开口说“来”，下一小节第一拍才接“吧”。',
+      '谱面有时直接从短短的弱起小节写起。看到开头没装满四拍，先找第一条小节线，再从下一个一向前数，确定从哪一格进。'
+    ],
+    count:'一 和｜二 和｜三 和｜四 来 → 下一拍“吧”',
+    work:'先给自己数四拍，在“四和”的“和”上轻点手指，再在下一拍拍掌。反复练“来、吧”之间的半拍距离。',
+    watch:'示例只写准备小节，下一拍的拍掌由你补上。弱起的位置由它通向的重拍决定，音量可以有变化。',
+    quiz:{q:'一个八分音符的弱起紧接着新小节第一拍，按 4/4 数，应从哪里进？',opts:['第三拍起点','第四拍的后半拍','第四拍起点'],key:1,why:'从新小节第一拍往前退半拍，正好是上一小节的“四和”。'},
+    tempo:72,beats:4,unit:2,meter:'4/4',rows:{S:'-------o'},
+    cue:'只有最后一格有声音。数满前三拍半，别急着敲。',
+    practice:'数一轮准备拍，能轻敲最后半拍，再用手掌稳稳接住下一个一。'
+  },
+  // 19–24  跟乐队演奏
+  {
+    title:'从小节听到乐句',
+    goal:'在相似的鼓点里记住自己走到了第几小节。',
+    body:[
+      '音符连成有起伏、能听出收尾的一句话，叫乐句。许多流行乐句会跨四个或八个小节，也有更短或更长的句子。先听旋律在哪里换气。',
+      '把每个小节的第一拍换成小节编号。第一小节数“一二三四”，第二小节数“二二三四”，到第四小节数“四二三四”。这样手在重复，脑子里还有方向。',
+      '主歌常用来展开叙述，副歌常有反复出现的核心旋律，桥段会带来对比。本例用吊镲和底鼓同时标出新段落的开头，其余拍子回到基本律动。'
+    ],
+    count:'一二三四｜二二三四｜三二三四｜四二三四',
+    work:'把示例当作四小节乐句的第一小节。接下来的三小节把第一拍的吊镲换成踩镲，直到下一个乐句再敲吊镲。',
+    watch:'每个小节都敲一次吊镲，段落边界就听不明显了。先问自己，这一轮是第几小节？',
+    quiz:{q:'按本课的四小节练法，第一小节开头敲过吊镲，下一次该在哪儿敲？',opts:['第五小节第一拍','第二小节第一拍','第四小节第一拍'],key:0,why:'第一到第四小节组成一整句。第五小节才是下一句的开头。'},
+    tempo:74,beats:4,unit:2,meter:'4/4',rows:{C:'X-------',H:'-xxxxxxx',K:'x---x---',S:'--x---x-'},
+    cue:'吊镲和底鼓一起标出开头，紧接着回到踩镲。',
+    practice:'连续数完八小节，能只在第一和第五小节开头做出段落标记。'
+  },
+  {
+    title:'听旋律，也听和声',
+    goal:'听清旋律的起伏、和声的变化和鼓的分工。',
+    body:[
+      '音有高低，一串高低和长短各异的音连起来，可以组成你能哼唱的旋律。鼓手听旋律时，特别要留意哪里拖长、哪里密集、哪里留出呼吸。',
+      '几个不同音高的音按一定关系组合，可以形成和弦。和弦怎样衔接、怎样为旋律提供背景，是和声的一部分。换和弦时，鼓可以继续原来的节奏。',
+      '想象有人把一个字唱足三拍，第四拍换气。示例前三拍让底鼓和轻踩镲伴着长音，第四拍留给军鼓和通鼓做一个简短的回答。'
+    ],
+    count:'唱——二——三——｜答 答',
+    work:'用嘴轻哼一个舒适的长音，延续三拍，第四拍停下，用手在桌面两处各敲一下。第二轮把哼唱改成三个不同高低的音，手的回答保持原位。',
+    watch:'看到和弦名称改变，不必立刻加花。先听主唱有没有收句，和其他乐器是否已经填满空隙。',
+    quiz:{q:'这条练习里，主唱把长音唱足三拍。鼓在哪儿补上两下回答？',opts:['第二拍开头同时打两下','第一拍之前','第四拍的两个八分位置'],key:2,why:'第四拍是预留的换气位置。军鼓先响，半拍后通鼓回应，给下一句留出入口。'},
+    tempo:66,beats:4,unit:2,meter:'4/4',rows:{K:'x---x---',H:'oooooo--',S:'------x-',T:'-------x'},
+    cue:'先看前三拍的规律，再找第四拍换成了哪两种声音。',
+    practice:'能哼出两种不同的旋律，并把同一句鼓的回答都放到第四拍。'
+  },
+  {
+    title:'让底鼓和贝斯合拍',
+    goal:'听低音的起点，挑几处让底鼓与贝斯一起落下。',
+    body:[
+      '贝斯能把一个低音拉得很长，底鼓则常在起点给出清晰的冲击感。两件乐器同时进入，听起来会像一记又深又清楚的“咚”。',
+      '假设贝斯只在三个位置换音，分别是一、二的后半拍、三。让底鼓跟着这三个起点，军鼓照旧打二、四拍。变化集中在第二拍后半。',
+      '底鼓可以跟住重要的低音，也可以在贝斯持续发声时留白。先练会听出它什么时候开始，再选择哪些位置值得一起强调。'
+    ],
+    count:'咚 和｜二 咚｜咚 和｜四 和',
+    work:'先用嘴在第一、第四、第五格唱“咚”。再让脚跟嘴同时落下，最后补上二、四拍的拍手。',
+    watch:'“二和”与“三”紧挨着。第一次脚点在拍手之后半拍，第二次正好是新的正拍，别把两脚并成一下。',
+    quiz:{q:'按这条低音线，第二次与第三次底鼓之间相隔多久？',opts:['两拍','一拍','半拍'],key:2,why:'第二次底鼓落在“二和”，下一格就是第三拍起点，间隔一个八分音符。'},
+    tempo:64,beats:4,unit:2,meter:'4/4',rows:{K:'x--xx---',S:'--x---x-',H:'xxxxxxxx'},
+    cue:'盯住底鼓行的第四、第五格，两个相邻的点把节奏推向第三拍。',
+    practice:'右手连续打八下，脚能准确落在第一、第四、第五下，军鼓仍然守在二和四。'
+  },
+  {
+    title:'同一个速度，打出段落变化',
+    goal:'用力度、密度和音色安排一首歌的起伏。',
+    body:[
+      '动态指音乐强弱的变化，渐强和渐弱都属于动态。节奏密度是同样长的时间里出现多少次击打。两者可以分别变化。',
+      '本例前两拍的踩镲轻而稀，后两拍变成连续的八分音符，第四拍的军鼓也更突出。脚下的速度始终不变。',
+      '给一首歌编鼓时，可以从轻而疏的主歌开始，到副歌打开音量或换成更明亮的镲声。给结尾保留一点空间，后面才有继续上升的余地。'
+    ],
+    count:'一、二、三 和、四 和',
+    work:'先用两小节只敲四分踩镲，再用两小节改敲八分。下一轮保持击打次数不变，只让后两小节更响，比较两次的听感。',
+    watch:'兴奋时很容易越打越快。让脚一直走相同的四拍，用它检查手是否抢在前面。',
+    quiz:{q:'想把副歌打得更密，同时保持原速，可以怎么做？',opts:['把 BPM 加倍','踩镲从每拍一下改为两下，脚速不变','把每小节改成两拍'],key:1,why:'增加每拍里的击打次数就能提高密度。保持每拍的长度，整首歌的速度就不会被带快。'},
+    tempo:72,beats:4,unit:2,meter:'4/4',rows:{H:'o-o-xxxx',K:'x---x---',S:'--o---X-'},
+    cue:'对比前两拍和后两拍。踩镲变密，军鼓变响，底鼓间距不变。',
+    practice:'能分别演示“同速加密”和“同速变响”，每次都与原来的脚点对齐。'
+  },
+  {
+    title:'休止、停顿和速度变化',
+    goal:'分辨鼓暂时没响、全队停住和拍子逐渐拉长。',
+    body:[
+      '如果鼓停了两拍，其他乐器还按原速前进，心里就继续数那两拍。本例只写一个固定速度的小节，第三、第四拍都留白。',
+      '渐慢表示拍与拍的间隔逐渐拉长，谱上常见 rit.。回原速常写 a tempo。练渐慢时可以先用脚做出变化，再让手跟上。',
+      '全队遇到延长记号时，某个声音或休止可能比原时值更长。合奏时提前约好谁来给重新进入的提示，抬头看领奏者的动作。'
+    ],
+    count:'一 和｜二 和｜三（默数）｜四（默数）',
+    work:'先照谱在三、四拍停手，脚照走，下一轮准时回来。再另做一次渐慢练习，把四次脚点的间隔一点点拉长，感受区别。',
+    watch:'这里只是固定两拍休止。若在第三、第四拍悄悄放慢，下一小节就会晚进。',
+    quiz:{q:'乐队仍按原速走，谱上鼓休止两拍。怎样接回下一小节？',opts:['一听不到鼓就从一重数','心中按原速数完两拍再进','每一拍都比前一拍慢'],key:1,why:'休止符占用指定时值。只有明确要求改变速度或延长时，才需要改变数拍方式。'},
+    tempo:76,beats:4,unit:2,meter:'4/4',rows:{H:'xxxx----',K:'x-------',S:'--X-----'},
+    cue:'后半小节所有声部都空白，心里仍要走完三和四。',
+    practice:'连续四次停手两拍，重新进入时都能与原速第一拍对齐。'
+  },
+  {
+    title:'自己听写一小节鼓谱',
+    goal:'把一段听到的鼓点，逐层写成自己能读、能打的谱。',
+    body:[
+      '第一遍只找拍子和小节线。轻点脚，找到会反复回来的第一拍。这条练习每拍分两格，先在纸上画四组，每组两格。',
+      '第二遍只抓底鼓的低音，再听军鼓的脆响，最后补上最密的踩镲。听到同一时刻有两件乐器，就在上下两行的同一列做记号。听不清的地方先留问号。',
+      '第三遍照自己的谱打，和示例逐格核对。这里底鼓落在第一、第五、第六格，军鼓在第三和第七格，踩镲铺满八格。最后试着给这段鼓点写一个只保留底鼓和军鼓的入门版。'
+    ],
+    count:'一 和｜二 和｜三 和｜四 和',
+    work:'把谱遮住，听三遍并用点记下来。揭开后，圈出错得最多的一拍，单独念四次，再接回整小节。以后每听一首新歌，都可以从一句最清楚的地方开始。',
+    watch:'混音里，贝斯、吉他和鼓的声音可能叠在一起。拿不准时保留问号，先写能稳定听出的部分。',
+    quiz:{q:'保留这里全部底鼓和军鼓，去掉踩镲后，一小节还要敲几下？',opts:['五下','八下','四下'],key:0,why:'三次底鼓加两次军鼓共五下。第三拍包含两次底鼓，少听一次就会把它写成普通的四拍律动。'},
+    tempo:70,beats:4,unit:2,meter:'4/4',rows:{K:'x---xx--',S:'--x---x-',H:'xxxxxxxx'},
+    cue:'先听完再对答案，特别检查第三拍的后半格。',
+    practice:'独立写出三行八格，能照着敲两轮，再为另一段音乐画出第一版节奏格。'
+  }
+];
+
+// One shared rhythm line. Coincident kit voices use a single stem; K/S/T
+// sit in spaces 1/3/4, H above the staff, C on the first upper ledger line.
+function notationSVG(lesson){
+ const {beats,unit,rows}=lesson,compound=lesson.meter==='6/8',tuplet=unit===3&&!compound;
+ const N=beats*unit,W=390,left=48,dx=(W-left-12)/N,space=12;
+ const inks={K:'#ffad76',S:'#69e2ff',T:'#bcabff',H:'#e2fa80',C:'#ff91c0'},keys=Object.keys(inks);
+ const extraRest=new Set(lesson.rests||[]),x=i=>left+dx*(i+.5);
+ const noteCols=Array.from({length:N},(_,i)=>keys.filter(k=>/[xXo]/.test(rows[k]?.[i]||'')));
+ const highest=Math.min(...noteCols.flat().map(k=>({C:-12,H:-6,T:6,S:18,K:42})[k]),12);
+ const top=Math.max(39,-highest+51)+(tuplet?15:0),staffBottom=top+4*space;
+ const y={K:top+42,S:top+18,T:top+6,H:top-6,C:top-12};
+ const white='#f5f7ff',soft='#acb8d5',height=staffBottom+37;
+ const txt=(u,v,val,size=14,color=white,weight=650,extra='')=>
+  '<text text-anchor="middle" x="'+u+'" y="'+v+'" font-size="'+size+'" fill="'+color+'" font-weight="'+weight+'" '+extra+'>'+val+'</text>';
+ const line=(d,w=1.7,c=white)=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" fill="none"/>';
+ const box=(u,v,w,h,fill,extra='')=>'<rect x="'+u+'" y="'+v+'" width="'+w+'" height="'+h+'" fill="'+fill+'" '+extra+'/>';
+ const dot=(u,v,r,fill)=>'<circle cx="'+u+'" cy="'+v+'" r="'+r+'" fill="'+fill+'"/>';
+ const sig=compound?[6,8]:[beats,4],labels=['',[],['','和'],['','哩','啦'],['','哒','和','哒']][unit];
+ const glyph={K:'底鼓',S:'军鼓',T:'通鼓',H:'踩镲',C:'吊镲'};
+ const describe=noteCols.map((notes,i)=>!notes.length?'空':notes.map(k=>
+   (rows[k][i]==='X'?'重':rows[k][i]==='o'?'轻':'')+glyph[k]).join('和')).join('，');
+ let out='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+height+'" width="100%" style="display:block;height:auto" role="img" aria-label="'+sig.join('/')+' 鼓谱。逐格读作，'+describe+'" font-family="system-ui,PingFang SC,Microsoft YaHei,sans-serif">';
+ for(let i=0;i<N;i++){
+  out+=box(left+i*dx+.45,1,dx-.9,height-2,'#d9fc4b','opacity="0" rx="5" data-pulse="'+i+'"');
+  const strong=i%unit===0,label=strong?1+i/unit:labels[i%unit];
+  out+=txt(x(i),staffBottom+25,label,strong?16:13,strong?'#e0f58c':soft,strong?750:550)
+ }
+ for(let i=1;i<beats;i++){
+  const u=left+i*unit*dx;
+  out+='<path d="M'+u+' '+(top-14)+' V'+(staffBottom+27)+'" stroke="#7481a0" stroke-opacity=".40" stroke-dasharray="2 4"/>'
+ }
+ for(let k=0;k<5;k++)out+=line('M6 '+(top+space*k)+' H383',1.05,'#8996b3');
+ out+=line('M6 '+top+' v48 M379 '+top+' v48',1.3)+box(382,top,3,48,white);
+ out+=box(12,top+12,4,24,white)+box(19,top+12,4,24,white);
+ for(let j=0;j<2;j++)out+=txt(36,top+20+24*j,sig[j],23,white,800,'font-family="Georgia,serif"');
+ function rest(c){
+  const v=top+23,u=c.u;
+  if(!c.flags){
+   // The quarter-rest zigzag and curved foot.
+   out+='<path transform="translate('+u+' '+v+')" fill="'+white+'" d="M-4 -16 L5 -6 Q1 -1 -1 0 L5 7 Q-6 3 -1 15 Q-10 7 -4 4 Q-2 3 1 4 L-5 -2 L1 -8 Z"/>'
+  }else{
+   const t=v-(c.flags===2?11:6);
+   for(let j=0;j<c.flags;j++){
+    const a=u-2.6*j,b=t+11*j;
+    out+=dot(a-3.7,b,3,white)+line('M'+(a-4)+' '+(b+2)+' q4.5 2.4 9 -3',1.6)
+   }
+   out+=line('M'+(u+5)+' '+(t-1)+' l'+(-5.6-(c.flags-1)*2.6)+' '+(21+11*(c.flags-1)),2)
+  }
+  if(c.dotted)out+=dot(u+8,top+18,1.8,white)
+ }
+ function head(c,k){
+  const r=rows[k][c.i],v=y[k],color=inks[k];
+  // Offset the two crosses if a crash and a hi-hat share a stem.
+  const u=c.u+(k==='C'&&c.notes.includes('H')?10:0);
+  if(k==='C')out+=line('M'+(u-7.6)+' '+v+' h15.2',1.2,soft);
+  if(k==='C'||k==='H'){
+   out+=line('M'+(u-4.7)+' '+(v-4.6)+' l9.4 9.2 M'+(u-4.7)+' '+(v+4.6)+' l9.4 -9.2',2.6,color)
+  }else{
+   out+='<ellipse cx="'+u+'" cy="'+v+'" rx="6.5" ry="4.65" transform="rotate(-21 '+u+' '+v+')" fill="'+color+'"/>'
+  }
+  if(r==='o')out+=line('M'+(u-6.7)+' '+(v-6)+' q-4.5 6 0 12 M'+(u+6.7)+' '+(v-6)+' q4.5 6 0 12',1.4,color);
+  if(c.dotted)out+=dot(u+9.3,v-(k==='C'?6:0),1.7,color)
+ }
+ function drawRun(run){
+  const f=run[0],l=run.at(-1),beamTop=Math.min(...run.flatMap(c=>c.notes.map(k=>y[k])))-35;
+  for(const c of run){
+   const bottom=Math.max(...c.notes.map(k=>y[k]));
+   out+=line('M'+c.stem+' '+(bottom-1)+' V'+beamTop,1.85);
+   if(c.notes.some(k=>rows[k][c.i]==='X')){
+    out+=line('M'+(c.u-6.5)+' '+(beamTop-12)+' l13 3.7 -13 3.7',1.9,'#fff6c7')
+   }
+  }
+  if(f!==l){
+   out+=box(f.stem-.85,beamTop,l.stem-f.stem+1.7,4.3,white);
+   for(let j=0;j<run.length;j++){
+    const c=run[j];if(c.flags<2)continue;
+    if(run[j+1]?.flags===2)out+=box(c.stem-.75,beamTop+7.7,run[j+1].stem-c.stem+1.5,3.6,white);
+    else if(run[j-1]?.flags!==2){
+     const hook=(j&&(!run[j+1]||c.i%2))?-8.5:8.5;
+     out+=box(c.stem+Math.min(hook,0),beamTop+7.7,Math.abs(hook),3.6,white)
+    }
+   }
+  }else{
+   for(let j=0;j<f.flags;j++){
+    out+='<path transform="translate('+f.stem+' '+(beamTop+j*8)+')" d="M0 0 C1 6 13 8 7 19 C9 10 3 10 0 7 Z" fill="'+white+'"/>'
+   }
+  }
+  run.forEach(c=>c.notes.forEach(k=>head(c,k)))
+ }
+ for(let b=0;b<beats;b++){
+  const cols=[],first=b*unit,limit=first+unit;
+  // A leading gap is a rest. A stroke lasts up to the next onset or
+  // explicit rest within this beat. Neighbouring beats never merge.
+  for(let i=first;i<limit;){
+   const notes=noteCols[i];
+   let next=i+1;
+   while(next<limit&&!noteCols[next].length&&!extraRest.has(next))next++;
+   const span=next-i,flags=unit===4?(span===4?0:span===1?2:1):unit>1&&span===1?1:0;
+   cols.push({i,notes,flags,dotted:span===3&&(compound||unit===4),u:x(i),stem:x(i)+5.2});
+   i=next
+  }
+  if(tuplet&&cols.length>1){
+   const a=x(first)-6,z=x(limit-1)+8,m=(a+z)/2;
+   out+=line('M'+a+' 17 v-6 H'+(m-10)+' M'+(m+10)+' 11 H'+z+' v6',1.3,soft);
+   out+=txt(m,16,'3',15,white,700,'font-style="italic"')
+  }
+  for(let j=0;j<cols.length;){
+   const c=cols[j++];
+   if(!c.notes.length){rest(c);continue}
+   const run=[c];
+   if(c.flags)while(j<cols.length&&cols[j].notes.length&&cols[j].flags)run.push(cols[j++]);
+   drawRun(run)
+  }
+ }
+ return out+'</svg>'
+}
+
+// Read, listen, then try a single step. Uses the same audio clock as live play.
+function initDrumBook(root,room){
+ const units=['听见拍子','读懂鼓谱','节奏进阶','跟乐队演奏'];
+ const colors=['#d9fc4b','#72e4ff','#c4adff','#ffb488'];
+ const recommended=[1,1,2,3,7,10,12,22,14,15,13,20,17,26,28,19,19,25,24,34,30,35,32,33];
+ const inks={S:'#69e2ff',K:'#ffad76',T:'#bcabff',H:'#e2fa80',C:'#ff91c0'};
+ const legend={K:'第 1 间',S:'第 3 间',T:'第 4 间',H:'上方一间 ×',C:'上加一线 ×'};
+ const two=n=>String(n).padStart(2,'0'),lastKey='theory:last',markKey='theory:done:';
+ const done=n=>getPref(markKey+n)==='1'||session.has(n),session=new Set();
+ let last=+getPref(lastKey)||0;
+ const resume=()=>drumTheory[last-1]?last:0;
+ const find=q=>root.querySelector(q),each=(q,fn)=>root.querySelectorAll(q).forEach(fn);
+ const button=(label,act,cls='')=>`<button type="button" data-act="${act}" class="${cls}">${label}</button>`;
+ const route=n=>{location.hash=n?'#theory-'+n:'#theory'};
+ let active=false,raf,lights=[],playback=null,serial=0;
+ function stop(){
+  serial++;cancelAnimationFrame(raf);
+  if(active)quiet();
+  if(active&&find('#thStatus'))find('#thStatus').textContent='已停止 · 点播放从头听';active=false;playback=null;
+  lights.forEach(el=>el.classList.remove('pulse'));lights=[];
+  const b=find('#thPlay');
+  if(b){b.textContent='▶ 播放谱例';b.setAttribute('aria-pressed','false')}
+ }
+ window.addEventListener('pagehide',stop);
+ function directory(){
+  const total=drumTheory.filter((d,i)=>done(i+1)).length;
+  let n=resume()||1;
+  if(done(n)&&total<drumTheory.length){
+   const next=drumTheory.findIndex((d,i)=>i+1>n&&!done(i+1));
+   n=1+(next<0?drumTheory.findIndex((d,i)=>!done(i+1)):next)
+  }
+  const card=drumTheory[n-1];
+  root.innerHTML=`<div class="thIndex">
+   <header class="thLead"><div class="thOver">乐理自习室　/　共 24 课</div>
+    <h1>图解乐理</h1><p>先学会数拍子，再读懂一整段鼓谱。<br>在桌边跟着敲，手边不用有鼓。</p>
+    <div class="thMeter" aria-label="已学 ${total} 课"><b>${total}</b> / 24　已学</div>
+    <div class="thTicks">${drumTheory.map((d,i)=>`<i class="${done(i+1)?'learned':''}"></i>`).join('')}</div>
+    <button class="thStart" data-to="${n}"><span>${!resume()?'从第 01 课开始':total===24?'回顾课程':'继续学习'}　›</span><strong>${card.title}</strong></button>
+    <details><summary>常用乐理词典 · 12 个词</summary>
+    <dl>${[
+      ['拍子','你跟着音乐点头的稳定脉搏。'],['节奏','声音和停顿在时间里的排列。'],['速度 BPM','每分钟有多少个计拍单位。'],['拍号','规定小节怎么分组。4/4 里四分音符是一拍，一小节四拍。'],
+      ['小节','两条小节线之间的一组拍子。'],['休止符','留出规定时值的安静，心里接着数。'],['反拍','这套课常指两拍正中间的「和」。'],['切分','把重心挪到通常较弱的位置，或让弱位的声音延续过强位。'],
+      ['律动 Groove','一组重复、让人想跟着动的节奏。'],['加花 Fill','连接或装饰乐句的短变化。'],['旋律','高低不同的音在时间里连成的线条。'],['和声','同时发声的音及它们随时间变化的关系。']
+    ].map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></details>
+    <small>${guestMode||!saveOK?'本次进度仅在当前页面保留。':'阅读位置与已学记录保存在这台设备。'}</small></header>
+   <div class="thUnits">${units.map((name,u)=>`<section style="--ink:${colors[u]}">
+     <h2><span>${two(u+1)}</span>${name}<small>${drumTheory.slice(u*6,u*6+6).filter((d,i)=>done(u*6+i+1)).length} / 6</small></h2>
+     ${drumTheory.slice(u*6,u*6+6).map((d,j)=>{
+       const no=u*6+j+1;
+       return `<button data-to="${no}" class="thCourse"><span>${two(no)}</span><strong>${d.title}</strong><i class="${done(no)?'learned':''}">${done(no)?'已学':last===no?'在读':'›'}</i></button>`
+     }).join('')}
+    </section>`).join('')}</div></div>`;
+  each('[data-to]',b=>b.onclick=()=>route(Number(b.dataset.to)))
+ }
+ function render(no=0){
+  stop();room.scrollTop=0;
+  let d=drumTheory[no-1];
+  if(!d){directory();return}
+  last=no;storePref(lastKey,no);
+  const u=Math.floor((no-1)/6),n=d.beats*d.unit;
+  const order=['C','H','T','S','K'].filter(k=>d.rows[k]);
+  const courseId=recommended[no-1];
+  let speed=1,solo='',click=false,passed=false;
+  const cells=Array.from({length:n},(_,i)=>i);
+  const gridLine=(k,text)=>`<div class="thLine" style="--ink:${inks[k]||'#d6dbef'}"><span>${text}</span>
+    ${cells.map(i=>{const ch=d.rows[k]?.[i]||'-',j=i%d.unit;
+     return `<i data-col="${i}" class="${!j?'beat ':''}${ch==='-'?'off':ch==='X'?'accent':ch==='o'?'ghost':''}">${!k?(!j?i/d.unit+1:({2:['','和'],3:['','哩','啦'],4:['','哒','和','哒']}[d.unit][j])):ch==='-'?'·':ch==='X'?'◆':ch==='o'?'○':'●'}</i>`
+    }).join('')}</div>`;
+  root.innerHTML=`<article class="thArticle" style="--accent:${colors[u]}">
+   <div class="thCrumb">${button('‹ 乐理目录','list')}<span>${units[u]}　${two(no)} / 24</span></div>
+   <header class="thIntro"><h1>${d.title}</h1><p>${d.goal}</p></header>
+   <div class="thRead"><div class="thText"><p>${d.body[0]}</p><p>${d.body[1]}</p></div>
+   <section class="thPlayer">
+    <div class="thNow"><b>听一小节</b><span id="thTempo"></span></div>
+    ${no===17?'<div class="thBtns thCompare" role="group" aria-label="同样六格，切换拍号试听"><button data-meter="3/4" aria-pressed="false">3/4　两格一拍</button><button data-meter="6/8" aria-pressed="true">6/8　三格一拍</button></div>':''}
+    <div class="thStaff">${notationSVG(d)}</div>
+    <div class="thGrid" style="--slots:${n}" aria-label="同一列的乐器同时敲击">${gridLine('','口令')}${order.map(k=>gridLine(k,kitNames[k])).join('')}</div>
+    <div class="thKey">● 普通　◆ 重音　○ 轻音　· 空格</div>
+    <div class="thBtns"><button id="thPlay" aria-pressed="false">▶ 播放谱例</button>${button('慢速 75%','slow') }${button('节拍器','tick')}</div>
+    <div class="thSolo" role="group" aria-label="选择单独试听的乐器">${['',...order].map(k=>`<button data-part="${k}" style="--ink:${inks[k]||'#fff'}" aria-pressed="${k===''}">${kitNames[k]||'合奏'}</button>`).join('')}</div>
+    <p id="thStatus" aria-live="polite">循环 4 遍 · 点乐器名单听这一行</p>
+    <details><summary>怎么看这张鼓谱？</summary><p>从左向右读。同一列同时打，空格不加新的一击。五线之间从下往上数，鼓组用位置表示乐器。不同教材的标法会有区别。</p>
+     <div class="thLegend">${order.map(k=>`<span style="color:${inks[k]}">${kitNames[k]} · ${legend[k]}</span>`).join('')}</div>
+     <p>这里的鼓谱把同时响的乐器合用一根符干。上方的 &gt; 表示重音，括号表示轻击。下方鼓格按相同时间等分。</p>
+    </details>
+   </section>
+   <div class="thLearn">
+    <div class="thCall"><b>跟着数</b><strong>${d.count}</strong><p>${d.cue}</p></div>
+    <p>${d.body[2]}</p>
+    <h2>在桌边试一试</h2><p>${d.work}</p><p class="thCare"><strong>容易出错的地方</strong>${d.watch}</p>
+    <p><strong>练到这一步</strong>${d.practice}</p>
+    <section class="thQuiz"><span>想一想</span><h3>${d.quiz.q}</h3>${d.quiz.opts.map((s,j)=>`<button data-option="${j}"><span>${'ABC'[j]}</span>${s}</button>`).join('')}<div id="thAnswer" role="status"></div></section>
+    <button class="thRelated" data-act="try">去练习第 ${two(courseId)} 课 · ${courses[courseId-1].title}　›</button>
+    <div class="thMoving">${no>1?button('上一课','prev'):''}${button(done(no)?'✓ 已学':'标记已学','done') }${button(no===24?'回到目录':'下一课 ›','next')}</div>
+   </div></div></article>`;
+  const act=k=>find('[data-act="'+k+'"]'),status=find('#thStatus'),play=find('#thPlay');
+  const mark=()=>{session.add(no);storePref(markKey+no,'1');act('done').textContent='✓ 已学';act('done').disabled=true};
+  act('list').onclick=()=>route(0);act('done').onclick=mark;act('done').disabled=done(no);
+  act('try').onclick=()=>{stop();location.hash='#'+courseId};
+  if(no>1)act('prev').onclick=()=>{stop();history.replaceState(null,'','#theory-'+(no-1));render(no-1)};
+  act('next').onclick=()=>{stop();history.replaceState(null,'',no===24?'#theory':'#theory-'+(no+1));render(no===24?0:no+1)};
+  each('[data-option]',b=>b.onclick=()=>{
+   if(passed)return;
+   each('[data-option]',o=>o.classList.remove('wrong'));
+   passed=Number(b.dataset.option)===d.quiz.key;b.classList.add(passed?'right':'wrong');
+   if(passed)mark();
+   find('#thAnswer').textContent=(passed?'答对了，已记为学过。':'再想一下。')+d.quiz.why
+  });
+  const update=()=>{
+   const bpm=Number((d.tempo*speed).toFixed(2));
+   find('#thTempo').textContent=d.meter+'　'+(d.meter==='6/8'?'附点四分音符 ':'')+bpm+' BPM';
+   act('slow').setAttribute('aria-pressed',String(speed<1));
+   act('tick').setAttribute('aria-pressed',String(click));
+   each('[data-part]',b=>b.setAttribute('aria-pressed',String(b.dataset.part===solo)));
+   each('.thLine', (b,i)=>b.style.opacity=solo&&i&&order[i-1]!==solo?'.32':'1')
+  };
+  const getSlots=()=>cells.map(i=>Array.from(root.querySelectorAll('[data-col="'+i+'"],[data-pulse="'+i+'"]')));
+  let slots=getSlots();
+  each('[data-meter]',button=>button.onclick=()=>{
+   stop();
+   const orig=drumTheory[16];
+   d=button.dataset.meter==='6/8'?orig:{...orig,meter:'3/4',unit:2,beats:3,tempo:orig.tempo*1.5,
+     rows:{H:'XxXxXx',K:'x-----',S:'--x-x-'},count:'一 和｜二 和｜三 和',cue:'一小节六格，每两格一组，底鼓一次，军鼓两次。'};
+   each('[data-meter]',b=>b.setAttribute('aria-pressed',String(b===button)));
+   find('.thStaff').innerHTML=notationSVG(d);
+   find('.thGrid').innerHTML=gridLine('','口令')+order.map(k=>gridLine(k,kitNames[k])).join('');
+   find('.thCall strong').textContent=d.count;
+   find('.thCall p').textContent=d.cue;
+   slots=getSlots();solo='';update();listen()
+  });
+  function listen(){
+   stop();audioOn();
+   if(!ac){status.textContent='浏览器未开启音频，仍可对照下面的口令练习。';return}
+   if(mute)doAction('audio');
+   const epoch=serial,step=60/d.tempo/speed/d.unit,start=clock()+.115;
+   const at=i=>start+i*step;
+   active=true;playback=epoch;play.textContent='■ 停止';play.setAttribute('aria-pressed','true');
+   const strikes=solo?[solo]:order;
+   for(let i=0;i<n*4;i++){
+    if(click&&!(i%d.unit))playTone(i%n?'click':'one',at(i),.35,i);
+    for(const k of strikes){
+     const v=d.rows[k][i%n];if(v==='-')continue;
+     playTone(k,at(i),({X:.91,x:.61,o:.23}[v])*(k==='H'||k==='C'?.66:1),i)
+    }
+   }
+   let before=-1;
+   const frame=()=>{
+    if(!active||playback!==epoch)return;
+    const i=Math.floor((audible()-start)/step);
+    if(i>=n*4){stop();status.textContent='听完 4 遍了。试着自己数一遍。';return}
+    if(i>=0&&before!==i){
+     before=i;lights.forEach(el=>el.classList.remove('pulse'));lights=slots[i%n];
+     lights.forEach(el=>el.classList.add('pulse'));
+     if(i%n===0)status.textContent=(solo?kitNames[solo]+' 独奏':'合奏')+' · 第 '+(1+Math.floor(i/n))+' / 4 遍'
+    }
+    raf=requestAnimationFrame(frame)
+   };
+   status.textContent='准备试听…';frame()
+  }
+  play.onclick=()=>{if(active){stop();status.textContent='已停止 · 点播放从头听'}else listen()};
+  each('[data-part]',b=>b.onclick=()=>{solo=b.dataset.part;update();listen()});
+  act('slow').onclick=()=>{speed=speed===1?.75:1;update();if(active)listen()};
+  act('tick').onclick=()=>{click=!click;update();if(active)listen()};
+  update()
+ }
+ return {render,stop,resume}
+}
+
 let privateBeats=null,tourChart=null;
 const tourSongs=[{"id":"s01","title":"曾经的你","artist":"许巍","bpm":95,"duration":261.505,"times":[4071,10391,16713,23031,29351,35686,41999,48332,54636,60952,67249,73546,79866,86152,92447,98752,105050,111348,117708,123938,130195,136608,142945,149254,155536,161894,168215,174575,180897,187218,193555,199842,206171,212477,218762,224999,231313,237584,243897,250213,256579,262928,269248,275547,281855,288218,294505,300791,307049,313428,319742,326056,332381,338715,345003,351318,357634,363969,370284,376580,382893,389196,395507,401791,408106,414432,420751,427090,433412,439790,446075,452435,458729,465077,471377,477675,483991,490352,496684,502986,509210,515557,521921,528142,534393,540768,547079,553370,559643,565982,572274,578541,584872,591200,597522,603865,610210,616544,622897,629211,635537,641880,648205,654537,660905,667224,673503,679819,686145,692432,698767,705083,711372,717756,724057,730394,736712,742998,749310,755594,761927,768251,774556,780872,787207,793494,799819,806116,812451,818766,825109,831413,837727,844012,850308,856612,862958,869273,875590,881926,888214,894526,900856,907157,913429,919700,925950,932259,938564,944865,951181,957510,963877,970252,976576,982908,989219,995547,1001864,1008171,1014496,1020792,1027125,1033439,1039770,1046063,1052347,1058660,1065002,1071307,1077577,1083930,1090244,1096560,1102871,1109203,1115538,1121803,1128096,1134364,1140699,1147066,1153377,1159706,1166035,1172374,1178713,1185005,1191315,1197634,1203969,1210286,1216611,1222936,1229252,1235549,1241855,1248171,1254496,1260813,1267130,1273448,1279787,1286125,1292445,1298733,1305048,1311360,1317606,1323987,1330348,1336607,1342834,1349187,1355506,1361846,1368169,1374504,1380892,1387182,1393517,1399799,1406120,1412433,1418744,1425030,1431351,1437633,1443963,1450224,1456511,1462832,1469146,1475447,1481782,1488128,1494455,1500752,1507105,1513384,1519662,1526016,1532433,1538734,1545070,1551294,1557622,1563911,1570247,1576565,1582903,1589211,1595555,1601887,1608163,1614457,1620752,1627070,1633386,1639705,1646018,1652311,1658595,1664934,1671227,1677539,1683797,1690115,1696407,1702844,1709176,1715545,1721894,1728244,1734549,1740900,1747173,1753463,1759780,1766041,1772329,1778665,1784986,1791273,1797558,1803872,1810191,1816520,1822824,1829145,1835474,1841747,1847992,1854350,1860669,1866953,1873248,1879600,1885972,1892204,1898540,1904861,1911255,1917524,1923856,1930272,1936656,1942931,1949230,1955544,1961874,1968139,1974460,1980781,1987123,1993379,1999711,2005997,2012340,2018647,2024963,2031297,2037611,2043910,2050225,2056541,2062855,2069150,2075464,2081824,2088135,2094411,2100683,2107010,2113327,2119578,2125849,2132227,2138517,2144853,2151185,2157509,2163851,2170181,2176518,2182826,2189179,2195428,2201723,2208039,2214387,2220685,2227043,2233417,2239796,2246048,2252322,2258661,2265006,2271291,2277635,2283963,2290331,2296604,2302897,2309256,2315585,2321923,2328239,2334577,2340882,2347108,2353345,2359660,2365991,2372307,2378625,2384963,2391339,2397621,2403932,2410261,2416578,2422874,2429197,2435549,2441920,2448178,2454438,2460772,2467069,2473404,2479719,2486073,2492370,2498639,2504983,2511308,2517595,2523906,2530274,2536556,2542881,2549203,2555526,2561848,2568173,2574493,2580811,2587128,2593444,2599759,2606075],"sections":[84,20,212],"levels":[0,0,0,0,2,4,5,4,5,4,5,4,5,5,6,4,6,6,5,5,5,8,8,6,7,7,8,6,8,8,8,6,8,6,6,4,2,4,4,4,4,4,4,2,5,4,5,4,5,5,5,5,5,8,7,6,7,6,7,8,7,9,8,6,7,6,6,5,4,4,5,3,5,5,5,4,5,4,5,4,5,5,5,4,6,5,6,5,6,6,5,5,6,5,6,5,6,5,7,5,2,0,0],"flags":"0000000000000000000000000000000000000004f0e0ffe2f6e2bfe0f0e0ffe2f2e0bfe2b0e1ffe6f6e0bfeff0e0ffe7f0e0bfe6f0e3dfe1f4e0ffe0f0e1ffe5f6e1ffe3f6e0ffe3f0e9ffe9f1e057f4e6000006f1e19fe9f6e3bfebf0e9bfe3f2e3f7eff0e19febf2e19be1b4e1bff6f6e2bfe3b0f19be1f6e99bebf0e19fe1f4e3f9e3f0e19febb0e19676f000000004044002f0e0ffedf4e5ffe1f0e0ffe7fce5ffe1f0e1dfe1f4e4ffef000000c0f0e0ffe9f0e1ffe1f6e0ffe2f0e3ffe6f0e69fe2f0e0f5e0f2e1bfe0f4eefeeee4002feff0f19969f6e0fb63b0e1fbe1f0e19fe1b2e39fe3f0619fe3b0e19fe7f660fbe2d0e5dbe1f6e2bfe3b0e6dbe1f0e19febb0e19be3f0e1b772f00000000602eee6f0e04fe0fee06fe3ffe04fe4f6e40fe2f3e16fe1f6e0bfe6ffe07feff2e0efefffe05fe0f6e01febffe05fe0f4e019ebbfe0bde5fee03fe3ffe0d6e7f2e06fe1ffe00fe2f6e07fefffe04fe6f6641febfbe27fe3f6e0ffebf7e09fe7f2e6ebefffe11feff6e41fefffe01fe7f7e03bebbfe13fe5f2e0bfe327e2e706f00000000000000000000000","finger":"bcaa876778868677867889abcbb88597898a777787689a9aa9866678a776665667666a89a989888abeedddda9a9a878877789988aba98987668877789778875668566667666765656566776799877676566543323222322222111211122212232222322233433454333435433235446789989988989887886779a99aba78898788865787667775667666675666655555444544343334434322222222222322334333444445545445445454455565775665655547546557465575663444435566868778787777777887878868787777787786865766758867679677686586775765766555455545556467585665676666756546545345354454554443534434445445434344354343344442222323222232332222322212212111111111111111111111121111111122222212122222222222222224677865545678ba9cabb9876554566687786666443434355544554433332333332223221212111121111111112222222333434445444444434344546667787898999999788676665657767888888999999899abacbaaaaabaaba9b8ab8b9abacaadbbaba9a898887879798aaaabdadadcbccbcaa997a787768a9b8a898978887787988978988766574545565665756576665667577677666554545444444433467777575544444333433233222222233333444445555656566555544455455566667676666655b8b9bacbccdcfeffefefefeffffefefefffeeeeedfccbcbcaac9a79787885757554543323222222222233334344554444455766777888a8a9abbcbdaebfeefbfbfefeffafafddb8848465574645456d8c9baab9b9baaaabaa9ba99ab9999898a87878777776747576667757685767767585867668585","fingerAt":3,"speed":[94.9,95.1],"match":32,"median":3.6,"bytes":10497486,"sha":"d72d9bc8551f072fdae9456324f03364fd8acc2c50720382a6682d341f9ca6ba"},{"id":"s02","title":"夜空中最亮的星","artist":"逃跑计划","bpm":108,"duration":252.2533,"times":[4634,10120,15661,21305,26778,32390,38027,43684,49348,54914,60482,66044,71465,76993,82539,87989,93494,99117,104664,110251,115803,121419,126941,132454,138086,143697,149227,154781,160346,165920,171420,176944,182580,188113,193715,199243,204848,210387,215924,221532,227034,232599,238206,243776,249330,254888,260444,265981,271553,277087,282661,288181,293707,299195,304772,310327,315836,321434,326976,332500,338083,343600,349151,354676,360253,365880,371462,376993,382555,388139,393711,399302,404902,410414,415995,421476,427075,432627,438135,443720,449307,454870,460466,466003,471569,477070,482600,488133,493655,499211,504698,510370,515888,521464,526955,532521,538106,543698,549272,554789,560366,565924,571409,577054,582620,588184,593825,599394,604930,610457,616106,621600,627137,632643,638196,643723,649270,654804,660389,666023,671517,677049,682603,688215,693768,699367,704901,710493,716038,721609,727122,732718,738250,743791,749316,754872,760427,766011,771553,777174,782691,788211,793787,799413,804998,810511,816077,821630,827211,832698,838271,843896,849443,855055,860617,866218,871795,877318,882813,888346,893913,899426,904951,910537,916063,921655,927266,932763,938229,943822,949321,954897,960436,965901,971497,977015,982580,988141,993671,999319,1004807,1010342,1015965,1021476,1027030,1032599,1038128,1043671,1049206,1054741,1060326,1065883,1071510,1077024,1082713,1088258,1093818,1099382,1104898,1110451,1116066,1121580,1127086,1132653,1138111,1143617,1149190,1154719,1160347,1165858,1171416,1176957,1182568,1188119,1193707,1199355,1204843,1210517,1216077,1221582,1227128,1232661,1238224,1243761,1249319,1254895,1260472,1266091,1271617,1277178,1282796,1288370,1293944,1299486,1305085,1310620,1316195,1321701,1327253,1332791,1338334,1343906,1349474,1355032,1360525,1366100,1371661,1377196,1382746,1388271,1393839,1399420,1405028,1410509,1416061,1421652,1427238,1432775,1438310,1443882,1449486,1455015,1460583,1466155,1471697,1477220,1482739,1488323,1493873,1499450,1505050,1510560,1516106,1521645,1527207,1532750,1538301,1543852,1549392,1554916,1560548,1565986,1571588,1577166,1582707,1588279,1593836,1599405,1604944,1610499,1616109,1621627,1627172,1632728,1638293,1643895,1649394,1654920,1660557,1666067,1671670,1677073,1682594,1688203,1693739,1699280,1704870,1710441,1716001,1721551,1727119,1732700,1738258,1743800,1749399,1754940,1760508,1766051,1771663,1777273,1782746,1788348,1793899,1799430,1804954,1810495,1816010,1821585,1827118,1832690,1838267,1843837,1849345,1854910,1860503,1865994,1871580,1877123,1882710,1888288,1893870,1899459,1905048,1910610,1916182,1921743,1927328,1932883,1938438,1943982,1949570,1955036,1960574,1966081,1971614,1977150,1982682,1988243,1993885,1999450,2004988,2010580,2016086,2021758,2027299,2032787,2038337,2043873,2049383,2054959,2060535,2066099,2071664,2077214,2082799,2088346,2093905,2099491,2105028,2110659,2116155,2121679,2127229,2132778,2138287,2143878,2149377,2154982,2160523,2166096,2171639,2177173,2182710,2188273,2193844,2199468,2204988,2210518,2216094,2221653,2227176,2232720,2238246,2243796,2249336,2254859,2260426,2265975,2271510,2277029,2282577,2288085,2293671,2299276,2304865,2310518,2316136,2321731,2327296,2332881,2338426,2343916,2349392,2354885,2360314,2365893,2371430,2376977,2382524,2388060,2393624,2399180,2404680,2410249,2415849,2421411,2426970,2432537,2438094,2443721,2449201,2454733,2460330,2465895,2471452,2477040,2482606,2488177,2493735,2499298,2504846,2510402,2515967],"sections":[320,96,304],"levels":[1,1,1,1,4,3,4,3,6,4,5,3,5,5,5,3,6,5,5,4,5,6,6,6,7,7,7,6,6,7,7,7,7,8,7,7,7,7,7,6,4,4,5,4,6,4,7,4,6,6,5,4,6,5,6,4,6,6,7,7,7,7,7,6,7,7,7,7,7,8,8,8,8,7,7,7,7,6,6,5,7,7,5,6,7,7,8,7,7,8,7,7,8,8,7,8,7,8,8,7,5,2,3,3,6,5,5,2,4,4,5,2,0],"flags":"90101010911090000011101090110090b0061000111f101120361031100e001020120220101e0030000f1300603f011e106f0056f69e010e00120110101e106012fe0230101e0012802f151021bf909662ee100a900300e9110e000010e0f76501664efeec7f15f670606efe606016e440e06e62e07c2e76f0f7eeee0022ee6370e02662e07f0e77fee6e77e20e6646670e22e666073017e30ea0f4110160011100000a080061081101200200193901032ee6221101e1017900e0e000011009e10151016900f04000011000110101090b0f2261110001037800b500010911036222d004f300e00171000100010e0766600600656ee3f07ef60e10776006025e260b06662e077665e74e06e6f0066e66262e00e66e0264ef7e676774b706677606020e466e2224e73e6f00ff630e01446e0e02ee6e07e0ffe40e00fe2f0e00ef6e0e60eeee6ff0ffee0e06ee270e26e7660420e66ec7607eef664677621601ee760606666e0d0077660f5eeef1170e66672606666e2f64fe6fce64676005007e67022267ee3326e7fe0e00fee6061101020000000100f0000100e0011100b0000906a2200100f0006800f05013019000200b00001f62c0101200002000000000000000000","finger":"5365434545a797553454556445545554555546455446545555a98797dd7a99899779885a887a7778777969877848b667965989aed889979b97ab76aa76aa57a8789979896889799979988b88af9bb887aa88b987b888b979b889b889b99aba9ab9aabcf98a978a77896689578948884876466756764676557655876dd89cb78a978ba69ba69b96ac76aa67aa68bb69aa6afcbdfc9aab8aaa7a9a7a897988777856885778679c9978769dfa8ea7cb79ca98aa97b988b986a887a787a977b997aa9597a679a7c888a6877658655655465566656654765469cbc6778bba887687868776877876787767775554458dad74996568c7bb87cb78cb68c969b968b858b968a977b957c938b837b639ba8bea5cd76bb57c957c939b839b64fc87a878b868b68eb87aa5789489848885987699679859b8a8896788768ec9bb88cb78c978ba78b999a99ab998ca97c9aa88a979a969ba5ff96ce76dc57da38b939b759966a97be878a949b67bb9689679957885887588558757745854653574456426d879955a947a758975aa768878987887976aa77ba69a968a7ed67ac75bb77ba66a966a966875586566445644564457feb9677766665655564556445534569887477657655745897665565455456535653565377448724674376344634453769713554354346535554644564356335734479a8757a6787777957776787789869877876776677577faba979a77997898778679876775577457835656535753577865aa56a73697489648854884596458647855874476458ac8b755653565467546756775654355344434345988777bbb86776678767757676766666557576466457534744669fb69c669c67ab67aa689b779a689a7","fingerAt":3,"speed":[107.8,108.2],"match":30,"median":7.1,"bytes":10127830,"sha":"d0ec0b1d13ebc97ca8c8b24dd22c0292e08d1720c2407b0328502a43d956bdfa"},{"id":"s03","title":"蓝莲花","artist":"许巍","bpm":90,"duration":270.5241,"times":[6600,13268,19980,26624,33256,39968,46636,53313,59955,66652,73317,80043,86680,93331,99966,106600,113272,119898,126582,133277,139943,146591,153274,159944,166621,173272,180060,186605,193315,199979,206679,213352,220042,226702,233388,240027,246701,253358,260027,266676,273384,280053,286738,293395,300083,306696,313413,320097,326798,333440,340105,346774,353438,360042,366682,373308,379946,386615,393297,399943,406618,413272,419927,426561,433235,439923,446585,453281,459947,466661,473368,480049,486732,493389,500039,506696,513379,520015,526692,533357,540023,546690,553357,560023,566690,573357,580031,586699,593346,600058,606698,613339,619926,626660,633321,639984,646648,653312,659994,666600,673319,679945,686554,693296,699935,706574,713271,719942,726677,733317,739999,746670,753324,760012,766692,773400,780078,786727,793355,800039,806743,813355,820007,826668,833330,839949,846578,853267,859936,866618,873255,879972,886686,893460,900102,906751,913403,920092,926786,933474,940103,946778,953432,960095,966748,973392,980084,986711,993394,1000056,1006725,1013332,1020022,1026693,1033345,1039979,1046632,1053303,1059958,1066650,1073278,1079964,1086631,1093298,1099949,1106632,1113335,1120000,1126671,1133352,1140023,1146704,1153373,1160023,1166706,1173376,1180052,1186708,1193366,1200048,1206696,1213373,1220025,1226747,1233376,1240052,1246739,1253383,1260025,1266691,1273294,1279915,1286556,1293202,1299866,1306529,1313156,1319967,1326671,1333343,1340028,1346700,1353428,1360061,1366741,1373412,1380081,1386766,1393393,1400065,1406740,1413378,1420039,1426697,1433349,1440002,1446636,1453348,1459978,1466659,1473307,1479982,1486636,1493327,1499923,1506596,1513288,1519860,1526536,1533279,1539949,1546669,1553276,1559998,1566630,1573381,1579963,1586630,1593296,1599971,1606626,1613279,1619928,1626585,1633240,1639924,1646606,1653258,1659927,1666654,1673242,1679945,1686594,1693298,1699929,1706617,1713207,1719990,1726686,1733353,1740059,1746737,1753417,1760100,1766735,1773370,1779970,1786703,1793416,1800052,1806741,1813420,1820116,1826763,1833436,1840032,1846715,1853357,1860040,1866694,1873359,1879941,1886637,1893373,1900114,1906725,1913397,1920068,1926762,1933430,1940117,1946755,1953465,1960043,1966657,1973394,1980071,1986698,1993380,2000025,2006736,2013347,2020023,2026699,2033405,2040023,2046690,2053357,2060033,2066671,2073347,2080023,2086674,2093375,2100023,2106756,2113364,2120042,2126690,2133357,2140059,2146652,2153328,2160023,2166698,2173371,2180013,2186701,2193328,2199963,2206596,2213270,2219974,2226575,2233274,2239964,2246651,2253332,2259989,2266694,2273419,2280085,2286750,2293432,2300120,2306769,2313455,2320103,2326762,2333436,2340093,2346777,2353451,2360087,2366750,2373439,2380052,2386724,2393325,2399979,2406668,2413266,2419919,2426545,2433217,2439819,2446513,2453188,2459862,2466532,2473201,2479881,2486553,2493251,2499902,2506533,2513239,2519902,2526587,2533341,2539985,2546710,2553374,2559995,2566734,2573341,2579986,2586684,2593337,2600004,2606671,2613325,2620001,2626661,2633321,2639980,2646633,2653294,2659947,2666609,2673274,2679943,2686616,2693289,2699959],"sections":[100,4,164],"levels":[3,5,6,5,6,5,6,5,6,6,6,6,6,6,6,5,7,6,7,6,7,6,8,7,3,6,6,6,6,7,6,6,5,5,6,7,6,7,6,7,7,7,7,7,6,7,6,7,6,7,6,7,6,7,6,7,6,8,7,8,6,7,7,8,8,5,8,7,7,7,8,7,7,6,7,7,7,7,7,7,7,7,7,6,7,7,8,7,7,7,8,7,7,7,8,7,8,3,0,0,0],"flags":"00800009f0600be0f0e06be070e00be174e00fe0f0e00be0f0e01fe1f0e00be1f4e00fe1f0e00fe0f0e02fe0f0e00fe1f0e02fe1f0e00fe0f0e46fe1f0e00fe9f0e00fe060602b6070e26de270e00fe172e00fe370e00de6f0e00fe0f00000000000f6f6f6fff0e05fe0f6e66fe4f4e02fe0f0e6efe0f0e23fe0f2e66fe2f0e00fe0f00003fffb07f0e01fe076e26ff6f0e01fe076e26f66f0e01fe4f4e26fe6f0e00ff7f6e00fe190e01fe376e02fe2d0e00fe076e01fe0f0e01fe0f2e46fe054e097fff2600fe0b4e00fe366e00fe1f4e00fe3f6e00fe0f0e01fe0f0e64ff1f4e00fe3f2e01f69f0e03de076e26fe574e00fe174e03fe770e00fe672e00ff6f00000000011feefe01ff0e10fe0f7e6efe6f0e00fe0fee6efe1f0e01fe0f6e6efe6f0e01fe7f2e6e7e6f0e00fe9e6e76fe7f0e00fe066e66fe3f0e00fe0f6e66ff6f2e02feff6e66fe6f0e00de066ef6fe7d0e01fe172e6ffe7f0e00fe0f2e6efe670e19fe6f2e7efe6f0e00fe26eee6fe6f0e03fe176ee6fe3f0e00fe0f6e6ffeee00000000000000000000000000000000000","finger":"ce68a66568b55c484474b65a6944a6ca9684374c577475696956946768758779487489999556687b9b9276995b8784579768973648947776586a948966669955489555b84569845797349753398543a742297336972277523873328532276425863257632765328743354443344453445434453344542335333343685cfce6798a896e655f74288b55bdb45cb7289564ac8636b7437b83498846b8846b8636c8447b8247a82568fa9b895948443784437644488447764657436747557534365525644375542744437462364534655355545a65536263364424662257624678357664696646684368565588245673476723655247734253443aff6a8eb7a7598b48888d5243b985243fd63438b853458a4537d86647ba8645bbb6435b874349775257cc8836b853359365335bb7756c84365a872825899798c88456c984532b76435ba94427db4334c983348b953cbf955469db4643cc4797a8c7694bc65c87c746967d57795b868976a43885764785773486864757976876696578a868868b877a5bb89768aa76a798777a8aa89a6b7675e5b8a995a6576e898b8a4a7345a577dacbc88859969ba97aa8557678778bb8988a78865877744675645555557879666668667566656556556556569f98665fc45cb78ba7696a6659978856b9a999cba8889fbfcca8d87888e9b9baccb9987c98898bab787898a687aa9999ac987689857767b577787989877c697799b777a9b6997ab8987b794754c7b57a96878798b6767ba879a9b9986a5ad877ab8989c798767b88879a7aa88aab978688676877867888665859885878f796958d66b96649986a9834b75489557a9349945987477745b744a74497636a736b557b56487747","fingerAt":4,"speed":[89.9,90.1],"match":31,"median":3.4,"bytes":10847647,"sha":"f31611140551affb38864fa82a11e767769c3dc0740e4a8564522d892e5b5f02"},{"id":"s04","title":"倔强","artist":"五月天","bpm":78,"duration":261.6184,"times":[16758,24467,32177,39882,47634,55347,63054,70750,78437,86129,93813,101510,109211,116885,124583,132283,139976,147669,155376,163035,170765,178373,186109,193776,201534,209208,216886,224592,232294,239958,247669,255305,263054,270736,278435,286127,293817,301498,309187,316861,324572,332264,339963,347647,355337,363017,370678,378368,386090,393786,401490,409188,416884,424579,432262,439980,447715,455383,463091,470773,478474,486155,493846,501505,509229,516913,524626,532302,540024,547699,555391,563094,570805,578478,586156,593851,601551,609222,616956,624594,632305,639949,647687,655368,663084,670748,678440,686112,693814,701515,709189,716900,724609,732292,739970,747652,755379,763116,770791,778472,786170,793863,801559,809253,816939,824582,832302,839997,847713,855366,862997,870742,878410,886104,893838,901515,909208,916863,924593,932287,940009,947686,955394,963073,970798,978464,986146,993762,1001461,1009141,1016823,1024505,1032189,1039883,1047655,1055335,1063027,1070723,1078421,1086066,1093788,1101510,1109258,1116871,1124610,1132287,1139990,1147641,1155342,1163030,1170711,1178399,1186049,1193773,1201441,1209105,1216866,1224488,1232160,1239843,1247565,1255278,1262974,1270648,1278343,1286013,1293769,1301403,1309197,1316896,1324607,1332261,1339984,1347668,1355394,1363035,1370783,1378455,1386107,1393773,1401541,1409175,1416860,1424520,1432312,1439992,1447697,1455387,1463157,1470771,1478478,1486133,1493901,1501564,1509256,1516923,1524649,1532330,1539992,1547665,1555376,1563099,1570783,1578479,1586206,1593885,1601568,1609252,1616980,1624633,1632322,1640017,1647747,1655408,1663092,1670745,1678510,1686171,1693839,1701531,1709223,1716935,1724627,1732272,1740054,1747742,1755441,1763143,1770875,1778543,1786205,1793930,1801641,1809298,1816979,1824653,1832349,1840029,1847735,1855434,1863106,1870822,1878480,1886153,1893825,1901498,1909269,1916948,1924605,1932292,1939984,1947664,1955274,1963019,1970705,1978386,1986158,1993803,2001493,2009181,2016923,2024612,2032228,2040009,2047747,2055442,2063054,2070735,2078472,2086153,2093849,2101499,2109249,2116925,2124642,2132302,2140025,2147709,2155392,2163095,2170779,2178501,2186180,2193960,2201580,2209280,2216943,2224628,2232306,2240017,2247708,2255382,2263095,2270788,2278444,2286200,2293892,2301579,2309276,2316960,2324686,2332341,2340016,2347731,2355441,2363152,2370796,2378467,2386209,2393886,2401574,2409233,2416942,2424633,2432293,2440002,2447735,2455405,2463029,2470665,2478351,2486038,2493727,2501405,2509116,2516817,2524532,2532250,2539981,2547690,2555405,2563112,2570811,2578518,2586229,2593949,2601646],"sections":[152,8,260],"levels":[1,1,0,0,2,2,2,3,5,5,3,3,5,3,3,3,3,3,3,3,4,6,6,5,5,7,7,7,7,7,7,7,7,8,7,6,6,7,6,6,5,6,6,6,6,6,7,7,7,7,8,7,7,8,8,8,7,7,7,6,6,7,3,7,7,7,8,8,7,7,7,7,8,7,7,7,8,7,7,7,4,2,1,0],"flags":"0000000000000000ffe40fe4ffe40fe4f5e66be6f3e643e0ffe46be6ffe629f6f5e767e6ffe421f4e4e566e7f6e664e6f5e40de4efe609e0d7e609e4d5ee6fe0f9eee9e2ffe209e77fe62be0dfee2be0ffe433e375f061e0f6e0b1e4e06006e0e6e6e46ef1660b60ef600be2b9662b60bbe27b60b1360b62f3e60b62fb666f60ffe22766d16009619be62be073e02be1bb603be0f960097efbee29ef7fe609eabfe62fe1f9e9a9e4ffe10debffe609e1bfe72b6fffe2fbf7f9e631e4fb6669f079660f66fbe6ef66e9622f60ff6007e6bb622b60b9e26666f3660122ff660be0af620f60ff726673f7700676ffe00160212001e0fbe07166020e0200f7600f62b3660322f001f22b73660360f3ee0be2f36667667f722b63f16f0160fb716766f3630b62f3e20b62f3660b66b9606f62fbe00f20f3620764f3621763ff60666270000000000000000000000000000000","finger":"55455444456466554545464553533354544656655536635846455448558567569578677975787667687587565765865965b64755c57d88b6967b68a78977978b6ba5787b86b98987ac7b898a99aa788a6798aa8989799aa886899b88a98eb6ca8d68987956969ba867c87d68d7b79a86e96967a76877886a57a55667a867867b8877898787778ca6765aa6a667566756697979868989b767b7989b88885a8769cb796a866d7877ba8768ba8fa8979f76f9da8cfa87ffb97bbacfca9a8fb7b9ae58f7899dd8dd9c99fa7fbda698caa6dcc899c798abd99d69d8cafecaa9da88caab78a57d978b6a699a687c777887779775a786679746576448464556454453543553233533332423332333222221111111111111111111111111111010001000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000798cb9a9b778b9d98f97fb47a5249966fb26c82466224224525323332222222123212211111110000111101011110110345b9588b568b9da8f97fb47a514a967fb27c825662242245255332222222221232121100111010000100000001101008cbccccbecac99a9aa79766766545655544434353334323323333333222322222222211111111111111111111101111113222233232221222111111111101111101111100110001000998c9ab7766796b68a58c56542235656a626742443232224545332222222111112111111110011001101000000000101999aaa98997866556545444343323332322222222212111348c45a6b476e8e7cf5bf7599316a85bf829b626751432253354333222","fingerAt":5,"speed":[77.9,78.0],"match":32,"median":5.6,"bytes":10524214,"sha":"00781f254cd4651db701e41144894ea6e3eb09b4266b4c266e7719f277386a5a"},{"id":"s05","title":"没有理想的人不伤心","artist":"新裤子乐队","bpm":130,"duration":341.0533,"times":[1950,6613,11242,15885,20531,25166,29759,34369,38992,43579,48208,52803,57393,62013,66625,71235,75828,80458,85048,89666,94277,98910,103540,108149,112790,117421,122046,126693,131322,135938,140566,145184,149778,154393,159002,163617,168224,172839,177463,182085,186715,191350,195976,200630,205248,209884,214504,219128,223760,228323,232890,237467,242050,246666,251273,255878,260502,265117,269733,274345,278969,283595,288228,292833,297460,301975,306691,311331,315861,320563,325138,329744,334348,338926,343522,348185,352818,357438,362048,366669,371284,375903,380515,385136,389786,394372,398978,403584,408199,412819,417425,422063,426689,431310,435935,440557,445177,449691,454409,459022,463637,468249,472875,477462,482063,486604,491316,495873,500478,505136,509746,514366,518974,523614,528225,532831,537450,542077,546701,551268,555951,560566,565150,569759,574381,578990,583612,588231,592830,597464,602076,606696,611332,615930,620545,625148,629816,634365,638989,643599,648212,652830,657445,662035,666637,671276,675888,680502,685152,689742,694366,698980,703554,708222,712832,717454,722060,726685,731290,735895,740423,745130,749706,754335,758925,763571,768187,772807,777391,782031,786671,791311,795922,800539,805155,809778,814384,818999,823593,828196,832808,837445,842075,846675,851253,855912,860522,865146,869752,874368,878988,883609,888174,892825,897490,902017,906648,911261,915876,920510,925078,929709,934310,938943,943563,948173,952786,957344,962002,966622,971231,975822,980425,985039,989634,994226,998846,1003463,1008064,1012685,1017303,1021933,1026557,1031126,1035825,1040456,1045089,1049726,1054255,1058948,1063566,1068160,1072773,1077384,1082011,1086578,1091242,1095855,1100488,1105096,1109654,1114318,1118910,1123465,1128143,1132737,1137350,1141917,1146549,1151158,1155800,1160412,1165080,1169691,1174318,1178865,1183520,1188163,1192786,1197400,1202017,1206634,1211252,1215883,1220463,1225117,1229695,1234305,1238934,1243549,1248124,1252737,1257337,1261965,1266549,1271123,1275721,1280361,1284962,1289542,1294221,1298868,1303471,1308100,1312784,1317360,1322023,1326660,1331269,1335895,1340538,1345106,1349729,1354313,1358898,1363514,1368187,1372805,1377423,1382032,1386655,1391271,1395848,1400519,1405113,1409733,1414335,1418913,1423521,1428143,1432775,1437370,1441992,1446587,1451192,1455826,1460451,1465057,1469673,1474336,1478920,1483513,1488122,1492748,1497384,1502029,1506627,1511236,1515853,1520491,1525063,1529729,1534349,1538995,1543630,1548216,1552811,1557416,1562040,1566637,1571261,1575867,1580520,1585093,1589732,1594348,1598972,1603578,1608194,1612818,1617415,1622048,1626632,1631255,1635861,1640468,1645084,1649698,1654308,1658936,1663520,1668157,1672786,1677384,1682008,1686618,1691241,1695796,1700426,1705026,1709624,1714276,1718911,1723526,1728144,1732774,1737381,1742023,1746646,1751251,1755866,1760485,1765105,1769707,1774317,1778974,1783602,1788243,1792801,1797444,1802083,1806675,1811272,1815950,1820503,1825095,1829767,1834362,1838997,1843590,1848213,1852829,1857466,1862060,1866693,1871287,1875914,1880529,1885145,1889777,1894362,1898966,1903560,1908190,1912840,1917409,1922026,1926657,1931278,1935856,1940551,1945149,1949769,1954381,1958978,1963611,1968203,1972829,1977442,1982085,1986673,1991259,1995889,2000491,2005076,2009695,2014297,2018922,2023517,2028155,2032769,2037388,2042016,2046638,2051264,2055876,2060497,2065126,2069713,2074346,2079043,2083553,2088181,2092756,2097439,2102001,2106631,2111230,2115884,2120490,2125104,2129679,2134308,2138944,2143513,2148100,2152696,2157276,2161915,2166520,2171138,2175740,2180368,2185081,2189698,2194306,2198940,2203547,2208171,2212785,2217407,2222000,2226612,2231201,2235847,2240442,2245067,2249666,2254252,2258926,2263536,2268128,2272785,2277403,2282019,2286673,2291260,2295866,2300504,2305097,2309684,2314290,2318962,2323534,2328174,2332807,2337413,2342027,2346632,2351236,2355832,2360459,2365074,2369707,2374319,2378945,2383600,2388205,2392807,2397424,2402039,2406696,2411216,2415863,2420497,2425177,2429670,2434346,2438963,2443579,2448216,2452821,2457428,2462052,2466673,2471272,2475890,2480552,2485129,2489733,2494338,2498949,2503562,2508213,2512790,2517443,2522058,2526665,2531261,2535877,2540519,2545104,2549727,2554381,2558951,2563587,2568193,2572816,2577433,2582029,2586620,2591240,2595841,2600425,2605041,2609679,2614305,2618948,2623558,2628209,2632787,2637427,2642058,2646707,2651293,2655923,2660499,2665195,2669752,2674319,2678961,2683558,2688193,2692809,2697443,2702040,2706664,2711263,2715884,2720468,2725108,2729710,2734332,2738926,2743521,2748150,2752753,2757379,2761978,2766633,2771259,2775885,2780528,2785097,2789712,2794309,2798934,2803577,2808183,2812789,2817389,2821991,2826624,2831257,2835862,2840456,2845076,2849703,2854341,2858944,2863587,2868185,2872820,2877444,2882038,2886658,2891257,2895848,2900428,2905056,2909619,2914223,2918865,2923527,2928134,2932735,2937372,2941973,2946611,2951229,2955805,2960480,2965078,2969657,2974302,2978939,2983556,2988182,2992789,2997405,3002029,3006635,3011251,3015866,3020463,3025098,3029706,3034341,3038967,3043557,3048212,3052809,3057425,3062034,3066656,3071262,3075897,3080501,3085122,3089736,3094367,3098987,3103573,3108158,3112729,3117348,3121961,3126588,3131218,3135831,3140510,3145131,3149740,3154347,3158963,3163578,3168194,3172792,3177422,3182045,3186657,3191236,3195850,3200433,3205075,3209673,3214311,3218957,3223570,3228155,3232782,3237418,3242036,3246653,3251270,3255882,3260500,3265120,3269738,3274356,3278959,3283589,3288200,3292818,3297417,3302019,3306614,3311277,3315858,3320483,3325096,3329717,3334324,3338943,3343557,3348171,3352782,3357381,3361996,3366604,3371214,3375827,3380442,3385057,3389672,3394288,3398903],"sections":[640,300,448],"levels":[0,0,0,1,0,0,0,1,2,1,2,1,2,1,1,1,3,3,3,3,3,3,3,2,3,3,3,3,3,3,4,3,5,3,5,4,5,4,5,4,5,4,6,4,5,4,6,5,5,4,7,5,6,6,7,4,5,4,6,4,6,5,7,6,6,4,7,5,7,5,7,8,7,7,7,7,7,7,8,8,7,8,7,7,7,8,8,7,7,4,6,4,5,3,6,4,5,5,6,6,6,6,6,6,6,5,6,5,6,6,7,5,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,8,8,7,6,7,8,8,7,8,7,7,7,7,7,8,7,8,7,8,7,7,8,7,8,7,7,7,7,7,7,7,7,8,6,7,6,7,7,8,7,8,6,7,6,7,7,7,7,7,5,4,5,3,1,1,0,0],"flags":"e0070020600600600000000000000000200200200002002160060060600712716000000000000220600000000006016020000000402300006000010000020020e2b266e3af3e66e683f2f0e20602002220000000000200b2f0020027000e00e02093200223360262e00602e0e20e02e260020220002e00b0206e0262f06e0262f60622e0622e00e0f0660062602000e6f0220620ee0e002030262066220e0e22f2666ee2e6662062f0ee00606600202ef22220e0e20600e0b00e06e0e0622062f0050000006002f0e00f00e0002002e0e40e0000006006e4e04e00e0000406f6e00e25e0e6262222e02e00f06e2e00f6e00e00e0666202f2e02e22e1220606f6e22e02e0e22e02e6e26e62e2e00603f0ee0e00f06e0200f2e00e20e0667677ff74fe1de3f6fe1767f6f65b6bf4fe9bff343e176b165e3febf0b69f61f1debfff52f61de5f0fe976f76b69fe1f0f69ffff4fe5fef72761debf036bfedf07efffff006000000000000e00e00f100002fe0f40e000000000000e04f00e000040df2e22f61e32e063260e00e30ef6206006ee00e0262620602e2e02e20e620226feee22e22f2e66e0262e00e10e2e61600e2f01e62e0e02e0262e06f22e2e0e06606f07e1f65f0fe132b72d6996bf0febbfaf63e17eff6f61febf4361fe3f1febffb52b61f6bf0de1b6ff2b6f979d0f619fb363e1f6bf25e3feff0563fe5f3f6ffedf02f026bf02d4ed6f06f57eff05f6bfff0470663704d4666701d22e1f0e765f7f02f06fbf44f656f605f26fff07f07fff00706e2f04f4677f02f04e1f27f4bfff0d61967f0fe9feff6fe9b7bf4f69ddfd63e556f70feffebf0761febf0d6bffff0b61969f4fe1f6ff2bedf6bf0fe1d9f30761fe3f2f6bfeff2b61f6170feffff60f79feff0fe3fe7f0b69fe3f0febfe1703615e1f0fe77e7f2be1563f4f63dbf70be9bf1f0f63f6bf0d61f6bf0f7ffedf0461761505e3fe570363fe371f6d567f000000000000000000000000000000000000000000000000000000000000000","finger":"549acc88769669556576853657887456496664646657446457668877757cdab5546797466469565664676466357654754574466348656bb7a798cfcfefefea8fbefeb986676665ad98975779868956686876567695a86898667555897554764666455766547664346545784654535656698778a99fb9fcbebb87a9b7aa78a799b86a8878a77967777897598476bb7baa887586bb9897868b4678945776787865676657a334765976835886575455bb96735756675654456764345445435652344455435644567a96b89bca6aebbfb76ae89c879c79da9a9777fa89a76b9a8ac85987a88a69979a58678497556a45a7455955a6567449646665595466557656755869665488564646746667464486555645745566554475663545867978968a7aebace688b47a866c787a698865a8998586986887985879ab8958a99787ab73778875668677657955577575468756733766576557745588889898a8b9968a98989867777a8a795779889376a677875787667659899788886a9876687687676677679676466688555556676564455866784797d888569aab754548a876766796766666765665795655755777957ba99ba888bacbbb86699cca8977b99ca88778a9aa9887799a9a887777988c98b78758a8b745478a88655679966457768555659757345889646758cac85658ba665998da87479b8975448ab455565a884555866884577876686acddfc7caccfbae6d9deb9a7a8cddb7799cc9b7a78996b9a6a6979b5ab5987657b878977c687487686879768846666668657446545463579eca7bdafcbbddcb9dbaab99c8baaac7aa9a979a7997987796687787888aa97968da957b8b878a98769876657764566544456534","fingerAt":3,"speed":[129.8,130.2],"match":32,"median":2.3,"bytes":13676702,"sha":"2b2a5d4e031678064829a82559bad807fee325d374f9d15fc2960e63e088b289"},{"id":"s06","title":"杀死那个石家庄人","artist":"万能青年旅店","bpm":93,"duration":344.2533,"times":[18499,24931,31402,37807,44271,50724,57169,63660,70131,76564,83016,89468,95957,102371,108822,115272,121665,128160,134588,141007,147501,153912,160364,166848,173314,179781,186218,192673,199162,205594,212053,218483,224931,231368,237815,244253,250712,257148,263619,270049,276558,282999,289464,295945,302391,308847,315305,321768,328226,334718,341161,347577,354046,360500,366979,373416,379869,386284,392774,399227,405700,412124,418606,425060,431552,437996,444427,450874,457308,463761,470228,476656,483102,489502,495982,502468,508976,515392,521846,528277,534773,541232,547611,554083,560536,566953,573410,579878,586334,592749,599218,605693,612146,618608,625068,631502,637950,644405,650828,657273,663783,670174,676609,683041,689499,695972,702435,708905,715379,721824,728296,734691,741165,747629,754059,760466,767015,773451,779941,786389,792839,799280,805756,812181,818619,825045,831511,837913,844382,850823,857258,863694,870137,876578,883034,889476,895942,902392,908857,915325,921788,928219,934672,941076,947546,953982,960432,966824,973328,979766,986222,992677,999136,1005637,1012064,1018557,1025056,1031457,1037936,1044389,1050839,1057315,1063771,1070250,1076693,1083124,1089606,1096029,1102474,1108907,1115372,1121834,1128242,1134694,1141162,1147594,1154045,1160502,1166948,1173436,1179871,1186273,1192795,1199247,1205710,1212154,1218617,1225081,1231522,1237883,1244370,1250778,1257234,1263679,1270163,1276643,1283126,1289505,1296045,1302480,1308906,1315342,1321828,1328271,1334675,1341180,1347612,1354007,1360476,1366937,1373415,1379891,1386375,1392785,1399245,1405699,1412136,1418607,1425033,1431547,1437956,1444477,1450901,1457296,1463743,1470205,1476618,1483115,1489509,1496005,1502419,1508856,1515319,1521779,1528223,1534667,1541130,1547592,1554025,1560503,1566966,1573470,1579848,1586288,1592719,1599187,1605638,1612094,1618540,1624992,1631424,1637895,1644337,1650798,1657231,1663713,1670208,1676602,1683033,1689473,1695942,1702392,1708844,1715303,1721741,1728213,1734667,1741101,1747600,1754013,1760473,1766923,1773363,1779812,1786261,1792682,1799161,1805598,1812065,1818521,1824969,1831418,1837870,1844322,1850777,1857204,1863697,1870166,1876604,1883065,1889508,1895959,1902411,1908876,1915305,1921766,1928217,1934669,1941131,1947574,1954028,1960519,1966944,1973390,1979846,1986296,1992741,1999151,2005600,2012066,2018520,2024962,2031423,2037871,2044337,2050780,2057234,2063665,2070141,2076592,2083056,2089508,2095978,2102420,2108863,2115306,2121766,2128217,2134669,2141149,2147579,2154014,2160475,2166927,2173379,2179830,2186263,2192734,2199176,2205627,2212098,2218540,2224992,2231453,2237869,2244347,2250817,2257261,2263696,2270149,2276611,2283090,2289530,2295962,2302412,2308855,2315333,2321765,2328215,2334655,2341095,2347554,2354005,2360465,2366907,2373359,2379810,2386253,2392704,2399165,2405617,2412068,2418520,2424972,2431414,2437875,2444326,2450778,2457229,2463662,2470131,2476573,2483025,2489488,2495952,2502407,2508851,2515332,2521728,2528217,2534669,2541122,2547584,2554047,2560491,2566936,2573397,2579829,2586298,2592736,2599184,2605623,2612084,2618536,2624980,2631424,2637904,2644337,2650798,2657250,2663720,2670186,2676586,2683037,2689508,2695951,2702420,2708816,2715314,2721766,2728227,2734669,2741121,2747572,2754024,2760475,2766936,2773379,2779821,2786263,2792734,2799177,2805656,2812089,2818542,2824996,2831450,2837913,2844375,2850818,2857288,2863721,2870172,2876624,2883072,2889502,2895962,2902412,2908863,2915329,2921766,2928199,2934669,2941121,2947572,2954024,2960494,2966927,2973359,2979820,2986280,2992717,2999176,3005635,3012088,3018530,3024992,3031443,3037895,3044365,3050798,3057250,3063701,3070153,3076614,3083056,3089508,3095961,3102439,3108889,3115344,3121778,3128251,3134697,3141141,3147592,3154046,3160472,3166939,3173386,3179815,3186255,3192735,3199171,3205597,3212086,3218530,3224991,3231443,3237855,3244347,3250781,3257222,3263666,3270134,3276567,3282983,3289467,3295951,3302389,3308878,3315297,3321743,3328181,3334629,3341067,3347497,3353949,3360394,3366835,3373279,3379737,3386198,3392662,3399126,3405588,3412044,3418498,3424951],"sections":[348,228,444],"levels":[1,1,1,1,1,1,1,1,1,2,1,1,1,1,1,1,1,2,1,1,1,1,1,1,1,2,1,2,2,2,1,2,1,2,2,2,3,2,2,1,1,2,1,2,1,2,1,1,2,3,2,2,3,3,2,2,3,3,3,3,3,3,3,3,3,3,4,3,4,3,3,3,5,7,4,6,7,6,5,7,8,7,8,7,8,7,8,7,8,5,6,5,6,5,6,6,7,7,7,7,8,7,7,7,7,8,8,8,8,8,8,7,8,7,7,7,7,7,7,7,8,6,7,7,7,6,7,6,5,3,4,1],"flags":"7fe6e13e07236f6e2ee2fefeffe66e27e7e2fe2ee3e6ef3ff67e7e26e7fe7e77e26e26eef06122e260010233e063206020202166b06000e2106160e2306002601000000200f000600020200610630e30002006100063260e006006110061002b0000610e10e1a0000001210ef0e0203f000161ee106ef00200000102b06000000060060060e1006000616100002100210061001000210121010020001000002060610010006fbe2b00000e10000070680000210210690ee00000000010290f000000000610f0f0000000210fa0e080eb000101e2102fef0f00000168702f00600000effef060fe4ff0c0fefef4f0ffcff0c4fffef0f0fe4ff0e0fffff0f0fecff040f2fcf0e6b06ef6e7fffff0e090eef0e5fffff0e2f2e2f4ebfffef0e0f2eef9f2fffeb660f66cf069f7fff0e0f0e6f049d9fff6e4f460f249fffef0ecf0e0f7ff5dfff363bff7ebee6ffff162b9e7e26662e1b3f2bbf76f6e26eef1e399ffe26fb6e77be6fbe3ffe6e0e0fbe7fbe6ffe6e4e6ffe6f9e2ffe7f0e6ffe6fbeef6f6fff6efe6ffe6b5e4fe0ff9e4ffe6b5e2e2efdde6ffe777e4ff6ff9e4dfe6e177b73bf960ff6751e0be1ff9e0dfe7f1f26266f9e4ffe69370bf0bf9f09be77b1797f3f1666fe7f7e0ffe6ff644fe6e3f7bff6dfe06fe7f3e6f7e6b9e64be7ffff6f67b3644fe6776677e7b96609e7e7f3fef65de66be2ffe47fe6ff66562602040000400000000000000000000000","finger":"534333354533335367b7dfe9f8ef7ff8f7df6cb8c57a7b69c7d7ad6ab4a96979988588595694885b5585963956727638556ba79cbe977773579698ae987785456345ab9579785343238a75779a434333775557a854355555998d9b976a7746765587a458673645446695575764343456654567644434233343534344342332424564577ae8ffbebbe8cb9ad8c9ca6a876455676895c78a587484464763935746547348456274463232223369664687775457767435876443567643346763333566323356632345653234455333444322233466abaca9e97c9ab78b85887a76a868869858758758758757746746646746646635645635644644643543774436878978a578969358a49346b56454a5547595547475646555756554665464664366463377344457bc869466a469548846654954476667365737664675565359446637724653663465346555543259f6af7dc7bd8ab7cd67b79b79b77b87b77a76b85a65b84873b937849837848826847939537849546d79457c69465b586759687557497546588446587437567338646347645355632564333553334553445855ac67664a664866674568365646645643564364346335426432543452344243424323432342588fdf98cfeb59cfa46ccb76acc758bba54ac9748ab845a9a546ba6469a8447a86269a63489842699637eae956f97998da47c8ba55bb7985bb26a99b43ba68659b4677683286335335323432212422122116bdff8eb99bc6cd49b969b4ac75ab58b47ca58b57b76ba57b67a848c67a65a947b659748b56a6488539956a887b78775aa578659b48556a6665468667545a46434785642467465346665323675433374556428eb68957c847947b75","fingerAt":5,"speed":[92.9,93.1],"match":32,"median":2.3,"bytes":13808035,"sha":"3c5c7b9a66738e4c10b34e7e9c222eeafa18c7e8ad0ff716fc3fd9e1ad609304"},{"id":"s07","title":"南山南","artist":"马頔","bpm":65,"duration":324.1796,"times":[5450,14629,23949,33142,42354,51612,60835,70065,79296,88515,97753,107017,116187,125437,134638,143852,153085,162300,171544,180791,190005,199236,208491,217701,226928,236139,245427,254638,263832,273045,282320,291504,300685,309968,319055,328315,337579,346789,356120,365245,374462,383719,392917,402161,411395,420698,429958,439186,448461,457637,466885,476134,485334,494545,503785,513044,522243,531542,540707,550009,559233,568455,577722,586865,596141,605372,614603,623836,633088,642313,651543,660756,670005,679249,688486,697737,706912,716164,725387,734620,743871,753111,762314,771571,780832,790021,799254,808482,817700,826916,836154,845357,854583,863822,873075,882285,891497,900688,909929,919109,928291,937572,946798,956030,965269,974491,983791,993043,1002337,1011557,1020769,1029978,1039223,1048430,1057657,1066905,1076104,1085335,1094575,1103791,1113021,1122272,1131494,1140763,1149947,1159196,1168427,1177657,1186868,1196115,1205332,1214573,1223776,1233004,1242234,1251483,1260695,1269925,1279147,1288381,1297618,1306865,1316180,1325304,1334564,1343767,1352959,1362284,1371501,1380741,1389942,1399196,1408409,1417653,1426869,1436099,1445339,1454523,1463791,1473018,1482261,1491478,1500725,1509932,1519122,1528331,1537598,1546837,1556041,1565298,1574523,1583756,1592983,1602226,1611442,1620713,1629964,1639178,1648420,1657653,1666889,1676074,1685352,1694623,1703822,1713031,1722294,1731492,1740743,1749985,1759224,1768441,1777733,1786948,1796190,1805421,1814650,1823859,1833091,1842363,1851522,1860723,1869977,1879220,1888419,1897666,1906895,1916139,1925384,1934609,1943862,1953096,1962338,1971563,1980792,1990000,1999231,2008460,2017709,2026940,2036157,2045412,2054640,2063947,2073102,2082332,2091562,2100790,2110017,2119212,2128462,2137676,2146913,2156148,2165388,2174613,2183832,2193085,2202351,2211600,2220775,2230021,2239227,2248459,2257683,2266899,2276191,2285426,2294696,2303853,2313130,2322357,2331491,2340727,2349972,2359257,2368468,2377660,2386928,2396197,2405390,2414659,2423853,2432990,2442339,2451564,2460768,2470062,2479255,2488498,2497705,2506983,2516158,2525334,2534540,2543786,2552986,2562249,2571464,2580695,2589908,2599164,2608415,2617619,2626917,2636109,2645419,2654616,2663812,2673082,2682332,2691569,2700803,2709996,2719255,2728430,2737697,2746937,2756155,2765365,2774603,2783810,2793100,2802317,2811486,2820755,2829985,2839218,2848445,2857671,2866893,2876159,2885351,2894574,2903809,2913024,2922267,2931430,2940734,2949946,2959157,2968388,2977657,2986869,2996100,3005331,3014563,3023814,3033047,3042308,3051501,3060675,3069948,3079174,3088410,3097582,3106830,3116077,3125401,3134523,3143738,3152945,3162152,3171332,3180587,3189810,3199032,3208263,3217496],"sections":[280,56,176],"levels":[5,4,4,3,6,5,3,2,3,2,3,2,3,2,4,4,7,6,6,5,8,6,6,2,1,1,1,2,5,5,5,4,5,5,5,2,3,2,4,2,4,2,4,5,7,7,7,7,9,7,7,6,8,8,8,7,9,8,7,3,6,3,2,2,2,2,2,3,2,1,7,8,7,9,7,7,6,4,5,4,3,4,5,4,4,2,1],"flags":"f60cf650e10020009760a033b000f000f609f000f076100c0000a00000009000eb02f0a09000a007a00fa0b22000b00fb6a820e02000f00fe020e6b0008ef0e0f00ef0eff020b0a6f0eb0020b02be0b0f000e4eff02bb0a2b029f001b00000000000000000000e200600000100e000e09100b02090619000b000f0601000200096b0b022f222b021b0209066b0001000f600a060f001f003e00e21b02020b000ff608660a000b000e000e0b20002f0e0f2e2f429e677b200b26df223960bf0b2f61bf466b069f0a6b219f229b009f0b0f6eff427fe6f2622b6e9a06f9629b0b2f66ff062f0eff020f209f22bb000102ff600f60090009000e020b000f020e000f0009020e0009080b0a0f000f000e000f0009090f000a000f669f0e0f0e9f009f6ebb069f029b229f469f020f06bf029b029f029f020a020f000f00ef0e0f0e0b006b0e0f0e2f0e0b02eb00ef0e0f0e0f02e90000000020000000000","finger":"22222212221211222121221112122222211221221221222223332235454868acabcbbaace99999bba8cadbbb9dfcedcfdcddddecccfddcddcccddcbcdddddcccdcecccccccdbccccdccccccddbcccbacccabbbbdbcbacfaadca9cbaaaba89d868a659754233223545424453434533333533343433433342343343232332245434479868987677676876678779879688989989888888898988988989889989889798898789999999889987999998898998879898788787677556656543333312321222221222222222222222222212212222221212235536656665765576567646765654665575456645554644555445454444543332222334333342433543244353533536645988556649a8bc9a8a9d79bb897b9bbf9a89aca9c968ab9998799a9988989ab88b7b99a999b98a7a9b9988a988a8899a8998a989989989a88897886a77878796877678575677756677676696776877666575736455563533334433334333342342344433433232123232232222133232212233222232222322123222212223122222212222122222313223222223312322112321213312232212322222222321222221232221222221222221222132231211222122221212122121121111121122111111121111111111111112112112112111312233322223333223673896578446456756575987997787753766656544a4463466384364468254646574554495437448544565553466354326245434343345343234334433342368362345566666875586776828755375476684874854755745433332233322446556746536667657466468676365576577465467674753313222323445564838486584864836647757746546657655365","fingerAt":4,"speed":[65.0,65.1],"match":32,"median":8.3,"bytes":13014016,"sha":"fa24cbe03b8da0385f19f9f3f545b0a006c274d9e41f158baba991bba8bf86c8"},{"id":"s08","title":"杀死我的孤独","artist":"添儿呗","bpm":102,"duration":167.2059,"times":[23578,29433,35341,41218,47107,52986,58886,64782,70670,76554,82447,88336,94198,100109,105982,111865,117739,123629,129502,135385,141276,147159,153051,158905,164806,170689,176573,182438,188351,194254,200119,205983,211865,217774,223645,229516,235396,241277,247159,253024,258924,264817,270701,276584,282469,288351,294237,300119,305982,311881,317752,323622,329512,335394,341276,347159,353022,358924,364806,370669,376570,382461,388333,394213,400085,405974,411846,417727,423610,429503,435387,441263,447147,453048,458919,464801,470675,476552,482433,488316,494200,500103,505969,511853,517746,523629,529531,535385,541267,547160,553053,558909,564822,570725,576590,582463,588346,594238,600111,605984,611885,617767,623649,629532,635395,641296,647177,653054,658933,664809,670698,676569,682449,688338,694200,700082,705965,711858,717743,723618,729501,735413,741276,747149,753041,758933,764806,770688,776571,782462,788335,794218,800091,805982,811884,817738,823620,829512,835394,841278,847159,853041,858924,864815,870688,876580,882453,888316,894218,900100,905982,911865,917738,923629,929512,935385,941276,947178,953041,958924,964806,970698,976571,982434,988335,994227,1000100,1005973,1011855,1017747,1023629,1029521,1035394,1041271,1047159,1053041,1058923,1064813,1070684,1076555,1082436,1088317,1094200,1100085,1105969,1111900,1117746,1123620,1129512,1135413,1141276,1147159,1153041,1158933,1164806,1170688,1176580,1182453,1188345,1194218,1200091,1205982,1211865,1217745,1223629,1229515,1235394,1241286,1247170,1253041,1258929,1264802,1270681,1276562,1282436,1288317,1294198,1300075,1305942,1311844,1317715,1323566,1329458,1335350,1341217,1347087,1352984,1358860,1364759,1370629,1376530,1382413,1388300,1394183,1400077,1405966,1411846,1417745,1423629,1429512,1435385,1441276,1447159,1453041,1458924,1464806,1470698,1476552,1482453,1488316,1494227,1500100,1505982,1511884,1517747,1523620,1529503,1535396,1541281,1547175,1553051,1558933,1564826,1570699,1576581,1582473,1588355,1594238,1600120,1606002,1611875,1617767,1623646,1629543,1635407,1641297,1647195,1653064,1658967,1664838,1670722],"sections":[60,28,124],"levels":[4,5,4,6,6,7,6,7,6,7,7,7,6,8,7,7,6,8,7,6,6,7,7,7,6,7,7,6,5,6,6,6,5,7,6,6,6,7,7,7,6,7,7,6,6,7,6,7,6,7,7,5,2,1,2,5,7,8,8,8,6,8,7,7,6,7,6,8,1,0],"flags":"090900090920126909e00000906ef2eff3ebf6efef6ef6efeff6f6effffe64eff7fff6efefee76ebe1f0700201202069e4efeeefefeeeeefe9f6e0efffeeeeef69ffeeefefeeeeefe1f6f0000000f0eff7ebf6efefeee6efeff6f6efff7e66efeffff6efefeef6ebedf6f002010062efe6efe6efefeeeeefeff6f6efffeee6efefffe6efefeef6efeff6f00000006069e6efeeefefeefeefe1f6e0effffeeeef69ffeeefefeeeeefe9f6f0000000f06ff3ebf6efefeee6efeff4f4efff7e64effffff6efefeef6ebeff0f0022100000000100000000000000000900000009001010000000020000000001000006e62eff1ebf6efefeee6efefe4f6effffe66effffff6efefeef6e9e5f4f4e6f72300000000000000100000","finger":"222fffb98bafa9f678878dbb7a559ac4d4467d5d556395a5856783754558776745857685576edfb79666555659474354646463844656384647647672855477476738755783767478566947965655557663357469377656959846875ba459acfa79736a78758cbae837ca8fb48a96fd57fe8dfe6f64a59768433699477843cc669a53ef69b943cf59b7438e69b4425c87c3324ba5d8337cb5bb988954627358522475475434674556467878587858989797669776a775a775a67fde8bb8587576757655664564555445344534442433232334322222322232322222222222356ff9c89433697aafc8d684479cb9e6956769bcd3c794a6b5d6b5a695b6b6a89697a79a9879887a693632223223222322222222222122345322222222211221122122211211111111128ff5cad35b36d35a33a43832742752453454343344323323422332332232223122222222ffddac66457676b6895465656677676657775676666866686669665a565a574a573b6a4b7759697988698988a897b776a885c675b686b586cbbfcf7f987655999f6ea854497d8d979646ff98a57c7acf96f899775367e78f7a6656487c87e69486a3a8a85a574a6b4b9a76a884c6b5a9a689693653333233333223233222222323222323232222222222222122322222322222233454533343323323232232222222222222222221222222222121211222111221212121112334445443443333342333322223222222212212122121122211222222222222222121222226657447556566466564765747567474756658675766686664647585959484848484758485857657986b8a9959769688869887785777668687875979587586856727456575654756","fingerAt":5,"speed":[101.9,102.0],"match":32,"median":2.4,"bytes":6743174,"sha":"dfbeab21c5a6e13ba7d26522577b22bfd8d435f70eea52821f6d71d931999154"}];
 function findPadding(song,buffer){
@@ -2555,12 +3438,16 @@ function initTour(){
  const by=id=>document.getElementById(id),room=by('liveRoom'),pane=by('tourDetail'),list=by('tourList');
  const colors=['#fa9477','#65ccff','#62e1c5','#b6a0ff','#f9d05c','#ff749f','#5ae2fa','#c8f16c'];
  const config=/*TRACK_FILES*/{};
+ const downloads=initWebAudioFiles();
+ let backingOn=true;
+ const sourceAvailable=s=>!!config[s.id]||!!liveRecordings[s.id]||localIds.has(s.sha);
+ const webAudio=!!Object.keys(liveRecordings).length;
  let choice=null,level=0,range=0,tune=0,clickBeat=true,guide=true,preview=false,stopTimer=0,pending=0,clip=null,lock=false;
  const ram=new Map(),localIds=new Set();
  const shown=()=>!room.hidden;
  const stamp=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0');
  const speak=m=>by('tourFeedback').textContent=m;
- const hasSong=s=>!!config[s.id]||localIds.has(s.sha);
+ const hasSong=s=>backingOn&&sourceAvailable(s);
  const formatBoost=s=>s.id==='s04'?'78 BPM · 半速计拍':s.bpm+' BPM';
  const buttonsIn=id=>Array.from(by(id).querySelectorAll('button'));
  const paintDisc=(d,n)=>{d.style.setProperty('--tint',colors[n%colors.length]);d.style.setProperty('--rot',(n*51+8)+'deg')};
@@ -2585,16 +3472,18 @@ function initTour(){
  }
  function drawList(){
   const out=by('tourRows');out.replaceChildren();
-  const n=tourSongs.filter(hasSong).length;
+  const n=tourSongs.filter(sourceAvailable).length;
+  const last=book.resume();
+  set('thContinue',last?'继续第 '+last+' 课 · '+drumTheory[last-1].title:'从零读鼓谱，边听边学');
   by('tourBatch').hidden=n===tourSongs.length;
-  by('tourIntro').textContent=n?'原声跟练，音符落到鼓面就敲。':'跟着鼓声，先用两根拇指打稳节奏。';
-  by('tourCredits').textContent=(n===tourSongs.length?'已载入 '+n+' 首原曲。':n?n+' 首可用原曲，其余可跟示范鼓练习。':'曲目已配好练习节拍，可直接跟示范鼓打。原唱录音需在本机匹配。')+' 鼓谱从录音中分析提取，部分乐器为近似识别。';
+  by('tourIntro').textContent=n?'听四拍，跟原曲开打。':'跟着鼓声，先用两根拇指打稳节奏。';
+  by('tourCredits').textContent=(n===tourSongs.length?'全部 '+n+' 首原曲可直接播放。'+(guestMode?'访客模式不保留学习进度。':'首次练习按首加载，支持本机缓存。'):n?n+' 首可用原曲，其余可跟示范鼓练习。':'曲目已配好练习节拍，可直接跟示范鼓打。原唱录音需在本机匹配。')+' 鼓谱从录音中分析提取，部分乐器为近似识别。';
   for(const [i,s] of tourSongs.entries()){
    const row=document.createElement('button');row.className='tourRow';
    function part(tag,cls,t,parent=row){const v=document.createElement(tag);v.className=cls;v.textContent=t;parent.appendChild(v);return v}
    paintDisc(part('span','tourRec',''),i);
    const name=part('span','tourName','');
-   part('b','',s.title,name);part('small','',s.artist+' · '+stamp(s.duration)+' · '+(hasSong(s)?'原曲':'示范鼓'),name);
+   part('b','',s.title,name);part('small','',s.artist+' · '+stamp(s.duration)+' · '+(sourceAvailable(s)?'原曲':'示范鼓'),name);
    const v=part('span','tourSpeed',String(s.bpm));part('small','','BPM',v);
    part('span','tourPlay','');row.onclick=()=>select(s);out.appendChild(row)
   }
@@ -2613,6 +3502,11 @@ function initTour(){
     const part=atob(b.slice(i,i+196608));for(let k=0;k<part.length;k++)dst[j++]=part.charCodeAt(k)
    }
    return dst.buffer
+  }
+  if(liveRecordings[s.id]){
+   const session=pending;
+   return downloads.get(s,msg=>{if(pending===session){speak(s.title+' · '+msg);set('tourGo',msg)}},
+    async(method,key,value)=>{const d=await db();if(d)return localTx(d,method,key,value)})
   }
   if(url){
    const result=await fetch(url,{credentials:'same-origin'});
@@ -2642,12 +3536,19 @@ function initTour(){
  let rate=1,pads=2,style=1,auto=false,mirror=getPref('v-mirror')==='1',big=getPref('v-big')!=='0',
      haptic=vibe&&getPref('v-haptic')==='1',repeat=false,first=0,last=8,original=null,returnCal=false;
  let warm=-1,frameId=0,beat0=0,steps=[],checked=new Set(),nextWarm=null,mark=0;
- const parts=[list,pane,by('warmup'),by('recap')];
+ const book=initDrumBook(by('theoryRoom'),room);
+ const parts=[list,pane,by('warmup'),by('recap'),by('theoryRoom')];
+ function theory(page=0){
+  returnCal=false;original=null;clearSession();show(4);book.render(page)
+ }
+ by('theoryLink').onclick=()=>{location.hash=by('theoryRoom').hidden?'#theory':'#tracks'};
+ by('theoryHome').onclick=()=>{location.hash='#theory'+(book.resume()?'-'+book.resume():'')};
  const set=(id,v)=>by(id).textContent=v;
  
  function show(page){
   parts.forEach((p,i)=>p.hidden=i!==page);
   room.hidden=false;room.scrollTop=0;
+  set('theoryLink',page===4?'回曲库':'学乐理');
   document.querySelector('main').inert=true;
   room.querySelector('.tourWrap').classList.toggle('isDetail',page>0)
  }
@@ -2661,7 +3562,7 @@ function initTour(){
   if(warm>=0)quiet();warm=-1;cancelAnimationFrame(frameId);nextWarm=null
  }
  function leave(){
-  pending++;stopWarm();clearPreview();busy(false);clip=null;room.hidden=true;
+  pending++;downloads.abort();book.stop();stopWarm();clearPreview();busy(false);clip=null;room.hidden=true;
   document.querySelector('main').inert=false
  }
  function clearSession(){
@@ -2677,7 +3578,7 @@ function initTour(){
   leave();try{history.replaceState(null,'','#starter')}catch(_){}
   go('catalog');catalogTab=0;paint(true)
  }
- function back(){if(!list.hidden)goSchool();else open()}
+ function back(){if(!by('theoryRoom').hidden){location.hash=location.hash==='#theory'?'#tracks':'#theory';return}if(!list.hidden)goSchool();else open()}
  function settings(){
   returnCal=false;clearSession();show(1);display()
  }
@@ -2730,15 +3631,19 @@ function initTour(){
   busy(false);by('vLoop').disabled=style===0;
   if(!chart.hits.length)by('tourGo').disabled=true;
   set('tourGo',style===0?'播放示范':(repeat?'循环练 3 轮':ava?'跟原曲开打':'跟节拍开打'));
-  by('pickLocalTrack').hidden=ava;by('tunePanel').hidden=!ava;
+  by('vSongSource').hidden=!sourceAvailable(s);
+  by('vSongSource').setAttribute('aria-pressed',String(ava));
+  set('vSongSource',ava?'原曲 ✓':'示范鼓');
+  by('vSongSource').setAttribute('aria-label',ava?'原曲已开启，切换到示范鼓':'示范鼓已开启，切换到原曲');
+  by('pickLocalTrack').hidden=sourceAvailable(s);by('tunePanel').hidden=!ava;
   const hint=s.id==='s07'?'这首歌的独立鼓声较少，鼓谱按低音与拍弦起音改编。':'鼓谱由录音提取并按难度简化，复杂叠音可能存在识别误差。';
-  set('songInfo',hint+' 点波形可切换片段。'+(ava?'':' 本机匹配后可使用原曲和弱鼓。'));
+  set('songInfo',hint+' 点波形可切换片段。'+(sourceAvailable(s)?'':' 本机匹配后可使用原曲和弱鼓。'));
   const best=getPref(practiceKey(a));
   const late=chart.hits[0]?.at||0;
-  speak((ava?'原曲已匹配':'当前为鼓谱练习，无原唱录音')+(late>4?' · '+Math.round(late)+' 秒后进鼓，可跳过':best?' · 最高 '+best+' 分':' · 预备四拍'))
+  speak((ava?webAudio?'跟原曲打鼓':'原曲已匹配':sourceAvailable(s)?'示范鼓模式 · 点右上方切回原曲':'当前为鼓谱练习，无原唱录音')+(late>4?' · '+Math.round(late)+' 秒后进鼓，可跳过':best?' · 最高 '+best+' 分':' · 预备四拍'))
  }
  function select(s){
-  pending++;stopWarm();clearPreview();busy(false);clip=null;choice=s;original=null;repeat=false;
+  pending++;downloads.abort();backingOn=true;stopWarm();clearPreview();busy(false);clip=null;choice=s;original=null;repeat=false;
   level=clamp(Number(getPref('v-level'))||0,0,3);range=0;
   pads=[2,3,5,5][level];auto=false;style=1;rate=1;
   tune=clamp(Number(getPref('tune-'+s.id))||0,-200,200);
@@ -2763,7 +3668,8 @@ function initTour(){
    if(backing){
     if(anchor<0||anchor>=backing.duration)throw Error('起点超出音频，请还原单曲微调。');
     if(rate!==1||a.effect){
-     const from=Math.max(0,anchor-(a.whole&&!check?Math.min(anchor,grid.leadStep*3.7*rate):.21)),to=Math.min(backing.duration,anchor+span*rate+.055);
+     const full=a.whole&&!check;
+     const from=full?0:Math.max(0,anchor-.21),to=full?backing.duration:Math.min(backing.duration,anchor+span*rate+.055);
      const events=drumScores[s.id].events.map(([at,h,c])=>[at+loaded.delta,h,c]);
      set('tourGo','准备音频…');
      backing=await renderDrumAudio(backing,from,to,rate,a.effect,events,n=>{
@@ -2928,6 +3834,9 @@ function initTour(){
  by('warmImg').src=artData.kit3d;by('warmSkip').onclick=()=>open();
  by('warmNext').onclick=()=>nextWarm?.();by('warmRedo').onclick=()=>warmStage(warm===4?0:warm);
  function quickPlay(speed=1){select(tourSongs[0]);range=0;level=0;pads=2;rate=speed;display();play()}
+ by('vSongSource').onclick=()=>{
+  if(lock)return;backingOn=!backingOn;guide=style===0||style===1&&!backingOn;clickBeat=style===1||!backingOn&&style!==0;display()
+ };
  by('tourFirst').onclick=()=>warmStage(0);by('tourFast').onclick=()=>quickPlay();
  function switchGroup(id,change){
   buttonsIn(id).forEach((b,i)=>b.onclick=()=>{if(!lock){change(i);display()}})
@@ -3003,7 +3912,7 @@ function initTour(){
  by('tourArt').src=artData.kit3d;
  document.addEventListener('visibilitychange',()=>{
   if(document.hidden&&shown()){
-   clearPreview();pending++;busy(false);
+   book.stop();downloads.abort();clearPreview();pending++;busy(false);
    if(warm>=0){stopWarm();show(0)}
    if(!pane.hidden)display()
   }
@@ -3012,7 +3921,7 @@ function initTour(){
   if(d)for(const key of await localTx(d,'keys'))localIds.add(key);
   if(!shown())return;if(!list.hidden)drawList();else if(!pane.hidden&&!lock)display()
  }).catch(()=>{});
- return {open,close:leave,shown,back,finish,settings,calibrate,calibrating:()=>returnCal,returnFromCal,onKey}
+ return {open,theory,close:leave,shown,back,finish,settings,calibrate,calibrating:()=>returnCal,returnFromCal,onKey}
 }
 
 // Two bars per phrase. The clocks below also drive the in-browser player.
@@ -4159,7 +5068,7 @@ function attachTrack(start){
  if(!localBuffer||!ac||localOwner!==course.id)return;
  // A slow resume must seek past elapsed samples, not shift the backing
  // relative to the already anchored count-in, targets and animation.
- const lead=judge.grid&&typeof songSession!=='undefined'&&songSession?.tour?-Math.min(localStart,songSession.whole?3.8*judge.grid.leadStep:.18/(songSession.rate||1)):0;
+ const lead=judge.grid&&typeof songSession!=='undefined'&&songSession?.tour?-Math.min(localStart,songSession.whole?localStart:.18/(songSession.rate||1)):0;
  const pos=Math.max(lead,start,judge.grid?clock()-zero:0),span=judge.duration-pos;
  if(span<=0||pos+localStart>=localBuffer.duration)return;
  const src=ac.createBufferSource(),gain=ac.createGain();
@@ -5397,7 +6306,11 @@ function go(where){
   runChart=isKit()?getChart():null;
   const grid=ownTrack&&typeof privateBeats!=='undefined'&&privateBeats?makeSongGrid(privateBeats):null;
   judge=isKit()?new KitJudge(trialCourse(),bpm,grid):new DrumJudge(course,bpm);
-  setTimeline(-4*(grid?grid.leadStep:judge.step),.16);
+  // Full recordings retain any lead-in before bar one and the final ring-out.
+  const fullAudio=grid&&songSession?.tour&&songSession.whole&&localBuffer;
+  const countIn=4*(grid?grid.leadStep:judge.step);
+  if(fullAudio)judge.duration=Math.max(judge.duration,localBuffer.duration-localStart);
+  setTimeline(-Math.max(countIn,fullAudio?localStart:0),.16);
   readout.textContent=(songSession?.title||course.title)+'，'+bpm+' BPM。四声预备后敲'+judge.targets.length+'下。'
  }else if(mode==='learn'){
   setTimeline(0,.13);readout.textContent='44秒示范，按 P 暂停。'
@@ -5671,6 +6584,8 @@ catalogTab=sectionOf(course);syncSpeed();
 function sectionLink(){
  hideKeys();
  if(tour){
+  const th=location.hash.match(/^#theory(?:-([0-9]{1,2}))?$/);
+  if(th){tour.theory(Number(th[1])||0);return true}
   if(['','#tracks','#songs'].includes(location.hash)){tour.open();return true}
   if(tour.shown())tour.close()
  }
