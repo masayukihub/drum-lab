@@ -1212,8 +1212,10 @@ function quiet(){
 
 const progressKey='drum-lab:snare:v2:',recent={L:-10,R:-10};
 let rehearsal=null;
-function storePref(name,v){try{localStorage.setItem(progressKey+name,String(v))}catch(e){saveOK=false}}
-function getPref(name){try{return localStorage.getItem(progressKey+name)}catch(e){saveOK=false;return null}}
+const guestMode=location.search==='?mode=guest';
+if(guestMode)saveOK=false;
+function storePref(name,v){if(guestMode)return;try{localStorage.setItem(progressKey+name,String(v))}catch(e){saveOK=false}}
+function getPref(name){if(guestMode)return null;try{return localStorage.getItem(progressKey+name)}catch(e){saveOK=false;return null}}
 function setTimeline(start,lead=0){
  quiet();frozen=start;zero=clock()+lead-start;
  if(mode==='learn'){
@@ -1327,8 +1329,16 @@ function controls(t){
    place(b,o);buttons.appendChild(b);
    if(['tap','L','R'].includes(o.act)){
     b.classList.add('pad');
-    b.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();doAction(o.act,e)});
-    b.addEventListener('click',e=>{if(e.detail===0)doAction(o.act,e)});
+    // Strike on contact. Some mobile/embedded views synthesize a delayed
+    // zero-detail click at release. Keep keyboard and assistive activations.
+    let contact=-Infinity;
+    b.addEventListener('pointerdown',e=>{
+     if(e.button!==0)return;
+     contact=normalTime();e.preventDefault();doAction(o.act,e)
+    });
+    b.addEventListener('click',e=>{
+     if(e.detail===0&&!e.pointerType&&normalTime()-contact>.65)doAction(o.act,e)
+    });
    }else b.addEventListener('click',()=>doAction(o.act))
   });
   slider.style.display=seekBox?'block':'none';if(seekBox)place(slider,seekBox)
@@ -1396,6 +1406,7 @@ slider.addEventListener('change',dragStop);
 window.addEventListener('pointerup',dragStop);
 window.addEventListener('pointercancel',dragStop);
 
+if(guestMode)document.title='鼓点练习室 · 访客练习（不保存）';
 window.addEventListener('keydown',e=>{
  if(!ready||e.ctrlKey||e.metaKey||e.altKey)return;
  if(['Space','KeyF','KeyJ'].includes(e.code)){
