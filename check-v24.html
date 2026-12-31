@@ -667,7 +667,15 @@ input::-moz-range-thumb,input::-moz-range-track{border:none;background:transpare
 #apRoom.running :is(.apMeter,.apTransport,#apNote,#apPads){max-width:760px;margin-left:auto;margin-right:auto}
 #apRoom.running .apRibbon{padding:12px 0}
 #apRoom.running #apNote{font-weight:650;padding:6px;color:#e0ebfa;font-size:16px}
-#apRoom.running .apPager{min-height:48px}
+#apRoom.running .apPager{height:48px;min-height:48px}
+#apRoom .apGoal{color:#e7f4ff;border-left:3px solid #c7ee48;padding-left:12px;margin:0 0 20px}
+#apRoom .apCam [data-ap=quick]{background:var(--lime);color:#151930;font-weight:750;flex:1.16;white-space:nowrap}
+#apRoom.running .apCam [data-ap=quick]{display:none}
+#apRoom #apRecap .apPrimary{flex:1.14}
+#apRoom .apBreakdown{display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:space-between;font-size:14px}
+#apRoom.running .apRibbon strong,#apRoom.running #apAhead{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#apRoom.running .apRibbon span{flex:none;white-space:nowrap}
+#apRoom.running #apCaption{line-height:1.24}
 @media(max-width:800px) and (orientation:portrait),(max-width:620px){
  #apRoom .apWrap{padding:calc(7px + env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
  #apRoom :is(.apShelf,.apBody){display:block}
@@ -687,14 +695,18 @@ input::-moz-range-thumb,input::-moz-range-track{border:none;background:transpare
  #apRoom #apPanel h2{font-size:18px}
  #apRoom .apOutline{padding:7px 10px}
  #apRoom.running #apVisual,#apRoom.running[data-mode=stage] #apSheet{display:block}
- #apRoom.running #apTeacher{height:clamp(122px,calc(100dvh - 512px),35dvh);max-height:calc(65vw - 14px);aspect-ratio:auto}
+ #apRoom.running #apTeacher{height:clamp(105px,calc(100dvh - 512px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),35dvh);max-height:calc(65vw - 14px);aspect-ratio:auto}
  #apRoom.running[data-mode=watch] #apTeacher,#apRoom.running[data-input=real] #apTeacher{height:auto;aspect-ratio:1.5}
  #apRoom.running #apSheet{padding:0 6px}
  #apRoom.running #apStaff svg{height:min(42vw,20dvh)}
  #apRoom.running #apPeek svg{height:min(39vw,17dvh)}
  #apRoom.running #apPeek{padding:6px 0}
  #apRoom.running .apRibbon{padding:4px 0 8px}
- #apRoom.running .apPager{min-height:33px}
+ #apRoom.running .apPager{height:38px;min-height:38px}
+ #apRoom.running #apCaption{font-size:clamp(11px,3.4vw,15px)}
+ #apRoom.running[data-mode=stage] .apPager{height:32px;min-height:32px}
+ #apRoom.running #apNote{line-height:1.4}
+ #apRoom #apRecap .apSummary b{font-size:clamp(15px,5vw,24px)}
  #apRoom.running :is(.apCam button,.apPrimary){min-height:38px}
  #apRoom.running .apMeter{margin:5px auto}
  #apRoom.running .apTransport{margin-top:6px}
@@ -705,6 +717,13 @@ input::-moz-range-thumb,input::-moz-range-track{border:none;background:transpare
  #apRoom.running #apPads small{font-size:12px;margin-left:5px}
  #apRoom.running .apCam{padding:0 6px 4px}
 }
+@media(orientation:portrait) and (max-height:640px){
+ #apRoom.running .apCam button{min-height:34px}
+ #apRoom.running .apTransport button{min-height:39px}
+ #apRoom.running #apNote{min-height:26px;padding:3px}
+ #apRoom.running .apRibbon{padding-top:1px}
+ #apRoom.running #apPads{gap:5px}
+}
 @media(orientation:landscape) and (max-height:560px){
  #apRoom.running .apWrap{padding:6px 12px}
  #apRoom.running .apBody #apPlayer{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px}
@@ -714,7 +733,8 @@ input::-moz-range-thumb,input::-moz-range-track{border:none;background:transpare
  #apRoom.running #apTeacher{height:calc(100dvh - 92px);aspect-ratio:auto}
  #apRoom.running #apSheet{grid-column:2;padding:0}
  #apRoom.running #apStaff svg{height:calc(100dvh - 250px);min-height:88px}
- #apRoom.running .apPager,#apRoom.running .apCam button{min-height:31px}
+ #apRoom.running .apPager,#apRoom.running .apCam button{min-height:31px;height:32px}
+ #apRoom.running #apCaption{font-size:12px}
  #apRoom.running .apTransport,#apRoom.running #apPads{margin:1px 0;width:100%}
  #apRoom.running .apMeter{display:none}
  #apRoom.running #apPads button,#apRoom.running .apTransport button{min-height:41px}
@@ -7886,7 +7906,7 @@ function advancedScore(bar,options={}){
  for(const beats of groups)starts.push(starts.at(-1)+beats*unit);
  const descr=bar.cells.map(g=>g.map(h=>(h.accent?'重音':'')+(h.ghost?'轻音':'')+name[h.hand]).join('和')||'空').join('，');
  const f=a=>+a.toFixed(2);
- let out='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="100%" style="display:block;height:auto;user-select:none" role="img" aria-label="'+num+'/'+den+' 鼓谱，逐格读作，'+descr+'" font-family="system-ui,PingFang SC,Microsoft YaHei,sans-serif">';
+ let out='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="100%" style="display:block;user-select:none" role="img" aria-label="'+num+'/'+den+' 鼓谱，逐格读作，'+descr+'" font-family="system-ui,PingFang SC,Microsoft YaHei,sans-serif">';
  const line=(d,w=1.65,c=ink,more='')=>{out+='<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" '+more+'/>'};
  const box=(a,b,w,h,c=ink,more='')=>{out+='<rect x="'+f(a)+'" y="'+f(b)+'" width="'+f(w)+'" height="'+f(h)+'" fill="'+c+'" '+more+'/>'};
  const dot=(a,b,r=1.7,c=ink)=>{out+='<circle cx="'+f(a)+'" cy="'+f(b)+'" r="'+r+'" fill="'+c+'"/>'};
@@ -8217,7 +8237,7 @@ function initScoreRoom(root){
     <div id="apVisual">
      <section id="apVideo">
        <canvas id="apTeacher" role="img" aria-label="鼓手视角教学模拟"></canvas>
-       <div class="apCam">${tag('focus:all','全身')+tag('focus:hands','双手')+tag('focus:feet','双脚')}</div>
+       <div class="apCam">${tag('focus:all','全身')+tag('focus:hands','双手')+tag('focus:feet','双脚')+tag('quick','▶ 示范','apPrimary')}</div>
      </section>
      <section id="apSheet">
       <div id="apStaff" class="apMusic"></div>
@@ -8230,11 +8250,11 @@ function initScoreRoom(root){
     <div id="apNote" role="status"></div>
     <div id="apPads"></div>
    </div>
-   <div id="apPanel"><h2 id="apTipTitle"></h2><p id="apTip"></p>
+   <div id="apPanel">${!isSong()&&p.goal?'<p class="apGoal">'+p.goal+'</p>':''}<h2 id="apTipTitle"></h2><p id="apTip"></p>
     <div id="apSettings">
      <div id="apScope">${options('练习范围',[['range:full','从头连奏'],['range:one','只练本小节'],['repeat','循环 3 轮']])}</div>
      ${isSong()?'':`<div id="apRate"><h3>四分音符速度　·　BPM</h3>${options('速度',tempoOptions.map(n=>['rate:'+n,n===p.bpm?'原速 '+n:n]))}</div>`}
-     <div id="apFilter"><h3>示范与计分范围</h3>${options('声部',[['voice:all','全部'],['voice:hands','双手'],['voice:feet','双脚'],['voice:L','左手'],['voice:R','右手'],['voice:LF','左脚'],['voice:RF','右脚']])}</div>
+     <div id="apFilter"><h3>示范与计分范围</h3>${options('声部',[['voice:all','全部'],['voice:hands','只练手'],['voice:feet','只练脚'],['voice:L','左手'],['voice:R','右手'],['voice:LF','左脚'],['voice:RF','右脚']])}</div>
      <div id="apInput"><h3>演奏方式</h3>${options('演奏方式',[['input:limbs','按手脚'],['input:kit','按乐器'],['input:real','打真鼓']])}<p id="apInputTip"></p></div>
     </div>
     <details class="apHelp"><summary>怎么看这张鼓谱</summary><p>${p.read}</p>
@@ -8276,6 +8296,8 @@ function initScoreRoom(root){
   access('stop').hidden=!run;access('click').disabled=preparing;
   access('run').textContent=preparing?'准备原曲…':held?'继续':playing?'暂停':track==='watch'?'▶ 播放示范':formal()?'▶ 开始演奏':'▶ 开始跟练';
   access('run').disabled=preparing;
+  access('quick').textContent=preparing?'载入中':track==='watch'?'▶ 示范':'▶ 跟练';
+  access('quick').disabled=preparing;
   if(!run){
    set('Note',readoutText());
    $('Fill').style.width='0%';page(bar);
@@ -8289,12 +8311,15 @@ function initScoreRoom(root){
  function page(i){
   bar=showing=i;
   const b=piece.bars[i],run=playing||held;
-  set('BarHead',b.label);
+  set('BarHead',voice==='all'?b.label:({hands:'只练手',feet:'只练脚'})[voice]||'只练'+studioLimbs[voice]);
   set('Progress',(i+1)+' / '+piece.bars.length+' 小节　'+b.meter+'　♩ '+tempo);
   $('Staff').innerHTML=advancedScore(b,{plain:formal()});
   access('prev').disabled=!i||run;access('after').disabled=i===piece.bars.length-1||run;
-  $('Peek').hidden=!formal()||i+1===piece.bars.length;
-  if(!$('Peek').hidden){
+  $('Peek').hidden=!formal();
+  if(formal()&&i+1===piece.bars.length){
+   set('Ahead','尾声');
+   $('NextStaff').innerHTML='<svg viewBox="0 0 432 173" aria-label="保持到终止线"><text x="216" y="92" fill="#c4cee3" font-size="20" text-anchor="middle">数完最后一拍，再放松手脚</text></svg>';
+  }else if(formal()){
    const next=piece.bars[i+1];set('Ahead','下一小节　'+next.label+'　'+next.meter);
    $('NextStaff').innerHTML=advancedScore(next,{plain:true})
   }
@@ -8376,7 +8401,7 @@ function initScoreRoom(root){
   initial=lead-line.span;
   const pre=line.count.map((h,i)=>({...h,tick:true,lead:true,at:initial+h.at-line.count[0].at}));
   events=[...pre,...line.pulses.map(p=>({...p,tick:true})),...(formal()?[]:line.hits)].sort((a,b)=>a.at-b.at);
-  page(first);startBeat=-1;set('Note','预备一小节');schedule(initial)
+  page(first);if(!formal())set('Caption','预备 · 先听一小节');startBeat=-1;set('Note','预备一小节');schedule(initial)
  }
  async function begin(){
   if(preparing||!ready)return;
@@ -8387,7 +8412,7 @@ function initScoreRoom(root){
   cancelAnimationFrame(anim);quiet();
   first=localOnly?bar:0;last=localOnly?bar+1:piece.bars.length;
   line=studioTimeline(piece,first,last,tempo,voice,input);
-  if(!line.hits.length&&typed()){set('Note','本小节没有所选动作，请换声部或从头连奏。');return}
+  if(!line.hits.length&&typed()){set('Note','本小节没有所选动作，请换声部或从头连奏。');$('Note').scrollIntoView({block:'nearest'});return}
   $('Recap').hidden=true;
   const token=++booking;
   if(isSong()&&!sourceClip){
@@ -8493,7 +8518,7 @@ function initScoreRoom(root){
   if(formal()&&full&&grade(piece.id)<log.accuracy)storePref(keyOf(piece.id),log.accuracy);
   const delta=grades.flatMap(b=>b.ms),avg=delta.length?Math.round(delta.reduce((a,b)=>a+b,0)/delta.length):null;
   const stats=`<div class="apSummary"><b>${perfect+good}/${log.targets.length}<small>命中</small></b><b>${log.best}<small>最高连击</small></b><b>${avg===null?'—':(avg>0?'+':'')+avg+' ms'}<small>平均偏差</small></b></div>
-  <p>正中 ${perfect}　偏差 ${good}　漏拍 ${log.miss}　敲错 ${log.wrong}　多敲 ${log.extra}</p>
+  <p class="apBreakdown"><span>正中 ${perfect}</span><span>偏差 ${good}</span><span>漏拍 ${log.miss}</span><span>敲错 ${log.wrong}</span><span>多敲 ${log.extra}</span></p>
   ${loops>1?`<p>三轮得分　${rounds.map(r=>r.accuracy+'%').join(' / ')}　·　上方为最后一轮</p>`:''}
   ${weakest&&weakest.n>weakest.ok?tag('fix:'+(start+weakest.i),'重练第 '+(start+weakest.i+1)+' 小节　›','apOutline'):''}`;
   summary(log.accuracy+'%　'+(formal()?'正式演奏':'分解跟练'),log.accuracy>=90?piece.test:'先看漏拍在哪一小节，分开手脚慢打一轮。',stats)
@@ -8519,10 +8544,10 @@ function initScoreRoom(root){
   if(!opened)return;
   if(a==='focus'){
    focus=v;
-   for(const b of all('.apCam button'))b.setAttribute('aria-pressed',String(b.dataset.ap==='focus:'+v));
+   for(const b of all('.apCam button[data-ap^="focus:"]'))b.setAttribute('aria-pressed',String(b.dataset.ap==='focus:'+v));
    if(held)drummerCanvas($('Teacher'),frozen,line.hits,focus);else paintIdle();return
   }
-  if(a==='run'||a==='again'){begin();return}
+  if(a==='run'||a==='again'||a==='quick'){begin();return}
   if(a==='stop'){cancel();sync();set('Note','已停止，可切换小节或练习方式。');return}
   if(a==='click'){
    click=!click;access('click').textContent=click?'节拍器 ✓':'节拍器';access('click').setAttribute('aria-pressed',String(click));return
