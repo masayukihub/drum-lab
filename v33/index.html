@@ -5686,13 +5686,22 @@ function targetSet(d,i){
    if(makePlan(c).active>available+6||b.proved&&pos>4&&makePlan(c).active<9){
     const opts=stairs.slice(0,-1).filter(s=>s.rung!==b.lastRung&&makePlan(s).active<=available+5);
     if(opts.length)c=opts.sort((u,v)=>Math.abs(Math.min(23,available)-makePlan(u).active)-Math.abs(Math.min(23,available)-makePlan(v).active))[0];
-    else if(available<12)c=stairs.slice(0,n).sort((u,v)=>makePlan(u).active-makePlan(v).active)[0]
+    // A long score may not leave room for another two-turn drill. Give
+    // the previous task its own retry before using a short phrase to finish.
+    else if(!b.proved&&pos>0)c=test;
+    else{
+     const short=[q(0),q(1),q(2)].filter(a=>a.step!==b.lastStep).concat(stairs.slice(0,n));
+     c=short.sort((u,v)=>Math.abs(makePlan(u).active-available)-Math.abs(makePlan(v).active-available))[0]
+    }
    }
-   if(c.loop==='flow'&&makePlan(c).active<=10&&available>11){
+   if(c.mode==='ladder'&&c.loop==='flow'&&makePlan(c).active<=10&&available>11){
     const turn=makePlan(c).active/c.sessionTurns;
     c={...c,sessionTurns:clamp(Math.round(Math.min(18,available)/turn),2,6)}
    }
-   title=c.title;why=c.tip
+   if(c.mode==='quest'){
+    const part=taskAt(activeId,c.step);
+    title=c===test?(other?'换题复测':'回到原条件'):part.name;why=part.tip
+   }else{title=c.title;why=c.tip}
   }else{c=q(pos%3);title=taskAt(activeId,c.step).name;why=taskAt(activeId,c.step).tip}
   if(other)c.transfer=true
  }else{
@@ -5742,7 +5751,7 @@ function logPractice(c,r,rec,plan){
  }
  if(c.block===1&&c.mode==='quest'&&set.weak&&r.pass&&c.id===set.weak.id&&c.step===set.weak.step&&all&&!b.proved)rec.sameTask=true;
  if(c.mode==='quest'&&r.pass&&all)b.proved=true;
- b.lastRung=c.rung;
+ b.lastRung=c.rung;b.lastStep=c.mode==='quest'?c.step:null;
  if(c.block===2&&r.pass&&all&&c.id!==set.id&&!b.transferred){rec.transfer=true;rec.source=set.id;b.transferred=true}
  if(c.block===3&&r.anchors){set.band={role:c.role,tempo:c.tempo,fill:c.fill==='A'?'B':'A'}}
  b.last=rec.at;b.lastID=c.id
@@ -5794,7 +5803,7 @@ function dayCommand(act,arg){
  if(act==='begin')beginBlock(+arg);
  else if(act==='exchange')chooseBlock(+arg);
  else if(act==='alter'){
-  const set=todaySet(),b=set.blocks[+arg];b.swap=+el('altClass').value;b.trips=0;b.proved=false;b.transferred=false;b.lastRung=null;set.custom=true;
+  const set=todaySet(),b=set.blocks[+arg];b.swap=+el('altClass').value;b.trips=0;b.proved=false;b.transferred=false;b.lastRung=null;b.lastStep=null;set.custom=true;
   dialog.close();save();renderDaily()
  }else if(act==='setBand'){
   const [field,val]=arg.split('|'),d=todaySet();
